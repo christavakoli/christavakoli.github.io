@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://christavakoli.com/sitemap.xml
+Sitemap: https://www.christavakoli.com/sitemap.xml

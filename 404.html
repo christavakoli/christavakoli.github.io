@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found | Christavakoli</title>
+  <meta name="description" content="The page you were looking for could not be found. Browse silver coins for sale or return to the Christavakoli home page." />
+  <meta name="robots" content="noindex, follow" />
+  <!-- Root-relative paths: GitHub Pages serves 404.html at any URL depth,
+       so relative links would break on nested missing paths. -->
+  <link rel="icon" type="image/png" href="/logowebsite1.png" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/coin-shop.css" />
+  <style>
+    .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+    .skip-link{position:absolute;left:16px;top:-48px;z-index:200;background:var(--surface-2,#161b26);color:#fff;padding:10px 16px;border-radius:8px;transition:top .15s ease}
+    .skip-link:focus{top:12px}
+    .not-found{max-width:640px;margin:24px auto 0;text-align:center;padding:clamp(36px,7vw,64px) clamp(24px,6vw,56px)}
+    .not-found-coin{width:112px;height:112px;margin:0 auto 26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      background:radial-gradient(circle at 35% 30%,rgba(129,140,248,.35),rgba(79,70,229,.14) 55%,rgba(15,18,26,.55));
+      border:2px dashed rgba(129,140,248,.55);box-shadow:inset 0 0 0 8px rgba(255,255,255,.03),0 16px 40px rgba(0,0,0,.4)}
+    .not-found-coin span{font-size:1.65rem;font-weight:700;letter-spacing:.04em;color:#c7d2fe}
+    .not-found h1{margin:0 0 12px}
+    .not-found p{color:var(--muted,#8895a7);font-size:1.05rem;line-height:1.65;margin:0 auto 30px;max-width:46ch}
+    .not-found-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+    .not-found-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 22px;
+      border:1px solid var(--border,rgba(255,255,255,.14));border-radius:10px;background:var(--surface-2,#161b26);
+      color:var(--text,#f0f4f8);font-weight:600;text-decoration:none;transition:border-color .2s ease,transform .2s ease}
+    .not-found-secondary:hover{border-color:rgba(165,180,252,.8);color:#fff}
+    @media (hover:hover){.not-found-secondary:hover{transform:translateY(-2px)}}
+    .not-found-secondary:focus-visible{outline:2px solid #a5b4fc;outline-offset:3px}
+    .not-found-links{margin:30px 0 0;padding-top:24px;border-top:1px solid var(--border,rgba(255,255,255,.08));
+      display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;font-size:.95rem}
+    .not-found-links a{color:var(--muted,#8895a7);text-decoration:none}
+    .not-found-links a:hover{color:#fff;text-decoration:underline}
+    .not-found-links a:focus-visible{outline:2px solid #a5b4fc;outline-offset:3px;border-radius:4px}
+    @media (prefers-reduced-motion:reduce){.not-found-secondary,.skip-link{transition:none}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="/index.html" class="logo-image-link" aria-label="Christavakoli — home">
+        <img src="/logowebsite1.png" alt="" width="40" height="40" class="site-logo-image" />
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/index.html">Home</a>
+        <a href="/market.html">Market</a>
+        <a href="/forsale.html">For Sale</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/tools/">Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section" id="main" tabindex="-1">
+    <div class="container">
+      <section class="card not-found" aria-labelledby="not-found-title">
+        <div class="not-found-coin" aria-hidden="true"><span>404</span></div>
+        <h1 class="section-title" id="not-found-title">This coin isn&rsquo;t in the tray</h1>
+        <p>
+          The page you were looking for doesn&rsquo;t exist, or it may have been
+          moved or sold. The rest of the collection is still here.
+        </p>
+        <div class="not-found-actions">
+          <a class="contact-button" href="/forsale.html">Browse coins for sale</a>
+          <a class="not-found-secondary" href="/index.html">Back to home</a>
+        </div>
+        <nav class="not-found-links" aria-label="Other pages">
+          <a href="/market.html">Market</a>
+          <a href="/blog.html">Blog</a>
+          <a href="/tools/">Tools</a>
+        </nav>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Copyright © 2026</p>
+    </div>
+  </footer>
+
+  <script src="/background.js"></script>
+</body>
+</html>

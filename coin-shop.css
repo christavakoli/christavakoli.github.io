@@ -1,0 +1,1584 @@
+/* ============================================================
+   Coin shop — additions only.
+   Load AFTER style.css. Nothing here redefines the existing
+   header, nav, background, .card, .grid-3 or .sale-card look;
+   it only adds coin-shop classes built on the same variables:
+   --surface, --surface-2, --text, --muted, --border,
+   --shadow, --radius, --accent.
+   ============================================================ */
+
+/* ---------- Shop toolbar (search / filters / sort) ---------- */
+
+.coin-shop {
+  color-scheme: dark;
+}
+
+.shop-toolbar,
+.coin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 14px;
+  margin: 0 0 28px;
+  padding: 18px;
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.toolbar-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.toolbar-field--search {
+  flex: 2 1 260px;
+}
+
+.toolbar-field label,
+.shop-toolbar label,
+.coin-toolbar label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.shop-search,
+.shop-select,
+.shop-toolbar input[type="search"],
+.shop-toolbar input[type="text"],
+.shop-toolbar select,
+.coin-toolbar input[type="search"],
+.coin-toolbar input[type="text"],
+.coin-toolbar select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.shop-search::placeholder,
+.shop-toolbar input::placeholder,
+.coin-toolbar input::placeholder {
+  color: var(--muted);
+}
+
+.shop-search:hover,
+.shop-select:hover,
+.shop-toolbar input:hover,
+.shop-toolbar select:hover,
+.coin-toolbar input:hover,
+.coin-toolbar select:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.shop-results-count,
+.coin-count {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ---------- Coin grid ---------- */
+/* Own grid so the shop keeps 3 per row on desktop, drops to
+   2 on tablet and 1 on small phones, instead of inheriting
+   style.css's .grid-3 collapse straight to 1 column at 850px. */
+
+.coin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* ---------- Coin cards ---------- */
+/* Works standalone, or combined with the existing
+   class="card sale-card coin-card". */
+
+.coin-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  background: var(--surface);
+  /* Performance: no backdrop blur on cards. There are 100+ of them over
+     the animated maze canvas, and each blurred card re-blurs the moving
+     backdrop every frame. Explicit `none` overrides style.css .card.
+     Header/toolbar keep their blur (1-2 surfaces). Card opacity is
+     raised in the polish pass below so the look barely changes. */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  /* Skip layout/paint for off-screen cards; intrinsic size reserves
+     roughly one card's height so the scrollbar stays stable. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (hover: hover) {
+  .coin-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(129, 140, 248, 0.45);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+  }
+}
+
+.coin-card:focus-within {
+  border-color: rgba(129, 140, 248, 0.6);
+}
+
+.coin-card-link {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Image area: fixed 4/3 shape whatever photo is dropped in. */
+.coin-media,
+.coin-image-wrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.coin-media img,
+.coin-image-wrap img,
+.coin-card .coin-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Shown until a real photo exists for the coin. */
+.coin-placeholder {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(129, 140, 248, 0.16), transparent 58%),
+    var(--surface-2);
+}
+
+.coin-placeholder::before {
+  content: "";
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.02) 62%);
+  box-shadow: inset 0 0 0 6px rgba(0, 0, 0, 0.18);
+}
+
+.coin-placeholder-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.coin-placeholder-note {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.coin-body,
+.coin-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 6px;
+  padding: 20px;
+}
+
+.coin-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.coin-meta,
+.coin-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.coin-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.coin-price {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.coin-price .coin-currency,
+.coin-currency {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.qty-badge,
+.coin-qty-badge,
+.quantity-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(79, 70, 229, 0.3);
+  border: 1px solid rgba(129, 140, 248, 0.4);
+  color: #a5b4fc;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.sold-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.coin-card--sold .coin-media img {
+  filter: grayscale(0.7);
+  opacity: 0.65;
+}
+
+.coin-empty {
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+/* ---------- Coin detail page ---------- */
+
+.coin-detail {
+  color-scheme: dark;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 22px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.back-link:hover {
+  color: #ffffff;
+}
+
+.coin-detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 32px;
+  align-items: start;
+}
+
+/* Gallery: main image + thumbnails */
+.coin-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.gallery-main {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.gallery-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-main .coin-placeholder {
+  border-radius: var(--radius);
+}
+
+.gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 10px;
+}
+
+.gallery-thumb {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (hover: hover) {
+  .gallery-thumb:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+}
+
+.gallery-thumb.active,
+.gallery-thumb[aria-current="true"] {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 1px #818cf8;
+}
+
+/* Details column */
+.coin-details {
+  min-width: 0;
+  padding: 26px;
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.coin-detail-title {
+  margin: 0 0 6px;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.coin-detail-meta {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+.coin-detail-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 22px;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+/* Spec / details table */
+.details-table,
+.coin-specs {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.details-table th,
+.details-table td,
+.coin-specs th,
+.coin-specs td {
+  padding: 11px 4px;
+  vertical-align: top;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.details-table tr:last-child th,
+.details-table tr:last-child td,
+.coin-specs tr:last-child th,
+.coin-specs tr:last-child td {
+  border-bottom: none;
+}
+
+.details-table th,
+.coin-specs th {
+  width: 38%;
+  padding-right: 18px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.details-table td,
+.coin-specs td {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.details-table a,
+.coin-specs a {
+  color: #a5b4fc;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.details-table a:hover,
+.coin-specs a:hover {
+  color: #ffffff;
+}
+
+/* Contact / buy box */
+.contact-box,
+.coin-contact {
+  margin-top: 24px;
+  padding: 22px;
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(129, 140, 248, 0.4);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.contact-box h2,
+.contact-box h3,
+.coin-contact h2,
+.coin-contact h3 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.contact-box p,
+.coin-contact p {
+  margin: 0 0 14px;
+  color: var(--muted);
+}
+
+.contact-button,
+.coin-contact-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 22px;
+  border: 1px solid rgba(129, 140, 248, 0.55);
+  border-radius: 10px;
+  background: var(--accent);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .contact-button:hover,
+  .coin-contact-button:hover {
+    transform: translateY(-2px);
+    background: #4338ca;
+    border-color: rgba(165, 180, 252, 0.8);
+  }
+}
+
+/* ---------- Accessible focus states ---------- */
+
+.shop-toolbar :focus-visible,
+.coin-toolbar :focus-visible,
+.coin-card a:focus-visible,
+.coin-detail a:focus-visible,
+.gallery-thumb:focus-visible,
+.contact-button:focus-visible,
+.coin-contact-button:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 3px;
+}
+
+.shop-search:focus,
+.shop-select:focus,
+.shop-toolbar input:focus,
+.shop-toolbar select:focus,
+.coin-toolbar input:focus,
+.coin-toolbar select:focus {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.35);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 850px) {
+  .coin-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .coin-detail-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .shop-toolbar,
+  .coin-toolbar {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .coin-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar-field,
+  .toolbar-field--search {
+    flex-basis: 100%;
+  }
+
+  .coin-details,
+  .contact-box,
+  .coin-contact {
+    padding: 20px;
+  }
+
+  .details-table th,
+  .coin-specs th {
+    width: 44%;
+    padding-right: 12px;
+  }
+
+  .contact-button,
+  .coin-contact-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coin-card,
+  .gallery-thumb,
+  .contact-button,
+  .coin-contact-button {
+    transition: none;
+  }
+
+  .coin-card:hover,
+  .gallery-thumb:hover,
+  .contact-button:hover,
+  .coin-contact-button:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Compatibility with forsale.html / coin.html markup ---------- */
+
+.shop-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 14px;
+  margin: 0 0 18px;
+  padding: 18px;
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color-scheme: dark;
+}
+
+.shop-controls .shop-search {
+  flex: 2 1 260px;
+  width: auto;
+}
+
+.shop-controls .shop-filter,
+.shop-controls .shop-sort {
+  flex: 1 1 180px;
+  min-height: 44px;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.shop-controls .shop-filter:focus,
+.shop-controls .shop-sort:focus {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.35);
+}
+
+.results-count {
+  margin: 0 0 20px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.shop-empty {
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+/* Grid used by forsale.html: 3 desktop, 2 tablet, 1 small phone. */
+#coin-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.coin-card .coin-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border);
+}
+
+.coin-card .coin-placeholder {
+  border-bottom: 1px solid var(--border);
+}
+
+.coin-card .sale-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.coin-card .coin-price {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.coin-qty {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.coin-main-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.coin-main-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.coin-main-photo .coin-placeholder,
+.gallery-main .coin-placeholder,
+.coin-media .coin-placeholder {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+}
+
+.coin-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.coin-thumbs:empty {
+  display: none;
+}
+
+.coin-thumb {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.coin-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (hover: hover) {
+  .coin-thumb:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+}
+
+.coin-thumb.active,
+.coin-thumb[aria-current="true"] {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 1px #818cf8;
+}
+
+.coin-thumb:focus-visible,
+.shop-controls :focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 3px;
+}
+
+.coin-details-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.coin-details-table th,
+.coin-details-table td {
+  padding: 11px 4px;
+  vertical-align: top;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.coin-details-table tr:last-child th,
+.coin-details-table tr:last-child td {
+  border-bottom: none;
+}
+
+.coin-details-table th {
+  width: 38%;
+  padding-right: 18px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.coin-details-table td {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.coin-details-table a {
+  color: #a5b4fc;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.coin-details-table a:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 850px) {
+  #coin-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .shop-controls {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  #coin-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .shop-controls .shop-search,
+  .shop-controls .shop-filter,
+  .shop-controls .shop-sort {
+    flex-basis: 100%;
+    width: 100%;
+  }
+
+  .coin-details-table th {
+    width: 44%;
+    padding-right: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coin-thumb {
+    transition: none;
+  }
+
+  .coin-thumb:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Class-match audit fixes (forsale.html / coin.html) ---------- */
+
+/* Detail info column: was the one HTML class with no selector. */
+.coin-info {
+  min-width: 0;
+  align-self: start;
+}
+
+.coin-gallery {
+  align-self: start;
+}
+
+/* Detail price: .coin-price (card size) was overriding
+   style.css .highlighted-price at equal specificity. */
+.coin-info .coin-price {
+  margin: 0 0 6px;
+  font-size: 1.7rem;
+}
+
+.coin-info .coin-qty {
+  margin: 0 0 18px;
+}
+
+/* Contact box nested inside the info card: avoid double shadow/surface. */
+.coin-info .coin-contact {
+  background: var(--surface-2);
+  box-shadow: none;
+}
+
+/* Qty badge sits inline after the price inside .coin-price on cards. */
+.coin-price .qty-badge {
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+/* Placeholder text: pages use plain <span>s, not
+   .coin-placeholder-name / .coin-placeholder-note. */
+.coin-placeholder > span {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.coin-placeholder > span + span {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Gallery thumbs: flex gap on .coin-gallery already spaces them;
+   the margin-top on .coin-thumbs doubled it. */
+.coin-gallery .coin-thumbs {
+  margin-top: 0;
+}
+
+/* Empty state must respect the hidden attribute. */
+.shop-empty[hidden] {
+  display: none;
+}
+
+/* Focus states matching actual markup: the card itself is the <a>,
+   and .back-link sits outside .coin-detail. */
+a.coin-card:focus-visible,
+.back-link:focus-visible,
+.coin-info a:focus-visible,
+.coin-details-table a:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 3px;
+}
+
+/* Accessibility helpers used by both pages (also inlined in <head>;
+   kept here so the stylesheet is self-contained). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 200;
+  background: var(--surface-2);
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ============================================================
+   Professional polish pass — visual hierarchy, spacing,
+   card refinement and price emphasis. Appended last so it
+   refines the rules above without touching style.css,
+   the header/nav, or the maze background.
+   ============================================================ */
+
+/* ---------- Page rhythm & hierarchy ---------- */
+
+/* Keep the subtitle from running the full container width;
+   a measured line length reads as intentional, not default. */
+.section-subtitle {
+  max-width: 62ch;
+  line-height: 1.65;
+}
+
+.results-count {
+  margin: 0 0 22px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---------- Toolbar refinement ---------- */
+
+.shop-controls {
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 14px;
+  /* Hairline top highlight: the "lit edge" that separates a
+     crafted glass panel from a flat translucent box. */
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.shop-controls .shop-search,
+.shop-controls .shop-filter,
+.shop-controls .shop-sort {
+  min-height: 46px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(7, 9, 14, 0.55);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.shop-controls .shop-search::placeholder {
+  color: rgba(136, 149, 167, 0.8);
+}
+
+/* Native select arrow sits too close to the edge in dark mode. */
+.shop-controls select {
+  padding-right: 36px;
+}
+
+/* ---------- Coin cards ---------- */
+
+.coin-card {
+  /* Subtle vertical gradient + lit top edge over the base surface. */
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 42%),
+    /* --surface at 0.94 instead of 0.88: compensates for the dropped
+       backdrop blur so cards stay equally solid over the maze. */
+    rgba(15, 18, 26, 0.94);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+@media (hover: hover) {
+  .coin-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(129, 140, 248, 0.55);
+    box-shadow:
+      0 22px 48px rgba(0, 0, 0, 0.6),
+      0 0 0 1px rgba(129, 140, 248, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* Photo settles forward slightly; placeholder disc brightens. */
+  .coin-card:hover .coin-photo {
+    transform: scale(1.03);
+  }
+
+  .coin-card:hover .coin-placeholder::before {
+    border-color: rgba(165, 180, 252, 0.45);
+  }
+}
+
+.coin-card:active {
+  transform: translateY(-2px);
+}
+
+/* Coins are round: `cover` crops rims. `contain` on a softly
+   lit backdrop presents the whole coin like a dealer tray. */
+.coin-card .coin-photo {
+  object-fit: contain;
+  padding: 14px;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(129, 140, 248, 0.13), transparent 62%),
+    var(--surface-2);
+  transition: transform 0.35s ease;
+}
+
+.coin-card .sale-content {
+  gap: 4px;
+  padding: 18px 20px 20px;
+}
+
+/* Card titles are <h2> (a11y); style.css only styles .card h3,
+   so without this they render at browser-default size/margin. */
+.coin-card .sale-content h2 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  /* Even card heights across a row despite long titles. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.8em;
+}
+
+.coin-card .coin-meta {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Price row: divider above, tabular figures so prices align
+   down the grid, badge pushed to the opposite edge. */
+.coin-card .coin-price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+.coin-card .coin-price .qty-badge {
+  margin-left: 0;
+  flex-shrink: 0;
+}
+
+/* Placeholder: quieter, more deliberate. */
+.coin-placeholder {
+  gap: 12px;
+  padding: 28px 24px;
+}
+
+.coin-placeholder::before {
+  width: 76px;
+  height: 76px;
+  transition: border-color 0.25s ease;
+}
+
+.coin-placeholder > span {
+  font-size: 0.92rem;
+  line-height: 1.45;
+  max-width: 26ch;
+}
+
+.coin-placeholder > span + span {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+}
+
+/* ---------- Detail page ---------- */
+
+/* Long coin names at section-title size overwhelm the layout. */
+.coin-detail .section-title,
+#coin-detail .section-title {
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  line-height: 1.18;
+  max-width: 22ch;
+}
+
+.back-link {
+  margin-bottom: 18px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.coin-gallery.card,
+.coin-info.card {
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.coin-gallery.card {
+  padding: 18px;
+}
+
+.coin-info.card {
+  padding: 28px;
+}
+
+.coin-main-photo {
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(129, 140, 248, 0.13), transparent 62%),
+    var(--surface-2);
+}
+
+.coin-main-photo img {
+  object-fit: contain;
+  padding: 18px;
+}
+
+.coin-thumb img {
+  object-fit: contain;
+  padding: 6px;
+  background: var(--surface-2);
+}
+
+/* Price is the decision point: largest element in the column,
+   white (not style.css's blue .highlighted-price), tabular. */
+.coin-info .coin-price {
+  margin: 0 0 4px;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+.coin-info .coin-qty {
+  margin: 0 0 22px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Spec table: label column reads as labels, values as data. */
+.coin-details-table th,
+.coin-details-table td {
+  padding: 12px 4px;
+}
+
+.coin-details-table th {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  /* Align label baseline with the value's first line. */
+  padding-top: 15px;
+}
+
+.coin-details-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.coin-details-table tbody tr {
+  transition: background 0.15s ease;
+}
+
+@media (hover: hover) {
+  .coin-details-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.025);
+  }
+}
+
+/* Contact box: the one accent moment on the page. */
+.coin-info .coin-contact {
+  margin-top: 26px;
+  padding: 22px;
+  border: 1px solid rgba(129, 140, 248, 0.45);
+  background:
+    linear-gradient(180deg, rgba(79, 70, 229, 0.14), rgba(79, 70, 229, 0.04)),
+    var(--surface-2);
+}
+
+.coin-contact h2,
+.coin-contact h3 {
+  letter-spacing: -0.01em;
+}
+
+.contact-button,
+.coin-contact-button {
+  min-height: 48px;
+  padding: 12px 26px;
+  border-radius: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 24px rgba(79, 70, 229, 0.35);
+}
+
+@media (hover: hover) {
+  .contact-button:hover,
+  .coin-contact-button:hover {
+    box-shadow: 0 12px 30px rgba(79, 70, 229, 0.45);
+  }
+}
+
+/* ---------- Finishing touches ---------- */
+
+::selection {
+  background: rgba(79, 70, 229, 0.55);
+  color: #ffffff;
+}
+
+.shop-empty {
+  padding: 64px 24px;
+  font-size: 1rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+@media (max-width: 850px) {
+  .coin-info.card {
+    padding: 24px;
+  }
+
+  .coin-card .sale-content h2 {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .coin-card .sale-content {
+    padding: 16px 18px 18px;
+  }
+
+  .coin-gallery.card {
+    padding: 12px;
+  }
+
+  .coin-info.card {
+    padding: 20px;
+  }
+
+  .coin-info .coin-price {
+    font-size: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coin-card,
+  .coin-card .coin-photo,
+  .coin-placeholder::before,
+  .coin-details-table tbody tr {
+    transition: none;
+  }
+
+  .coin-card:hover,
+  .coin-card:active,
+  .coin-card:hover .coin-photo {
+    transform: none;
+  }
+}
+
+/* ============================================================
+   Mobile fixes — appended last, everything below is inside
+   max-width queries so the desktop look is untouched.
+   ============================================================ */
+
+@media (max-width: 600px) {
+  /* Nav: logo + 5 links overflowed small screens. Let the bar
+     wrap, tighten the links, and give each link real tap
+     padding (the padding replaces the old 24px gap as the
+     spacing, so links stay visually separated). */
+  .nav {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding: 10px 0;
+  }
+
+  .site-logo-image {
+    width: 36px;
+    height: 36px;
+  }
+
+  .nav-links {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0 2px;
+  }
+
+  .nav-links a {
+    padding: 11px 7px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  /* Controls at 1rem (16px): anything smaller makes iOS Safari
+     auto-zoom the page when the search box is focused. */
+  .shop-controls .shop-search,
+  .shop-controls .shop-filter,
+  .shop-controls .shop-sort,
+  .shop-toolbar input[type="search"],
+  .shop-toolbar input[type="text"],
+  .shop-toolbar select,
+  .coin-toolbar input[type="search"],
+  .coin-toolbar input[type="text"],
+  .coin-toolbar select,
+  .shop-search,
+  .shop-select {
+    font-size: 1rem;
+  }
+
+  /* Back link: full 44px tap target. Negative-feeling margin
+     adjustment keeps the visual spacing where it was. */
+  .back-link {
+    min-height: 44px;
+    padding: 10px 10px 10px 0;
+    margin-bottom: 8px;
+  }
+
+  /* Placeholder: shrink the disc and cap the coin name at two
+     lines so disc + name + note fit the 4/3 box instead of
+     clipping against the card's overflow: hidden. */
+  .coin-placeholder {
+    gap: 6px;
+    padding: 14px 12px;
+  }
+
+  .coin-placeholder::before {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+  }
+
+  .coin-card .coin-placeholder::before {
+    width: 44px;
+    height: 44px;
+  }
+
+  .coin-placeholder > span:first-of-type,
+  .coin-placeholder-name {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.85rem;
+    line-height: 1.35;
+  }
+
+  .coin-placeholder > span + span,
+  .coin-placeholder-note {
+    font-size: 0.65rem;
+  }
+}
+
+/* Grid: keep 2 columns through the phone range instead of
+   collapsing to 1 at 560px; single column only at 420px and
+   below, where two cards get too narrow to read. */
+@media (max-width: 560px) {
+  .coin-grid,
+  #coin-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  /* Narrower cards need tighter interiors. */
+  .coin-card .sale-content {
+    padding: 14px 14px 16px;
+  }
+
+  .coin-card .sale-content h2 {
+    font-size: 0.98rem;
+  }
+
+  .coin-card .coin-price {
+    flex-wrap: wrap;
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .coin-grid,
+  #coin-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   Mobile final polish — max-width queries only, desktop
+   styling untouched.
+   ============================================================ */
+
+@media (max-width: 850px) {
+  /* Related coins: 2 per row instead of style.css collapsing
+     .grid-3 straight to one long column. */
+  .related-coins .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Nav tap targets: links and logo reach ~44px tall. */
+  .nav-links a {
+    padding: 13px 7px;
+  }
+
+  .logo-image-link {
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Gallery thumbs: 2-8 photos, 4 across on a typical phone
+     instead of 2 oversized rows. Still well over 44px. */
+  .coin-thumbs {
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    gap: 8px;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Toolbar: search full width, the three selects two per row
+     (was four stacked 46px rows pushing coins below the fold).
+     min-width: 0 lets long sort labels truncate, not overflow. */
+  .shop-controls {
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .shop-controls .shop-search {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .shop-controls .shop-filter,
+  .shop-controls .shop-sort {
+    flex: 1 1 calc(50% - 5px);
+    min-width: 0;
+    width: auto;
+  }
+
+  .shop-controls .shop-clear {
+    flex: 1 1 100%;
+    min-height: 44px;
+  }
+
+  /* Placeholder inside narrow 2-column cards (~160px wide,
+     ~120px tall): smaller disc/padding so disc + 2-line name
+     + note fit without clipping. */
+  .coin-card .coin-placeholder {
+    gap: 4px;
+    padding: 10px 8px;
+  }
+
+  .coin-card .coin-placeholder::before {
+    width: 36px;
+    height: 36px;
+  }
+
+  .coin-card .coin-placeholder > span:first-of-type {
+    font-size: 0.8rem;
+  }
+
+  /* Spec table: narrower label column leaves values room. */
+  .coin-details-table {
+    font-size: 0.9rem;
+  }
+
+  .coin-details-table th {
+    width: 38%;
+  }
+}
+
+/* Grid: 2 columns on real phones (360-430px were falling into
+   the old 420px single-column rule). Single column only on
+   very small screens where two cards stop being readable. */
+@media (max-width: 420px) {
+  .coin-grid,
+  #coin-grid,
+  .related-coins .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .coin-card .sale-content {
+    padding: 12px 12px 14px;
+  }
+
+  .coin-card .sale-content h2 {
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .coin-grid,
+  #coin-grid,
+  .related-coins .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}

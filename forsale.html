@@ -3,61 +3,147 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>For Sale</title>
+  <title>Silver Coins for Sale in Canada | Christavakoli</title>
+  <meta name="description" content="Silver coins for sale in Canadian dollars — Canadian, US and world silver coins including Morgan and Peace dollars, Canadian silver dollars, and low-mintage issues. Prices updated with the silver market." />
+  <link rel="canonical" href="https://www.christavakoli.com/forsale.html" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Christavakoli" />
+  <meta property="og:title" content="Silver Coins for Sale in Canada | Christavakoli" />
+  <meta property="og:description" content="Canadian, US and world silver coins for sale in CAD. Prices updated with the silver market." />
+  <meta property="og:url" content="https://www.christavakoli.com/forsale.html" />
+  <!-- og:image falls back to the existing repo logo: og-coins.png is binary and cannot go through the UTF-8 snapshot push. Upload og-coins.png (exported from og-coins.svg) manually via GitHub web UI, then point og:image/twitter:image back to it and restore summary_large_image + 1200x630 tags. -->
+  <meta property="og:image" content="https://www.christavakoli.com/logowebsite1.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="Christavakoli logo" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Silver Coins for Sale in Canada | Christavakoli" />
+  <meta name="twitter:description" content="Canadian, US and world silver coins for sale in CAD. Prices updated with the silver market." />
+  <meta name="twitter:image" content="https://www.christavakoli.com/logowebsite1.png" />
+  <meta name="twitter:image:alt" content="Christavakoli logo" />
   <link rel="icon" type="image/png" href="logowebsite1.png" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="coin-shop.css" />
+  <style>
+    .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+    .skip-link{position:absolute;left:16px;top:-48px;z-index:200;background:var(--surface-2);color:#fff;padding:10px 16px;border-radius:8px;transition:top .15s ease}
+    .skip-link:focus{top:12px}
+    .shop-clear{flex:0 1 auto;min-height:44px;padding:10px 16px;font:inherit;font-size:.95rem;color:var(--text);background:transparent;border:1px solid var(--border);border-radius:10px;cursor:pointer}
+    .shop-clear:hover{border-color:rgba(255,255,255,.28)}
+    .shop-clear:focus-visible{outline:2px solid #a5b4fc;outline-offset:3px}
+    .shop-clear[hidden]{display:none}
+    .shop-freshness{margin:-8px 0 20px;color:var(--muted);font-size:.92rem}
+    .shop-freshness strong{color:var(--text);font-weight:600}
+    .contact-box{margin-top:32px}
+  </style>
+  <noscript>
+    <style>
+      /* Search/filter/sort and the results count need JavaScript. */
+      .shop-controls, .results-count { display: none; }
+    </style>
+  </noscript>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to coin listings</a>
   <header class="site-header">
     <div class="container nav">
-      <a href="index.html" class="logo-image-link">
-        <img src="logowebsite1.png" alt="Logo" class="site-logo-image" />
+      <a href="index.html" class="logo-image-link" aria-label="Christavakoli — home">
+        <img src="logowebsite1.png" alt="" width="40" height="40" class="site-logo-image" />
       </a>
-      <nav class="nav-links">
-        <a href="index.html" class="active">Home</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
         <a href="market.html">Market</a>
-        <a href="forsale.html">For Sale</a>
+        <a href="forsale.html" class="active" aria-current="page">For Sale</a>
         <a href="blog.html">Blog</a>
         <a href="./tools/">Tools</a>
       </nav>
     </div>
   </header>
 
-  <main class="section">
+  <main class="section" id="main" tabindex="-1">
     <div class="container">
-      <h1 class="section-title">For Sale</h1>
+      <h1 class="section-title">Coins For Sale</h1>
       <p class="section-subtitle">
-        Item listings with photos and descriptions.
+        Silver coins for sale, priced in Canadian dollars. Click a coin for photos and full details.
+      </p>
+      <p class="shop-freshness" id="shop-freshness">
+        <strong>108 listings</strong> · prices in CAD · silver spot C$59.30/oz · updated Dec 22, 2026
       </p>
 
-      <div class="grid grid-3">
-        <article class="card sale-card">
-          <img src="https://via.placeholder.com/600x400?text=Item+1" alt="Item 1">
-          <div class="sale-content">
-            <h3>Item One</h3>
-            <p>Short description of the item.</p>
-            <p><strong>Price:</strong> $100</p>
-          </div>
-        </article>
-
-        <article class="card sale-card">
-          <img src="https://via.placeholder.com/600x400?text=Item+2" alt="Item 2">
-          <div class="sale-content">
-            <h3>Item Two</h3>
-            <p>Short description of the item.</p>
-            <p><strong>Price:</strong> $180</p>
-          </div>
-        </article>
-
-        <article class="card sale-card">
-          <img src="https://via.placeholder.com/600x400?text=Item+3" alt="Item 3">
-          <div class="sale-content">
-            <h3>Item Three</h3>
-            <p>Short description of the item.</p>
-            <p><strong>Price:</strong> $250</p>
-          </div>
-        </article>
+      <div class="shop-controls" role="search" aria-label="Search and filter coins">
+        <label class="visually-hidden" for="coin-search">Search coins</label>
+        <input
+          type="search"
+          id="coin-search"
+          class="shop-search"
+          placeholder="Search: Morgan, 1964, dime, Canada…" autocomplete="off" spellcheck="false"
+          aria-label="Search coins"
+        />
+        <label class="visually-hidden" for="coin-country">Country</label>
+        <select id="coin-country" class="shop-filter" aria-label="Filter by country">
+          <option value="">All countries</option>
+        </select>
+        <label class="visually-hidden" for="coin-price">Price range</label>
+        <select id="coin-price" class="shop-filter" aria-label="Filter by price range">
+          <option value="">Any price</option>
+          <option value="0-10">Under C$10.00</option>
+          <option value="10-25">C$10.00 – C$24.99</option>
+          <option value="25-50">C$25.00 – C$49.99</option>
+          <option value="50-">C$50.00 and up</option>
+        </select>
+        <label class="visually-hidden" for="coin-sort">Sort by</label>
+        <select id="coin-sort" class="shop-sort" aria-label="Sort coins">
+          <option value="price-desc" selected>Sort: Price, high to low</option>
+          <option value="price-asc">Sort: Price, low to high</option>
+          <option value="year-asc">Sort: Year, oldest first</option>
+          <option value="year-desc">Sort: Year, newest first</option>
+          <option value="name">Sort: Name, A to Z</option>
+        </select>
+        <button type="button" id="coin-clear" class="shop-clear" hidden>Clear filters</button>
       </div>
+
+      <p class="results-count" id="results-count" role="status" aria-live="polite"></p>
+
+      <div class="grid grid-3" id="coin-grid"></div>
+
+      <noscript>
+        <p class="shop-empty">
+          The coin listings need JavaScript to display. Please enable JavaScript
+          in your browser to browse the coins for sale — or use the contact
+          details below and ask what's available.
+        </p>
+      </noscript>
+
+      <p class="shop-empty" id="shop-empty" hidden>No coins match those filters. Try fewer words, or clear the filters to see every coin.</p>
+
+      <section class="card contact-box" aria-labelledby="how-to-buy-title">
+        <h2 id="how-to-buy-title">How to buy</h2>
+      
+        <ol>
+          <li>Find a coin you like and note its name and year.</li>
+          <li>Email <a href="mailto:cetinquiries@gmail.com?subject=Coin%20inquiry"><strong>cetinquiries@gmail.com</strong></a> with the coin(s) you want.</li>
+          <li>I'll confirm availability and the total.</li>
+          <li>Pay by <strong>e-transfer or crypto</strong>, or pay at <strong>local pickup</strong>.</li>
+        </ol>
+      
+        <p>First confirmed buyer gets the coin — a message alone doesn't hold it until we've agreed on the sale.</p>
+      
+        <p>Local pickup available. For shipping or any other questions, contact for inquiries.</p>
+      
+        <a class="contact-button" href="mailto:cetinquiries@gmail.com?subject=Coin%20inquiry">Email for inquiries</a>
+      
+        <p class="meta">
+          <strong>Condition:</strong> most coins are circulated unless the listing says otherwise
+          (proof, specimen, or prooflike). Photos are of the actual coin you'll receive, and I don't
+          assign or guarantee grades — condition is as shown. More photos on request, just ask.
+        </p>
+      
+        <p class="meta">
+          <strong>Prices:</strong> all prices are in Canadian dollars (CAD), updated with the silver
+          market, and may change until a sale is confirmed — the price we agree on when I confirm
+          your order is the price you pay. Coins marked <strong>Sold</strong> are no longer available.
+        </p>
+      </section>
     </div>
   </main>
 
@@ -68,5 +154,255 @@
   </footer>
 
   <script src="background.js"></script>
+  <script src="coins-data.js"></script>
+  <script>
+    (function () {
+      var coins = Array.isArray(window.COINS) ? window.COINS.slice() : [];
+
+      // Trust/freshness line from COIN_META (static fallback in markup).
+      (function () {
+        var meta = window.COIN_META || {};
+        var el = document.getElementById("shop-freshness");
+        if (!el || !coins.length) return;
+        var parts = ["<strong>" + coins.length + " listings</strong>", "prices in CAD"];
+        if (meta.spotCAD) parts.push("silver spot C$" + Number(meta.spotCAD).toFixed(2) + "/oz");
+        if (meta.updated) {
+          var d = new Date(meta.updated + "T00:00:00");
+          parts.push("updated " + (isNaN(d) ? meta.updated
+            : d.toLocaleDateString("en-CA", { month: "short", day: "numeric", year: "numeric" })));
+        }
+        el.innerHTML = parts.join(" · ");
+      })();
+
+      var grid = document.getElementById("coin-grid");
+      var searchInput = document.getElementById("coin-search");
+      var countrySelect = document.getElementById("coin-country");
+      var sortSelect = document.getElementById("coin-sort");
+      var priceSelect = document.getElementById("coin-price");
+      var clearButton = document.getElementById("coin-clear");
+      var resultsCount = document.getElementById("results-count");
+      var emptyMessage = document.getElementById("shop-empty");
+
+      function escapeHtml(value) {
+        return String(value == null ? "" : value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatPrice(price) {
+        var amount = Number(price) || 0;
+        return "C$" + amount.toLocaleString("en-CA", {
+          minimumFractionDigits: 2, maximumFractionDigits: 2
+        });
+      }
+
+      // Photos that 404'd once (not uploaded yet) are remembered, so
+      // re-renders from search/filter/sort render the placeholder directly
+      // instead of re-requesting the missing file every time.
+      var failedPhotos = new Set();
+      grid.addEventListener("error", function (event) {
+        var img = event.target;
+        if (!img || img.tagName !== "IMG" || !img.dataset.photo) return;
+        failedPhotos.add(img.dataset.photo);
+        img.outerHTML = img.dataset.placeholder;
+      }, true); // capture: resource error events don't bubble
+
+      function placeholderHtml(coin) {
+        return '<div class="coin-placeholder" aria-hidden="true"><span>' +
+          escapeHtml(coin.name) + "</span></div>";
+      }
+
+      // Populate the country filter from the data.
+      var issuers = [];
+      coins.forEach(function (coin) {
+        if (coin.issuer && issuers.indexOf(coin.issuer) === -1) {
+          issuers.push(coin.issuer);
+        }
+      });
+      issuers.sort(function (a, b) { return a.localeCompare(b); });
+      issuers.forEach(function (issuer) {
+        var n = coins.filter(function (c) { return c.issuer === issuer; }).length;
+        var option = document.createElement("option");
+        option.value = issuer;
+        option.textContent = issuer + " (" + n + ")";
+        countrySelect.appendChild(option);
+      });
+
+      // Card photos are decorative here: the card link + <h2> name
+      // already announce the coin, so alt="" avoids duplicate reading.
+
+      function cardHtml(coin, index) {
+        var photo = coin.photos && coin.photos.length ? coin.photos[0] : "";
+        var eager = index < 3;
+        var photoHtml = photo && !failedPhotos.has(photo)
+          ? '<img class="coin-photo" src="' + escapeHtml(photo) + '" alt=""' +
+            ' width="800" height="800" decoding="async" ' +
+            (eager ? 'loading="eager" fetchpriority="high" ' : 'loading="lazy" ') +
+            'data-photo="' + escapeHtml(photo) + '" ' +
+            'data-placeholder="' + escapeHtml(placeholderHtml(coin)) + '">'
+          : placeholderHtml(coin);
+
+        var meta = coin.issuer || ""; // year already in coin name
+        var qtyBadge = coin.qty > 1
+          ? '<span class="qty-badge">' + escapeHtml(coin.qty) + " available</span>"
+          : (coin.qty <= 0 ? '<span class="qty-badge sold-badge">Sold</span>' : "");
+
+        return '<a class="card sale-card coin-card" href="coin.html?id=' +
+          encodeURIComponent(coin.id) + '">' +
+          photoHtml +
+          '<div class="sale-content">' +
+            "<h2>" + escapeHtml(coin.name) + "</h2>" +
+            (meta ? '<p class="coin-meta">' + escapeHtml(meta) + "</p>" : "") +
+            '<p class="coin-price"><strong>' + formatPrice(coin.price) + "</strong>" +
+              qtyBadge + "</p>" +
+          "</div>" +
+        "</a>";
+      }
+
+      function normalize(value) {
+        return String(value == null ? "" : value).toLowerCase()
+          // Expand vulgar fractions before stripping non-alphanumerics,
+          // so "½ Dollar" is searchable as "half dollar" / "1 2 dollar".
+          .replace(/½/g, " 1 2 ").replace(/¼/g, " 1 4 ")
+          .replace(/¾/g, " 3 4 ")
+          .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9]+/g, " ").trim();
+      }
+      // Collector vocabulary -> words actually present in the data.
+      var ALIASES = {
+        usa: "united states", us: "united states", america: "united states",
+        american: "united states", uk: "united kingdom", britain: "united kingdom",
+        british: "united kingdom", england: "united kingdom",
+        dime: "10 cents", dimes: "10 cents", quarter: "25 cents",
+        quarters: "25 cents", nickel: "5 cents", nickels: "5 cents",
+        penny: "1 cent", dollar: "dollar", dollars: "dollar",
+        half: "1 2", pl: "prooflike"
+      };
+      function haystackFor(coin) {
+        if (!coin._haystack) {
+          coin._haystack = " " + normalize([
+            coin.name, coin.title, coin.issuer, coin.year, coin.mintmark,
+            coin.id, coin.reference, coin.composition, coin.comment
+          ].join(" ")) + " ";
+        }
+        return coin._haystack;
+      }
+      function matchesQuery(coin, tokens) {
+        var haystack = haystackFor(coin);
+        return tokens.every(function (token) {
+          var expanded = ALIASES[token] || token;
+          return expanded.split(" ").every(function (word) {
+            // Numbers and single letters (mintmarks) must match a whole
+            // word, so "10" does not match 100/2010 and "d" matches only D.
+            if (/^[0-9]+$/.test(word) || word.length === 1) {
+              return haystack.indexOf(" " + word + " ") !== -1;
+            }
+            return haystack.indexOf(word) !== -1;
+          });
+        });
+      }
+      function syncUrl() {
+        try {
+          var params = new URLSearchParams();
+          if (searchInput.value.trim()) params.set("q", searchInput.value.trim());
+          if (countrySelect.value) params.set("country", countrySelect.value);
+          if (priceSelect.value) params.set("price", priceSelect.value);
+          if (sortSelect.value !== "price-desc") params.set("sort", sortSelect.value);
+          var qs = params.toString();
+          history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
+        } catch (e) { /* file:// or old browser: filtering still works */ }
+      }
+      function applyUrlParams() {
+        try {
+          var params = new URLSearchParams(location.search);
+          if (params.get("q")) searchInput.value = params.get("q");
+          var country = params.get("country");
+          if (country && issuers.indexOf(country) !== -1) countrySelect.value = country;
+          var price = params.get("price");
+          if (price && ["0-10","10-25","25-50","50-"].indexOf(price) !== -1) priceSelect.value = price;
+          var sort = params.get("sort");
+          if (sort === "year") sort = "year-asc"; // legacy links
+          if (sort && ["price-desc","price-asc","year-asc","year-desc","name"].indexOf(sort) !== -1) sortSelect.value = sort;
+        } catch (e) { /* ignore */ }
+      }
+
+      function render() {
+        var tokens = normalize(searchInput.value).split(" ").filter(Boolean);
+        var priceBand = priceSelect.value;
+        var country = countrySelect.value;
+        var sort = sortSelect.value;
+
+        var visible = coins.filter(function (coin) {
+          if (country && coin.issuer !== country) return false;
+          if (priceBand) {
+            var parts = priceBand.split("-");
+            var lo = Number(parts[0]), hi = parts[1] === "" ? Infinity : Number(parts[1]);
+            if (!(coin.price >= lo && coin.price < hi)) return false;
+          }
+          return !tokens.length || matchesQuery(coin, tokens);
+        });
+
+        visible.sort(function (a, b) {
+          if (sort === "price-asc") return (a.price || 0) - (b.price || 0);
+          if (sort === "year-asc" || sort === "year-desc") {
+            var dir = sort === "year-asc" ? 1 : -1;
+            var yearA = a.year == null ? (dir > 0 ? Infinity : -Infinity) : a.year;
+            var yearB = b.year == null ? (dir > 0 ? Infinity : -Infinity) : b.year;
+            return dir * (yearA - yearB) || (b.price || 0) - (a.price || 0);
+          }
+          if (sort === "name") return String(a.name).localeCompare(String(b.name));
+          return (b.price || 0) - (a.price || 0); // price-desc (default)
+        });
+
+        grid.innerHTML = visible.map(function (coin, i) { return cardHtml(coin, i); }).join("");
+        emptyMessage.hidden = visible.length > 0;
+        // Available-coin count: explicit qty 0 (Sold) counts as 0, not 1.
+        function availableQty(c) {
+          if (c.qty == null) return 1;
+          var q = Number(c.qty);
+          return isFinite(q) ? Math.max(0, q) : 0;
+        }
+        var coinTotal = visible.reduce(function (sum, c) { return sum + availableQty(c); }, 0);
+        var allTotal = coins.reduce(function (sum, c) { return sum + availableQty(c); }, 0);
+        var filtered = tokens.length || country || priceBand;
+        resultsCount.textContent = filtered
+          ? "Showing " + visible.length + " of " + coins.length + " listings (" +
+            coinTotal + " of " + allTotal + " coins)"
+          : coins.length + " listings · " + allTotal + " coins · prices in CAD";
+        clearButton.hidden = !filtered && sortSelect.value === "price-desc";
+        syncUrl();
+      }
+
+      var debounce;
+      searchInput.addEventListener("input", function () {
+        clearTimeout(debounce);
+        debounce = setTimeout(render, 120);
+      });
+      searchInput.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && searchInput.value) {
+          searchInput.value = "";
+          render();
+        }
+      });
+      countrySelect.addEventListener("change", render);
+      priceSelect.addEventListener("change", render);
+      sortSelect.addEventListener("change", render);
+      clearButton.addEventListener("click", function () {
+        searchInput.value = "";
+        countrySelect.value = "";
+        priceSelect.value = "";
+        sortSelect.value = "price-desc";
+        render();
+        searchInput.focus();
+      });
+      window.addEventListener("popstate", function () { applyUrlParams(); render(); });
+
+      applyUrlParams();
+      render();
+    })();
+  </script>
 </body>
 </html>

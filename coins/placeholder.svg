@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-labelledby="title desc">
+  <title id="title">Photo coming soon</title>
+  <desc id="desc">Placeholder image for a coin listing whose photo has not been added yet.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#161b26"/>
+      <stop offset="1" stop-color="#0f121a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#818cf8" stop-opacity="0.18"/>
+      <stop offset="0.6" stop-color="#818cf8" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coin" cx="0.36" cy="0.3" r="0.85">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.22"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <rect width="800" height="800" fill="url(#glow)"/>
+
+  <!-- Coin motif -->
+  <g fill="none">
+    <!-- reeded edge -->
+    <circle cx="400" cy="340" r="148" stroke="#8895a7" stroke-opacity="0.55" stroke-width="10" stroke-dasharray="4 7"/>
+    <circle cx="400" cy="340" r="138" fill="url(#coin)" stroke="#8895a7" stroke-opacity="0.75" stroke-width="2.5"/>
+    <circle cx="400" cy="340" r="112" stroke="#8895a7" stroke-opacity="0.45" stroke-width="1.5"/>
+    <!-- simple star at centre -->
+    <path d="M400 272 L418 322 L471 322 L428 354 L444 406 L400 374 L356 406 L372 354 L329 322 L382 322 Z"
+          fill="#818cf8" fill-opacity="0.35" stroke="#818cf8" stroke-opacity="0.65" stroke-width="2" stroke-linejoin="round"/>
+    <!-- rim dots -->
+    <g fill="#8895a7" fill-opacity="0.6" stroke="none">
+      <circle cx="400" cy="215" r="4"/>
+      <circle cx="400" cy="465" r="4"/>
+      <circle cx="275" cy="340" r="4"/>
+      <circle cx="525" cy="340" r="4"/>
+    </g>
+  </g>
+
+  <text x="400" y="590" text-anchor="middle"
+        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        font-size="34" font-weight="600" letter-spacing="4" fill="#8895a7">PHOTO COMING SOON</text>
+</svg>

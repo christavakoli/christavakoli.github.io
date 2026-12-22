@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coin for Sale | Christavakoli</title>
+  <meta name="description" id="meta-desc" content="Silver coin for sale in Canadian dollars at Christavakoli." />
+  <link rel="canonical" id="meta-canonical" href="https://www.christavakoli.com/forsale.html" />
+  <meta property="og:type" content="product" />
+  <meta property="og:site_name" content="Christavakoli" />
+  <meta property="og:title" id="og-title" content="Coin for Sale | Christavakoli" />
+  <meta property="og:description" id="og-desc" content="Silver coin for sale in Canadian dollars at Christavakoli." />
+  <meta property="og:url" id="og-url" content="https://www.christavakoli.com/forsale.html" />
+  <!-- og:image/twitter:image stay on the existing logo until a real coin photo
+       is confirmed to exist (see setCoinMeta); coins/<id>-1.jpg paths are
+       listed in the data before the files are uploaded, so pointing at them
+       unconditionally would 404 in social-share previews. -->
+  <meta property="og:image" id="og-image" content="https://www.christavakoli.com/logowebsite1.png" />
+  <meta property="og:image:type" id="og-image-type" content="image/png" />
+  <meta property="og:image:alt" id="og-image-alt" content="Christavakoli logo" />
+  <meta name="twitter:card" id="twitter-card" content="summary" />
+  <meta name="twitter:title" id="twitter-title" content="Coin for Sale | Christavakoli" />
+  <meta name="twitter:description" id="twitter-desc" content="Silver coin for sale in Canadian dollars at Christavakoli." />
+  <meta name="twitter:image" id="twitter-image" content="https://www.christavakoli.com/logowebsite1.png" />
+  <meta name="twitter:image:alt" id="twitter-image-alt" content="Christavakoli logo" />
+  <link rel="icon" type="image/png" href="logowebsite1.png" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="coin-shop.css" />
+  <style>
+    .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+    .skip-link{position:absolute;left:16px;top:-48px;z-index:200;background:var(--surface-2);color:#fff;padding:10px 16px;border-radius:8px;transition:top .15s ease}
+    .skip-link:focus{top:12px}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to coin listings</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo-image-link" aria-label="Christavakoli — home">
+        <img src="logowebsite1.png" alt="" width="40" height="40" class="site-logo-image" />
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="market.html">Market</a>
+        <a href="forsale.html" class="active" aria-current="page">For Sale</a>
+        <a href="blog.html">Blog</a>
+        <a href="./tools/">Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section" id="main" tabindex="-1">
+    <div class="container">
+      <nav aria-label="Breadcrumb"><p><a href="forsale.html" class="back-link">&larr; Back to For Sale</a></p></nav>
+      <div id="coin-detail">
+        <p class="section-subtitle">Loading coin details&hellip;</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Copyright © 2026</p>
+    </div>
+  </footer>
+
+  <script src="coins-data.js"></script>
+  <script>
+    (function () {
+      var container = document.getElementById("coin-detail");
+
+      function esc(value) {
+        return String(value == null ? "" : value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function hasValue(value) {
+        return value !== null && value !== undefined && String(value).trim() !== "";
+      }
+
+      function formatPrice(price) {
+        var amount = Number(price);
+        if (!isFinite(amount)) return "";
+        return "C$" + amount.toLocaleString("en-CA", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function formatNumber(value) {
+        var number = Number(value);
+        return isFinite(number) ? number.toLocaleString("en-CA") : String(value);
+      }
+
+      function formatWeight(value) {
+        var n = Number(value);
+        if (!isFinite(n)) return String(value);
+        return n.toFixed(2).replace(/\.?0+$/, "");
+      }
+      function formatDiameter(value) {
+        var n = Number(value);
+        return isFinite(n) ? n.toFixed(1) : String(value);
+      }
+      function formatComposition(coin) {
+        var f = Number(coin.fineness);
+        if (isFinite(f) && f > 0 && f <= 1) {
+          var pct = (f * 100).toFixed(1).replace(/\.0$/, "");
+          return pct + "% silver";
+        }
+        return coin.composition || "";
+      }
+
+      var VIEWS = ["obverse", "reverse", "edge", "detail", "detail", "detail"];
+      function coinLabel(c) {
+        return [c.year, c.issuer, c.title || c.name, c.mintmark].filter(hasValue).join(" ");
+      }
+      function altFor(c, i) { return coinLabel(c) + " \u2014 " + (VIEWS[i] || "detail"); }
+
+      function setCoinMeta(c, displayName) {
+        var label = coinLabel(c) || displayName;
+        var price = hasValue(c.price) ? formatPrice(c.price) + " CAD" : "";
+        var title = label + (price ? " \u2014 " + price : "") + " | Christavakoli";
+        var desc = label + " for sale" + (price ? " \u2014 " + price : "") + "." +
+          (formatComposition(c) ? " " + formatComposition(c) + "." : "") +
+          (hasValue(c.weightG) ? " " + formatWeight(c.weightG) + " g." : "") +
+          (hasValue(c.mintage) && String(c.mintage).toLowerCase() !== "not listed"
+            ? " Mintage " + formatNumber(c.mintage) + "." : "") +
+          " Silver coin, priced in Canadian dollars.";
+        var url = "https://www.christavakoli.com/coin.html?id=" + encodeURIComponent(c.id);
+        document.title = title;
+        function set(id, attr, val) {
+          var el = document.getElementById(id);
+          if (el) el.setAttribute(attr, val);
+        }
+        set("meta-desc", "content", desc);
+        set("meta-canonical", "href", url);
+        set("og-title", "content", title);
+        set("og-desc", "content", desc);
+        set("og-url", "content", url);
+        set("twitter-title", "content", title);
+        set("twitter-desc", "content", desc);
+        // Keep the logo fallback for og:image/twitter:image until the coin's
+        // first photo actually exists: photos[] lists planned paths
+        // (coins/<id>-1.jpg … -8.jpg) before any files are uploaded, so only
+        // switch after a probe load succeeds. On error, nothing changes.
+        if (c.photos && c.photos.length && hasValue(c.photos[0])) {
+          var probe = new Image();
+          probe.onload = function () {
+            var imgUrl = "https://www.christavakoli.com/" + c.photos[0];
+            var imgAlt = altFor(c, 0);
+            set("og-image", "content", imgUrl);
+            set("og-image-type", "content", "image/jpeg");
+            set("og-image-alt", "content", imgAlt);
+            set("twitter-image", "content", imgUrl);
+            set("twitter-image-alt", "content", imgAlt);
+            set("twitter-card", "content", "summary_large_image");
+          };
+          probe.src = c.photos[0];
+        }
+      }
+
+      function renderNotFound() {
+        document.title = "Coin Not Found | Christavakoli";
+        var robots = document.createElement("meta");
+        robots.name = "robots"; robots.content = "noindex";
+        document.head.appendChild(robots);
+        container.innerHTML =
+          '<h1 class="section-title">Coin not found</h1>' +
+          '<p class="section-subtitle">Sorry, we could not find that coin. It may have been sold or the link may be incorrect.</p>' +
+          '<p><a href="forsale.html" class="back-link">&larr; Browse all coins for sale</a></p>';
+      }
+
+      var id = new URLSearchParams(window.location.search).get("id");
+      var coins = Array.isArray(window.COINS) ? window.COINS : [];
+      var coin = null;
+      for (var i = 0; i < coins.length; i++) {
+        if (String(coins[i].id) === String(id)) { coin = coins[i]; break; }
+      }
+      if (!id || !coin) { renderNotFound(); return; }
+
+      var name = coin.name || [coin.year, coin.issuer, coin.title].filter(hasValue).join(" ") || "Coin";
+      setCoinMeta(coin, name);
+
+      var qty = Number(coin.qty);
+      var qtyText = "";
+      if (isFinite(qty)) {
+        qtyText = qty > 0 ? qty + " available" : "Sold";
+      }
+
+      // Details table — only rows with a value are shown.
+      var rows = [];
+      function addRow(label, valueHtml) {
+        if (hasValue(valueHtml)) {
+          rows.push("<tr><th scope=\"row\">" + esc(label) + "</th><td>" + valueHtml + "</td></tr>");
+        }
+      }
+      addRow("Issuer", esc(coin.issuer));
+      addRow("Year", esc(coin.year));
+      addRow("Mintmark", esc(coin.mintmark));
+      addRow("Composition", esc(formatComposition(coin)));
+      addRow("Weight", hasValue(coin.weightG) ? esc(formatWeight(coin.weightG)) + " g" : "");
+      addRow("Diameter", hasValue(coin.diameterMm) ? esc(formatDiameter(coin.diameterMm)) + " mm" : "");
+      addRow("Mintage", hasValue(coin.mintage) && String(coin.mintage).toLowerCase() !== "not listed"
+        ? esc(formatNumber(coin.mintage)) : esc(coin.mintage));
+      addRow("Reference", esc(coin.reference));
+      var numistaId = hasValue(coin.numista) ? String(coin.numista).replace(/[^0-9]/g, "") : "";
+      if (numistaId) {
+        addRow("Numista",
+          '<a href="https://en.numista.com/' + esc(numistaId) + '" target="_blank" rel="noopener">N# ' +
+          esc(numistaId) + " on Numista</a>");
+      }
+      addRow("Comment", esc(coin.comment));
+
+      // Price freshness from COIN_META (daily silver update writes these).
+      var meta = window.COIN_META || {};
+      var freshnessParts = ["Price in CAD, updated with the silver market"];
+      if (hasValue(meta.updated)) {
+        var dateParts = String(meta.updated).split("-");
+        var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        var prettyDate = dateParts.length === 3 && months[Number(dateParts[1]) - 1]
+          ? months[Number(dateParts[1]) - 1] + " " + Number(dateParts[2]) + ", " + dateParts[0]
+          : String(meta.updated);
+        freshnessParts.push("updated " + prettyDate);
+      }
+      if (hasValue(meta.spotCAD) && isFinite(Number(meta.spotCAD))) {
+        freshnessParts.push("silver spot C$" + Number(meta.spotCAD).toFixed(2) + "/oz");
+      }
+      var freshnessHtml = '<p class="coin-meta coin-price-freshness">' +
+        esc(freshnessParts.join(" \u00b7 ")) + "</p>";
+
+      container.innerHTML =
+        '<h1 class="section-title">' + esc(name) + "</h1>" +
+        '<div class="grid grid-2 coin-detail">' +
+          '<section class="card coin-gallery" aria-label="Coin photos">' +
+            '<div class="coin-main-photo" id="coin-main-photo">' +
+              '<div class="coin-placeholder" id="coin-placeholder" aria-hidden="true">' +
+                "<span>" + esc(name) + "</span><span>Photo coming soon</span>" +
+              "</div>" +
+            "</div>" +
+            '<div class="coin-thumbs" id="coin-thumbs"></div>' +
+          "</section>" +
+          '<section class="card coin-info">' +
+            (hasValue(coin.price) ? '<p class="price highlighted-price coin-price">' + esc(formatPrice(coin.price)) + "</p>" : "") +
+            (qtyText ? '<p class="coin-qty">' + esc(qtyText) + "</p>" : "") +
+            freshnessHtml +
+            (rows.length
+              ? '<table class="coin-details-table"><tbody>' + rows.join("") + "</tbody></table>"
+              : "") +
+            '<div class="coin-contact">' +
+              "<h2>Interested in this coin?</h2>" +
+              "<p>Contact for inquiries: " +
+              '<a href="mailto:cetinquiries@gmail.com?subject=' + encodeURIComponent("Coin inquiry: " + name) + '">cetinquiries@gmail.com</a></p>' +
+              "<p>Payment by e-transfer or crypto, or pay at local pickup.</p>" +
+            "</div>" +
+          "</section>" +
+        "</div>";
+
+      // Gallery: probe each photo, hide the ones that don't exist yet.
+      // Adding photos later = drop files at the paths in coins-data.js; no code change needed.
+      var mainPhoto = document.getElementById("coin-main-photo");
+      var thumbs = document.getElementById("coin-thumbs");
+      var placeholder = document.getElementById("coin-placeholder");
+      var photos = Array.isArray(coin.photos) ? coin.photos.filter(hasValue) : [];
+      var currentIndex = null;   // index currently shown as main photo
+      var userPicked = false;    // once true, late-loading photos don't steal main
+
+      function showPhoto(src, index) {
+        var img = mainPhoto.querySelector("img");
+        if (!img) {
+          img = document.createElement("img");
+          img.width = 800; img.height = 800; img.decoding = "async";
+          mainPhoto.appendChild(img);
+        }
+        img.alt = altFor(coin, index || 0);
+        img.src = src;
+        if (placeholder) placeholder.style.display = "none";
+        var buttons = thumbs.querySelectorAll(".coin-thumb");
+        buttons.forEach(function (button) {
+          var isActive = button.getAttribute("data-src") === src;
+          button.classList.toggle("active", isActive);
+          if (isActive) button.setAttribute("aria-current", "true");
+          else button.removeAttribute("aria-current");
+        });
+      }
+
+      // Pre-create thumb buttons in photo index order (hidden), reveal each
+      // as its probe loads — so thumb order never depends on network timing.
+      photos.forEach(function (src, index) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "coin-thumb";
+        button.hidden = true;
+        button.setAttribute("data-src", src);
+        button.setAttribute("aria-label", "View photo " + (index + 1) + ": " + altFor(coin, index));
+        var thumbImg = document.createElement("img");
+        thumbImg.alt = ""; // button aria-label already names the photo
+        thumbImg.width = 800; thumbImg.height = 800;
+        thumbImg.loading = "lazy"; thumbImg.decoding = "async";
+        button.appendChild(thumbImg);
+        button.addEventListener("click", function () {
+          userPicked = true;
+          currentIndex = index;
+          showPhoto(src, index);
+        });
+        thumbs.appendChild(button);
+
+        var probe = new Image();
+        probe.onload = function () {
+          thumbImg.src = src;
+          button.hidden = false;
+          // Main photo = lowest index that has loaded. If a lower-index
+          // photo arrives later, it takes over — unless the user has
+          // already picked a photo themselves.
+          if (!userPicked && (currentIndex === null || index < currentIndex)) {
+            currentIndex = index;
+            showPhoto(src, index);
+          }
+        };
+        probe.onerror = function () { button.remove(); /* photo not added yet */ };
+        probe.src = src;
+      });
+
+      // ---- Related coins (snippet from DETAIL-UX.md) -------------------
+      function relatedCoins(current, all, count) {
+        var STOP = { the:1, of:1, and:1, in:1, a:1, an:1, "-":1 };
+        function words(s) {
+          return String(s || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ")
+            .split(/\s+/).filter(function (w) { return w && !STOP[w]; });
+        }
+        var mine = words(current.title || current.name);
+        return all
+          .filter(function (c) { return c.id !== current.id && Number(c.qty) > 0; })
+          .map(function (c) {
+            var score = 0;
+            if (c.issuer === current.issuer) score += 3;
+            var theirs = words(c.title || c.name);
+            mine.forEach(function (w) { if (theirs.indexOf(w) !== -1) score += 2; });
+            if (c.year && current.year && Math.abs(c.year - current.year) <= 25) score += 1;
+            if (c.price && current.price &&
+                c.price >= current.price * 0.5 && c.price <= current.price * 1.5) score += 1;
+            return { coin: c, score: score,
+                     dist: Math.abs((c.price || 0) - (current.price || 0)) };
+          })
+          .filter(function (r) { return r.score > 0; })
+          .sort(function (a, b) { return b.score - a.score || a.dist - b.dist; })
+          .slice(0, count)
+          .map(function (r) { return r.coin; });
+      }
+
+      function relatedCardHtml(c) {
+        var photo = c.photos && c.photos.length ? c.photos[0] : "";
+        var placeholder = '<div class="coin-placeholder" aria-hidden="true"><span>' +
+          esc(c.name) + "</span></div>";
+        var photoHtml = photo
+          ? '<img class="coin-photo" src="' + esc(photo) + '" alt=""' +
+            ' width="800" height="800" loading="lazy" ' +
+            'decoding="async" onerror="this.outerHTML = this.dataset.placeholder" ' +
+            'data-placeholder="' + esc(placeholder) + '">'
+          : placeholder;
+        var meta = [c.issuer, c.year].filter(Boolean).join(" \u00b7 ");
+        var badge = c.qty > 1
+          ? '<span class="qty-badge">' + esc(c.qty) + " available</span>" : "";
+        return '<a class="card sale-card coin-card" href="coin.html?id=' +
+          encodeURIComponent(c.id) + '">' + photoHtml +
+          '<div class="sale-content"><h3>' + esc(c.name) + "</h3>" +
+          (meta ? '<p class="coin-meta">' + esc(meta) + "</p>" : "") +
+          '<p class="coin-price"><strong>' + esc(formatPrice(c.price)) +
+          "</strong>" + badge + "</p></div></a>";
+      }
+
+      var related = relatedCoins(coin, coins, 3);
+      if (related.length) {
+        var section = document.createElement("section");
+        section.className = "related-coins";
+        section.setAttribute("aria-labelledby", "related-heading");
+        var heading = Number(coin.qty) > 0
+          ? "More like this" : "Similar coins still available";
+        section.innerHTML =
+          '<h2 id="related-heading" class="section-title">' + heading + "</h2>" +
+          '<div class="grid grid-3">' +
+          related.map(relatedCardHtml).join("") + "</div>";
+        container.appendChild(section);
+      }
+    })();
+  </script>
+  <script src="background.js"></script>
+</body>
+</html>
