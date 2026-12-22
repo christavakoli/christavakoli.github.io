@@ -16,8 +16,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-EXPECTED_QTY = 132
-EXPECTED_ASK_TOTAL = 2460.50
+EXPECTED_QTY = 133
+EXPECTED_ASK_TOTAL = 2453.00
 
 results = []
 
