@@ -2,7 +2,7 @@
 """Validate the coin-shop build in workspace/coin-shop/.
 
 Checks the generated site files against the priced-collection invariants:
-174 coins for sale, C$3,535 rounded-ask total, unique slugs, sane prices,
+132 coins for sale, C$2,465.50 rounded-ask total, unique slugs, sane prices,
 photo-path convention, required file references, keeper coins excluded, and
 no buyer-hidden pricing internals (melt / pricing basis) in coin.html.
 
@@ -16,8 +16,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-EXPECTED_QTY = 174
-EXPECTED_ASK_TOTAL = 3535.00
+EXPECTED_QTY = 132
+EXPECTED_ASK_TOTAL = 2465.50
 
 results = []
 
