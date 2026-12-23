@@ -146,7 +146,7 @@ def main():
     check("every coin price > 0", bool(coins) and not bad_prices,
           f"{len(bad_prices)} bad: {bad_prices[:5]}" if bad_prices else f"{len(prices)} prices OK")
 
-    # 5. Photo paths follow coins/<id>-N.jpg
+    # 5. Photo paths follow coins/[coin-photos-batch-0N/]<id>-N.jpg (uploaded in batch subfolders 2026-12-22)
     photo_paths, bad_paths = [], []
     for coin, slug in zip(coins, slugs):
         paths = []
@@ -158,7 +158,7 @@ def main():
                 paths.append(v)
         for path in paths:
             photo_paths.append(path)
-            if not re.fullmatch(rf"coins/{re.escape(slug)}-\d+\.jpg", path):
+            if not re.fullmatch(rf"coins/(coin-photos-batch-0[0-2]/)?{re.escape(slug)}-\d+\.jpg", path):
                 bad_paths.append(path)
     if photo_paths:
         check("photo paths match coins/<id>-N.jpg", not bad_paths,
