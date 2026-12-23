@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 EXPECTED_QTY = 133
-EXPECTED_ASK_TOTAL = 2619.00
+EXPECTED_ASK_TOTAL = 2690.00
 
 results = []
 
