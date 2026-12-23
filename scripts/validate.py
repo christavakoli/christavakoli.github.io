@@ -158,7 +158,7 @@ def main():
                 paths.append(v)
         for path in paths:
             photo_paths.append(path)
-            if not re.fullmatch(rf"coins/(coin-photos-batch-0[0-2]/)?{re.escape(slug)}-\d+\.jpg", path):
+            if not re.fullmatch(rf"coins/(coin-photos-batch-0[0-2]/)?{re.escape(slug.removesuffix('-bu'))}-\d+\.jpg", path):
                 bad_paths.append(path)
     if photo_paths:
         check("photo paths match coins/<id>-N.jpg", not bad_paths,
