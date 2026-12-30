@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Date Difference Calculator | Chris Tavakoli</title>
+  <meta name="description" content="Days, weeks, months and business days between two dates.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://christavakoli.com/tools/date-difference-calculator.html">
+  <meta property="og:title" content="Date Difference Calculator">
+  <meta property="og:description" content="Days, weeks, months and business days between two dates.">
+  <link rel="canonical" href="https://christavakoli.com/tools/date-difference-calculator.html">
+  <link rel="stylesheet" href="../css/tools.css">
+  <style>
+    /* Date difference calculator. */
+    .utility-site .date-calc { margin: 0 0 42px; }
+    .utility-site .date-calc h2 { margin-top: 0; }
+    .utility-site .date-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 20px;
+    }
+    .utility-site .date-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 16px;
+    }
+    .utility-site .date-actions button {
+      padding: 9px 18px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--field);
+      color: var(--text, inherit);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .utility-site .date-actions label {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      margin: 0;
+      cursor: pointer;
+    }
+    .utility-site .date-results {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .utility-site .date-result {
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+    }
+    .utility-site .date-result span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .utility-site .date-result strong { font-size: 1.25rem; }
+    .utility-site .date-total strong { font-size: 1.6rem; color: var(--accent); }
+    .utility-site .date-note { margin: 14px 0 0; color: var(--muted); font-size: 0.88rem; }
+    @media (max-width: 620px) {
+      .utility-site .date-grid,
+      .utility-site .date-results { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script src="../js/shared.js" defer></script>
+</head>
+<body class="utility-site" data-home="./">
+  <div id="tools-header"></div>
+
+  <main class="wrap main-content">
+    <h1>Date difference calculator</h1>
+    <p class="page-intro">Days, weeks, months and business days between two dates.</p>
+
+    <!-- AD_SLOT_TOP: Paste an optional ad snippet inside this empty container. -->
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <section class="panel date-calc" id="date-difference-calculator" aria-labelledby="date-heading">
+      <h2 id="date-heading">Date difference calculator</h2>
+      <p class="subtle">Pick a start and end date. Tick “Include end date” to count both the first and last day.</p>
+
+      <div class="date-grid">
+        <div>
+          <label for="date-start">Start date</label>
+          <input id="date-start" type="date">
+        </div>
+        <div>
+          <label for="date-end">End date</label>
+          <input id="date-end" type="date">
+        </div>
+      </div>
+
+      <div class="date-actions">
+        <button type="button" id="date-swap">Swap dates</button>
+        <button type="button" id="date-today">Today</button>
+        <label for="date-include-end">
+          <input id="date-include-end" type="checkbox"> Include end date
+        </label>
+      </div>
+
+      <div class="date-results" aria-live="polite">
+        <div class="date-result date-total"><span>Total days</span><strong id="date-out-days">—</strong></div>
+        <div class="date-result"><span>Calendar breakdown</span><strong id="date-out-calendar">—</strong></div>
+        <div class="date-result"><span>Weeks</span><strong id="date-out-weeks">—</strong></div>
+        <div class="date-result"><span>Business days (Mon–Fri)</span><strong id="date-out-business">—</strong></div>
+        <div class="date-result"><span>Hours</span><strong id="date-out-hours">—</strong></div>
+        <div class="date-result"><span>Minutes</span><strong id="date-out-minutes">—</strong></div>
+      </div>
+      <p class="date-note" id="date-note"></p>
+    </section>
+
+    <p><a href="./">← All tools</a></p>
+  </main>
+
+  <div id="tools-footer"></div>
+
+  <script>
+    (function () {
+      var DAY_MS = 86400000;
+      var startEl = document.getElementById("date-start");
+      var endEl = document.getElementById("date-end");
+      var includeEl = document.getElementById("date-include-end");
+      var out = {
+        days: document.getElementById("date-out-days"),
+        calendar: document.getElementById("date-out-calendar"),
+        weeks: document.getElementById("date-out-weeks"),
+        business: document.getElementById("date-out-business"),
+        hours: document.getElementById("date-out-hours"),
+        minutes: document.getElementById("date-out-minutes"),
+        note: document.getElementById("date-note")
+      };
+
+      function fmt(n) { return n.toLocaleString("en-CA"); }
+      function plural(n, word) { return fmt(n) + " " + word + (n === 1 ? "" : "s"); }
+      // Parse yyyy-mm-dd as UTC so DST never shifts the count.
+      function parse(v) {
+        var p = (v || "").split("-");
+        if (p.length !== 3) return null;
+        var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+        return isNaN(d.getTime()) ? null : d;
+      }
+      function toValue(d) {
+        function pad(n) { return (n < 10 ? "0" : "") + n; }
+        return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+      }
+      // Calendar years/months/days from a to b (a <= b), end-inclusive adds a day.
+      function breakdown(a, b, extra) {
+        var end = new Date(b.getTime() + extra * DAY_MS);
+        var years = end.getUTCFullYear() - a.getUTCFullYear();
+        var months = end.getUTCMonth() - a.getUTCMonth();
+        var days = end.getUTCDate() - a.getUTCDate();
+        if (days < 0) {
+          months -= 1;
+          days += new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth(), 0)).getUTCDate();
+        }
+        if (months < 0) { years -= 1; months += 12; }
+        var parts = [];
+        if (years) parts.push(plural(years, "year"));
+        if (months) parts.push(plural(months, "month"));
+        if (days || !parts.length) parts.push(plural(days, "day"));
+        return parts.join(", ");
+      }
+      function businessDays(a, b, extra) {
+        // Count Mon-Fri days in [a, b) plus the end day itself when included.
+        var total = Math.round((b - a) / DAY_MS) + extra;
+        var weeks = Math.floor(total / 7);
+        var count = weeks * 5;
+        var dow = a.getUTCDay();
+        for (var i = weeks * 7; i < total; i++) {
+          var d = (dow + i) % 7;
+          if (d !== 0 && d !== 6) count++;
+        }
+        return count;
+      }
+      function calc() {
+        var a = parse(startEl.value), b = parse(endEl.value);
+        if (!a || !b) {
+          Object.keys(out).forEach(function (k) { out[k].textContent = k === "note" ? "" : "—"; });
+          return;
+        }
+        var raw = Math.round((b - a) / DAY_MS);
+        var negative = raw < 0;
+        var lo = negative ? b : a, hi = negative ? a : b;
+        var extra = includeEl.checked ? 1 : 0;
+        var days = Math.abs(raw) + extra;
+        var sign = negative ? "−" : "";
+        out.days.textContent = sign + plural(days, "day");
+        out.calendar.textContent = (negative ? "−" : "") + breakdown(lo, hi, extra);
+        out.weeks.textContent = sign + plural(Math.floor(days / 7), "week") +
+          (days % 7 ? ", " + plural(days % 7, "day") : "");
+        out.business.textContent = sign + plural(businessDays(lo, hi, extra), "business day");
+        out.hours.textContent = sign + plural(days * 24, "hour");
+        out.minutes.textContent = sign + plural(days * 1440, "minute");
+        out.note.textContent = negative
+          ? "End date is before start date — showing the difference as negative."
+          : (includeEl.checked ? "Both the start and end dates are counted." : "");
+      }
+
+      var today = new Date();
+      startEl.value = toValue(today);
+      endEl.value = toValue(new Date(today.getTime() + 30 * DAY_MS));
+      [startEl, endEl, includeEl].forEach(function (el) {
+        el.addEventListener("input", calc);
+        el.addEventListener("change", calc);
+      });
+      document.getElementById("date-swap").addEventListener("click", function () {
+        var v = startEl.value; startEl.value = endEl.value; endEl.value = v; calc();
+      });
+      document.getElementById("date-today").addEventListener("click", function () {
+        startEl.value = toValue(new Date()); calc();
+      });
+      calc();
+    })();
+  </script>
+</body>
+</html>
