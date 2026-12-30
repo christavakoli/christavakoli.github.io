@@ -114,6 +114,10 @@ img {
   color: #ffffff;
 }
 
+.nav-links a.active {
+  font-weight: 700;
+}
+
 /* Core Sections */
 .section {
   padding: 40px 0 80px;

@@ -12,7 +12,10 @@
     ["Text", "text-tools.html"],
     ["QR", "qr-generator.html"],
     ["Invoices", "invoice-maker.html"],
-    ["Receipts", "receipt-maker.html"]
+    ["Receipts", "receipt-maker.html"],
+    ["Melt Calculator", "silver-melt-calculator.html"],
+    ["eBay Fees", "ebay-fee-profit-calculator.html"],
+    ["Numista Search", "numista-coin-search.html"]
   ];
 
   const header = document.getElementById("tools-header");
@@ -29,7 +32,7 @@
     header.innerHTML = `
       <header class="site-header">
         <nav class="wrap site-nav" aria-label="Tools navigation">
-          <a class="brand" href="${home}">
+          <a class="brand" href="${home}"${current === "index.html" ? ' aria-current="page"' : ""}>
             <span class="brand-mark">◆</span> Private Tools
           </a>
 

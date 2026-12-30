@@ -61,3 +61,25 @@
   resizeCanvas();
   drawMaze();
 })();
+
+// Highlight the current page in the main nav (white/bold); others stay grey.
+(function () {
+  var path = location.pathname;
+  var page = path.split("/").pop() || "index.html";
+  var target = null;
+  if (page === "index.html" && path.indexOf("/tools/") === -1) target = "index.html";
+  else if (page === "market.html") target = "market.html";
+  else if (page === "forsale.html" || page === "coin.html") target = "forsale.html";
+  else if (page === "blog.html") target = "blog.html";
+  else if (path.indexOf("/tools/") !== -1) target = "tools/";
+  if (!target) return;
+  document.querySelectorAll(".nav-links a").forEach(function (a) {
+    var href = a.getAttribute("href") || "";
+    var match = target === "tools/"
+      ? href.indexOf("tools/") !== -1
+      : href.split("/").pop() === target;
+    a.classList.toggle("active", match);
+    if (match) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+})();
