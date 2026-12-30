@@ -1,55 +1,25 @@
 "use strict";
 
 (() => {
-  const home = document.body.dataset.home || "./";
-  const current =
-    location.pathname.split("/").pop() || "index.html";
-
-  const links = [
-    ["PDF", "merge-pdf.html"],
-    ["Images", "image-converter.html"],
-    ["JSON/CSV", "json-csv.html"],
-    ["Text", "text-tools.html"],
-    ["QR", "qr-generator.html"],
-    ["Invoices", "invoice-maker.html"],
-    ["Receipts", "receipt-maker.html"],
-    ["Melt Calculator", "silver-melt-calculator.html"],
-    ["eBay Fees", "ebay-fee-profit-calculator.html"],
-    ["Numista Search", "numista-coin-search.html"]
-  ];
-
   const header = document.getElementById("tools-header");
   const footer = document.getElementById("tools-footer");
 
   if (header) {
-    const navLinks = links.map(([label, file]) => {
-      const active =
-        current === file ? ' aria-current="page"' : "";
-
-      return `<a href="./${file}"${active}>${label}</a>`;
-    }).join("");
-
     header.innerHTML = `
       <header class="site-header">
-        <nav class="wrap site-nav" aria-label="Tools navigation">
-          <a class="brand" href="${home}"${current === "index.html" ? ' aria-current="page"' : ""}>
-            <span class="brand-mark">◆</span> Private Tools
+        <div class="wrap nav">
+          <a href="../index.html" class="logo-image-link">
+            <img src="../logowebsite1.png" alt="Logo" class="site-logo-image" />
           </a>
 
-          <div class="nav-links">
-            <a href="../index.html">Main site</a>
-            ${navLinks}
-          </div>
-
-          <button
-            class="btn"
-            id="theme-toggle"
-            type="button"
-            aria-label="Switch between dark and light themes"
-          >
-            Theme
-          </button>
-        </nav>
+          <nav class="nav-links" aria-label="Main navigation">
+            <a href="../index.html">Home</a>
+            <a href="../market.html">Market</a>
+            <a href="../forsale.html">For Sale</a>
+            <a href="../blog.html">Blog</a>
+            <a href="./" class="active" aria-current="page">Tools</a>
+          </nav>
+        </div>
       </header>`;
   }
 
@@ -64,30 +34,6 @@
         </div>
       </footer>`;
   }
-
-  try {
-    if (localStorage.getItem("cv-tools-theme") === "light") {
-      document.body.dataset.theme = "light";
-    }
-  } catch (_) {
-    // The default theme still works if storage is unavailable.
-  }
-
-  document.getElementById("theme-toggle")
-    ?.addEventListener("click", () => {
-      const next =
-        document.body.dataset.theme === "light"
-          ? "dark"
-          : "light";
-
-      document.body.dataset.theme = next;
-
-      try {
-        localStorage.setItem("cv-tools-theme", next);
-      } catch (_) {
-        // Saving the preference is optional.
-      }
-    });
 
   let toastTimeout;
 
