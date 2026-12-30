@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Gold Melt Calculator | Chris Tavakoli</title>
+  <meta name="description" content="Melt value and pure gold weight for gold coins and jewellery, in CAD or USD.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://christavakoli.com/tools/gold-melt-calculator.html">
+  <meta property="og:title" content="Gold Melt Calculator">
+  <meta property="og:description" content="Melt value and pure gold weight for gold coins and jewellery, in CAD or USD.">
+  <link rel="canonical" href="https://christavakoli.com/tools/gold-melt-calculator.html">
+  <link rel="stylesheet" href="../css/tools.css">
+  <style>
+    /* Gold melt calculator. */
+    .utility-site .melt-calc { margin: 0 0 42px; }
+    .utility-site .melt-calc h2 { margin-top: 0; }
+    .utility-site .melt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 20px;
+    }
+    .utility-site .melt-wide { grid-column: 1 / -1; }
+    .utility-site .melt-currency {
+      display: inline-flex;
+      gap: 0;
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .utility-site .melt-currency button {
+      padding: 9px 22px;
+      border: 0;
+      background: var(--field);
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .utility-site .melt-currency button[aria-pressed="true"] {
+      background: var(--accent);
+      color: #fff;
+    }
+    .utility-site .melt-results {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .utility-site .melt-result {
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+    }
+    .utility-site .melt-result span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .utility-site .melt-result strong { font-size: 1.25rem; }
+    .utility-site .melt-total strong { font-size: 1.6rem; color: var(--accent); }
+    .utility-site .melt-note { margin: 14px 0 0; color: var(--muted); font-size: 0.88rem; }
+    @media (max-width: 620px) {
+      .utility-site .melt-grid,
+      .utility-site .melt-results { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script src="../js/shared.js" defer></script>
+</head>
+<body class="utility-site" data-home="./">
+  <div id="tools-header"></div>
+
+  <main class="wrap main-content">
+    <h1>Gold melt calculator</h1>
+    <p class="page-intro">Melt value and pure gold weight for gold coins and jewellery, in CAD or USD.</p>
+
+    <!-- AD_SLOT_TOP: Paste an optional ad snippet inside this empty container. -->
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <section class="panel melt-calc" id="gold-melt-calculator" aria-labelledby="melt-heading">
+      <h2 id="melt-heading">Gold melt calculator</h2>
+      <p class="subtle">Pick a coin or enter your own weight and karat / fineness. Melt value and gold weight only.</p>
+
+      <div class="melt-currency" role="group" aria-label="Currency">
+        <button type="button" id="melt-cur-cad" aria-pressed="true">CAD</button>
+        <button type="button" id="melt-cur-usd" aria-pressed="false">USD</button>
+      </div>
+
+      <div class="melt-grid">
+        <div class="melt-wide">
+          <label for="melt-preset">Coin / item</label>
+          <select id="melt-preset"></select>
+        </div>
+        <div>
+          <label for="melt-weight">Weight (grams)</label>
+          <input id="melt-weight" type="number" min="0" step="0.01" inputmode="decimal">
+        </div>
+        <div>
+          <label for="melt-fineness">Gold fineness (%)</label>
+          <input id="melt-fineness" type="number" min="0" max="100" step="0.1" inputmode="decimal">
+        </div>
+        <div>
+          <label for="melt-karat">Gold karat (k)</label>
+          <input id="melt-karat" type="number" min="0" max="24" step="0.1" inputmode="decimal">
+        </div>
+        <div>
+          <label for="melt-qty">Quantity</label>
+          <input id="melt-qty" type="number" min="1" step="1" value="1" inputmode="numeric">
+        </div>
+        <div>
+          <label for="melt-spot">Gold spot price (per troy oz)</label>
+          <input id="melt-spot" type="number" min="0" step="0.01" inputmode="decimal">
+        </div>
+      </div>
+
+      <div class="melt-results" aria-live="polite">
+        <div class="melt-result"><span>Weight</span><strong id="melt-out-weight">—</strong></div>
+        <div class="melt-result"><span>Pure gold weight</span><strong id="melt-out-pure">—</strong></div>
+        <div class="melt-result"><span>Melt value per item</span><strong id="melt-out-each">—</strong></div>
+        <div class="melt-result melt-total"><span>Total melt value</span><strong id="melt-out-total">—</strong></div>
+      </div>
+      <p class="melt-note" id="melt-spot-note">Spot price: loading live price…</p>
+    </section>
+
+    <p><a href="./">← All tools</a></p>
+  </main>
+
+  <div id="tools-footer"></div>
+
+  <script>
+    (function () {
+      var TROY_OZ_G = 31.1034768;
+      var presets = [
+        ["1 oz gold coin / bar (99.99%)", 31.1035, 99.99],
+        ["1/2 oz gold coin (99.99%)", 15.5517, 99.99],
+        ["1/4 oz gold coin (99.99%)", 7.7759, 99.99],
+        ["1/10 oz gold coin (99.99%)", 3.1103, 99.99],
+        ["Canada Gold Maple Leaf 1 oz (99.99%)", 31.1035, 99.99],
+        ["USA American Gold Eagle 1 oz (22k)", 33.931, 91.67],
+        ["South Africa Krugerrand 1 oz (22k)", 33.931, 91.67],
+        ["British sovereign (22k)", 7.988, 91.67],
+        ["18k gold jewellery \u2014 enter weight", null, 75],
+        ["14k gold jewellery \u2014 enter weight", null, 58.3],
+        ["10k gold jewellery \u2014 enter weight", null, 41.7],
+        ["Custom weight & fineness", null, null]
+      ];
+      var els = {};
+      ["preset","weight","fineness","karat","qty","spot"].forEach(function (k) {
+        els[k] = document.getElementById("melt-" + k);
+      });
+      var out = {
+        weight: document.getElementById("melt-out-weight"),
+        pure: document.getElementById("melt-out-pure"),
+        each: document.getElementById("melt-out-each"),
+        total: document.getElementById("melt-out-total"),
+        note: document.getElementById("melt-spot-note")
+      };
+      var btnCad = document.getElementById("melt-cur-cad");
+      var btnUsd = document.getElementById("melt-cur-usd");
+      // Fallback spot if live fetch fails: US$3,548.90/oz, CAD at ~1.40.
+      var spot = { CAD: 3548.90 * 1.40, USD: 3548.90 };
+      var spotLive = { CAD: false, USD: false };
+      var currency = "CAD";
+
+      presets.forEach(function (p, i) {
+        var o = document.createElement("option");
+        o.value = i;
+        o.textContent = p[1] === null ? p[0]
+          : p[0] + " — " + p[1].toFixed(2) + " g, " + p[2] + "%";
+        els.preset.appendChild(o);
+      });
+      els.preset.value = "0"; // 1 oz gold
+
+      function money(v) {
+        return (currency === "CAD" ? "C$" : "US$") +
+          v.toLocaleString("en-CA", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      }
+      function calc() {
+        var w = parseFloat(els.weight.value) || 0;
+        var f = (parseFloat(els.fineness.value) || 0) / 100;
+        var q = Math.max(1, parseFloat(els.qty.value) || 1);
+        var sp = parseFloat(els.spot.value) || 0;
+        var pureG = w * f;
+        var asw = pureG / TROY_OZ_G;
+        var each = asw * sp;
+        out.weight.textContent = w.toFixed(2) + " g";
+        out.pure.textContent = pureG.toFixed(3) + " g (" + asw.toFixed(4) + " troy oz)";
+        out.each.textContent = money(each);
+        out.total.textContent = money(each * q);
+      }
+      function syncKarat() {
+        var f = parseFloat(els.fineness.value);
+        els.karat.value = isNaN(f) ? "" : (f / 100 * 24).toFixed(1);
+      }
+      function applyPreset() {
+        var p = presets[Number(els.preset.value)];
+        if (p[1] !== null) els.weight.value = p[1];
+        if (p[2] !== null) { els.fineness.value = p[2]; syncKarat(); }
+        calc();
+      }
+      function setCurrency(c) {
+        currency = c;
+        btnCad.setAttribute("aria-pressed", c === "CAD" ? "true" : "false");
+        btnUsd.setAttribute("aria-pressed", c === "USD" ? "true" : "false");
+        els.spot.value = spot[c].toFixed(2);
+        out.note.textContent = spotLive[c]
+          ? "Spot price: live gold spot in " + c + " (gold-api.com). Edit it to use your own price."
+          : "Spot price: fallback " + (c === "CAD" ? "C$" + spot.CAD.toFixed(2) : "US$" + spot.USD.toFixed(2)) +
+            "/oz — live price unavailable. Edit it to use your own price.";
+        calc();
+      }
+      els.preset.addEventListener("change", applyPreset);
+      ["weight","qty"].forEach(function (k) {
+        els[k].addEventListener("input", calc);
+      });
+      els.fineness.addEventListener("input", function () { syncKarat(); calc(); });
+      els.karat.addEventListener("input", function () {
+        var k = parseFloat(els.karat.value);
+        els.fineness.value = isNaN(k) ? "" : (k / 24 * 100).toFixed(2);
+        calc();
+      });
+      els.spot.addEventListener("input", function () {
+        spot[currency] = parseFloat(els.spot.value) || 0;
+        calc();
+      });
+      btnCad.addEventListener("click", function () { setCurrency("CAD"); });
+      btnUsd.addEventListener("click", function () { setCurrency("USD"); });
+
+      applyPreset();
+      setCurrency("CAD");
+
+      ["CAD", "USD"].forEach(function (c) {
+        fetch("https://api.gold-api.com/price/XAU/" + c)
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function (d) {
+            if (d && d.price > 0) {
+              spot[c] = d.price;
+              spotLive[c] = true;
+              if (currency === c) setCurrency(c);
+            }
+          })
+          .catch(function () { /* keep fallback, already labelled */ });
+      });
+    })();
+  </script>
+</body>
+</html>
