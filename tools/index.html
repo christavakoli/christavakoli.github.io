@@ -77,58 +77,6 @@
       }
     }
 
-    /* Silver melt calculator (tools landing page only). */
-    .utility-site .melt-calc { margin: 0 0 42px; }
-    .utility-site .melt-calc h2 { margin-top: 0; }
-    .utility-site .melt-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 4px 20px;
-    }
-    .utility-site .melt-wide { grid-column: 1 / -1; }
-    .utility-site .melt-currency {
-      display: inline-flex;
-      gap: 0;
-      margin-top: 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-    .utility-site .melt-currency button {
-      padding: 9px 22px;
-      border: 0;
-      background: var(--field);
-      color: var(--muted);
-      font-weight: 700;
-    }
-    .utility-site .melt-currency button[aria-pressed="true"] {
-      background: var(--accent);
-      color: #fff;
-    }
-    .utility-site .melt-results {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 22px;
-    }
-    .utility-site .melt-result {
-      padding: 14px 16px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface-2);
-    }
-    .utility-site .melt-result span {
-      display: block;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-    .utility-site .melt-result strong { font-size: 1.25rem; }
-    .utility-site .melt-total strong { font-size: 1.6rem; color: var(--accent); }
-    .utility-site .melt-note { margin: 14px 0 0; color: var(--muted); font-size: 0.88rem; }
-    @media (max-width: 620px) {
-      .utility-site .melt-grid,
-      .utility-site .melt-results { grid-template-columns: 1fr; }
-    }
   </style>
 
   <script src="../js/shared.js" defer></script>
@@ -162,135 +110,13 @@
     <!-- AD_SLOT_TOP: Paste an optional ad snippet inside this empty container. -->
     <div class="ad-slot" aria-label="Advertisement"></div>
 
-
-    <section class="panel melt-calc" id="silver-melt-calculator" aria-labelledby="melt-heading">
-      <h2 id="melt-heading">Silver melt calculator</h2>
-      <p class="subtle">Pick a coin or enter your own weight and fineness. Melt value and silver weight only.</p>
-
-      <div class="melt-currency" role="group" aria-label="Currency">
-        <button type="button" id="melt-cur-cad" aria-pressed="true">CAD</button>
-        <button type="button" id="melt-cur-usd" aria-pressed="false">USD</button>
-      </div>
-
-      <div class="melt-grid">
-        <div class="melt-wide">
-          <label for="melt-preset">Coin</label>
-          <select id="melt-preset"></select>
-        </div>
-        <div>
-          <label for="melt-weight">Coin weight (grams)</label>
-          <input id="melt-weight" type="number" min="0" step="0.01" inputmode="decimal">
-        </div>
-        <div>
-          <label for="melt-fineness">Silver fineness (%)</label>
-          <input id="melt-fineness" type="number" min="0" max="100" step="0.1" inputmode="decimal">
-        </div>
-        <div>
-          <label for="melt-qty">Quantity</label>
-          <input id="melt-qty" type="number" min="1" step="1" value="1" inputmode="numeric">
-        </div>
-        <div>
-          <label for="melt-spot">Silver spot price (per troy oz)</label>
-          <input id="melt-spot" type="number" min="0" step="0.01" inputmode="decimal">
-        </div>
-      </div>
-
-      <div class="melt-results" aria-live="polite">
-        <div class="melt-result"><span>Coin weight</span><strong id="melt-out-weight">—</strong></div>
-        <div class="melt-result"><span>Pure silver weight</span><strong id="melt-out-pure">—</strong></div>
-        <div class="melt-result"><span>Melt value per coin</span><strong id="melt-out-each">—</strong></div>
-        <div class="melt-result melt-total"><span>Total melt value</span><strong id="melt-out-total">—</strong></div>
-      </div>
-      <p class="melt-note" id="melt-spot-note">Spot price: loading live price…</p>
-    </section>
-
-    <section class="panel melt-calc" id="ebay-fee-profit-calculator" aria-labelledby="ebay-heading">
-      <h2 id="ebay-heading">eBay fee &amp; profit calculator</h2>
-      <p class="subtle">What you actually keep after eBay fees, tax on fees, and the shipping label. All amounts in CAD, every field editable.</p>
-
-      <div class="melt-grid">
-        <div>
-          <label for="ebay-price">Sale price (C$)</label>
-          <input id="ebay-price" type="number" min="0" step="0.01" value="50" inputmode="decimal">
-        </div>
-        <div>
-          <label for="ebay-shipping">Shipping charged to buyer (C$)</label>
-          <input id="ebay-shipping" type="number" min="0" step="0.01" value="15" inputmode="decimal">
-        </div>
-        <div>
-          <label for="ebay-label">Actual label cost (C$)</label>
-          <input id="ebay-label" type="number" min="0" step="0.01" value="8.19" inputmode="decimal">
-        </div>
-        <div>
-          <label for="ebay-cost">Item cost (C$)</label>
-          <input id="ebay-cost" type="number" min="0" step="0.01" value="25" inputmode="decimal">
-        </div>
-        <div>
-          <label for="ebay-buyer-tax">Buyer tax (%)</label>
-          <input id="ebay-buyer-tax" type="number" min="0" step="0.1" value="5" inputmode="decimal">
-        </div>
-        <div>
-          <label for="ebay-fee-pct">eBay fee (%)</label>
-          <input id="ebay-fee-pct" type="number" min="0" step="0.01" value="13.25" inputmode="decimal">
-        </div>
-        <div>
-          <label for="ebay-per-order">Per-order fee (C$)</label>
-          <input id="ebay-per-order" type="number" min="0" step="0.01" value="0.40" inputmode="decimal">
-        </div>
-        <div>
-          <label for="ebay-fee-tax">Tax on fees (%)</label>
-          <input id="ebay-fee-tax" type="number" min="0" step="0.1" value="12" inputmode="decimal">
-        </div>
-      </div>
-
-      <div class="melt-results" aria-live="polite">
-        <div class="melt-result"><span>Total buyer pays</span><strong id="ebay-out-total">—</strong></div>
-        <div class="melt-result"><span>eBay fees</span><strong id="ebay-out-fees">—</strong></div>
-        <div class="melt-result"><span>Tax on fees</span><strong id="ebay-out-fee-tax">—</strong></div>
-        <div class="melt-result"><span>Shipping contribution (charged − label)</span><strong id="ebay-out-shipping">—</strong></div>
-        <div class="melt-result"><span>Net in hand</span><strong id="ebay-out-net">—</strong></div>
-        <div class="melt-result melt-total"><span>Profit (net − cost)</span><strong id="ebay-out-profit">—</strong></div>
-        <div class="melt-result"><span>Break-even sale price</span><strong id="ebay-out-breakeven">—</strong></div>
-      </div>
-      <p class="melt-note">Buyer tax is collected and remitted by eBay, but eBay charges its fee on the tax too — that's why it's included above.</p>
-    </section>
-
-
-    <section class="panel melt-calc" id="numista-search" aria-labelledby="numista-heading">
-      <h2 id="numista-heading">Search Numista catalogue</h2>
-      <p class="subtle">Look up any coin in the Numista catalogue. Results open on Numista in a new tab — catalogue data source: Numista.</p>
-
-      <form id="numista-form">
-        <div class="melt-grid">
-          <div class="melt-wide">
-            <label for="numista-query">Search keywords</label>
-            <input id="numista-query" type="search" autocomplete="off" placeholder="e.g. goose dollar, Morgan, 8 reales">
-          </div>
-          <div>
-            <label for="numista-issuer">Country / issuer (optional)</label>
-            <input id="numista-issuer" type="text" autocomplete="off" placeholder="e.g. Canada">
-          </div>
-          <div>
-            <label for="numista-year">Year (optional)</label>
-            <input id="numista-year" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 1967">
-          </div>
-          <div>
-            <label for="numista-face">Face value (optional)</label>
-            <input id="numista-face" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 1, 0.25, 50">
-          </div>
-        </div>
-        <p class="melt-note">Tip: quotes search an exact phrase, * is a wildcard, and -word excludes a word. Face value is the number only, in the coin's own currency.</p>
-        <button type="submit" class="btn primary" style="margin-top:16px">Search on Numista</button>
-      </form>
-    </section>
-
     <section aria-labelledby="browse-heading">
       <h2 id="browse-heading">Explore tools</h2>
 
       <div class="tool-grid" id="tool-grid">
         <a
           class="tool-card panel"
-          href="#silver-melt-calculator"
+          href="./silver-melt-calculator.html"
           data-search="silver melt calculator coin value weight spot cad usd bullion"
         >
           <span class="card-icon" aria-hidden="true">◉</span>
@@ -303,7 +129,7 @@
 
         <a
           class="tool-card panel"
-          href="#ebay-fee-profit-calculator"
+          href="./ebay-fee-profit-calculator.html"
           data-search="ebay fee profit calculator selling fees net break even shipping label cost cad"
         >
           <span class="card-icon" aria-hidden="true">%</span>
@@ -314,10 +140,9 @@
           </p>
         </a>
 
-
         <a
           class="tool-card panel"
-          href="#numista-search"
+          href="./numista-coin-search.html"
           data-search="numista search catalogue coin lookup identify country year denomination"
         >
           <span class="card-icon" aria-hidden="true">⌕</span>
@@ -448,206 +273,5 @@
     );
   </script>
 
-  <script>
-    (function () {
-      var TROY_OZ_G = 31.1034768;
-      var presets = [
-        ["Canada 80% silver dollar", 23.3276, 80],
-        ["Canada 50% silver dollar (1967–1968 type)", 23.3276, 50],
-        ["Canada 80% 50 cents", 11.6638, 80],
-        ["Canada 50% 50 cents", 11.6638, 50],
-        ["Canada 80% 25 cents", 5.8319, 80],
-        ["Canada 80% 10 cents", 2.3328, 80],
-        ["Canada 80% 5 cents", 1.1664, 80],
-        ["USA Morgan / Peace dollar (90%)", 26.73, 90],
-        ["USA 90% half dollar", 12.50, 90],
-        ["USA 40% Kennedy half dollar", 11.50, 40],
-        ["USA 90% quarter", 6.25, 90],
-        ["USA 90% dime", 2.50, 90],
-        ["USA 35% war nickel", 5.00, 35],
-        ["UK sterling half crown (pre-1920)", 14.14, 92.5],
-        ["UK sterling florin (pre-1920)", 11.31, 92.5],
-        ["UK sterling shilling (pre-1920)", 5.66, 92.5],
-        ["UK 50% half crown (1920–1946)", 14.14, 50],
-        ["Mexico 8 reales", 27.07, 90.27],
-        ["1 oz silver coin / bar (99.9%)", 31.1035, 99.9],
-        ["Custom weight & fineness", null, null]
-      ];
-      var els = {};
-      ["preset","weight","fineness","qty","spot"].forEach(function (k) {
-        els[k] = document.getElementById("melt-" + k);
-      });
-      var out = {
-        weight: document.getElementById("melt-out-weight"),
-        pure: document.getElementById("melt-out-pure"),
-        each: document.getElementById("melt-out-each"),
-        total: document.getElementById("melt-out-total"),
-        note: document.getElementById("melt-spot-note")
-      };
-      var btnCad = document.getElementById("melt-cur-cad");
-      var btnUsd = document.getElementById("melt-cur-usd");
-      // Fallback spot if live fetch fails: C$61.16/oz baseline, USD at ~1.40.
-      var spot = { CAD: 61.16, USD: 61.16 / 1.40 };
-      var spotLive = { CAD: false, USD: false };
-      var currency = "CAD";
-
-      presets.forEach(function (p, i) {
-        var o = document.createElement("option");
-        o.value = i;
-        o.textContent = p[1] === null ? p[0]
-          : p[0] + " — " + p[1].toFixed(2) + " g, " + p[2] + "%";
-        els.preset.appendChild(o);
-      });
-      els.preset.value = "2"; // Canada 80% 50 cents
-
-      function money(v) {
-        return (currency === "CAD" ? "C$" : "US$") +
-          v.toLocaleString("en-CA", {minimumFractionDigits: 2, maximumFractionDigits: 2});
-      }
-      function calc() {
-        var w = parseFloat(els.weight.value) || 0;
-        var f = (parseFloat(els.fineness.value) || 0) / 100;
-        var q = Math.max(1, parseFloat(els.qty.value) || 1);
-        var sp = parseFloat(els.spot.value) || 0;
-        var pureG = w * f;
-        var asw = pureG / TROY_OZ_G;
-        var each = asw * sp;
-        out.weight.textContent = w.toFixed(2) + " g";
-        out.pure.textContent = pureG.toFixed(3) + " g (" + asw.toFixed(4) + " troy oz)";
-        out.each.textContent = money(each);
-        out.total.textContent = money(each * q);
-      }
-      function applyPreset() {
-        var p = presets[Number(els.preset.value)];
-        if (p[1] !== null) {
-          els.weight.value = p[1];
-          els.fineness.value = p[2];
-        }
-        calc();
-      }
-      function setCurrency(c) {
-        currency = c;
-        btnCad.setAttribute("aria-pressed", c === "CAD" ? "true" : "false");
-        btnUsd.setAttribute("aria-pressed", c === "USD" ? "true" : "false");
-        els.spot.value = spot[c].toFixed(2);
-        out.note.textContent = spotLive[c]
-          ? "Spot price: live silver spot in " + c + " (gold-api.com). Edit it to use your own price."
-          : "Spot price: fallback " + (c === "CAD" ? "C$61.16" : "US$" + spot.USD.toFixed(2)) +
-            "/oz — live price unavailable. Edit it to use your own price.";
-        calc();
-      }
-      els.preset.addEventListener("change", applyPreset);
-      ["weight","fineness","qty"].forEach(function (k) {
-        els[k].addEventListener("input", calc);
-      });
-      els.spot.addEventListener("input", function () {
-        spot[currency] = parseFloat(els.spot.value) || 0;
-        calc();
-      });
-      btnCad.addEventListener("click", function () { setCurrency("CAD"); });
-      btnUsd.addEventListener("click", function () { setCurrency("USD"); });
-
-      applyPreset();
-      setCurrency("CAD");
-
-      ["CAD", "USD"].forEach(function (c) {
-        fetch("https://api.gold-api.com/price/XAG/" + c)
-          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-          .then(function (d) {
-            if (d && d.price > 0) {
-              spot[c] = d.price;
-              spotLive[c] = true;
-              if (currency === c) setCurrency(c);
-            }
-          })
-          .catch(function () { /* keep fallback, already labelled */ });
-      });
-    })();
-  </script>
-
-  <script>
-    (function () {
-      var ids = ["price","shipping","label","cost","buyer-tax","fee-pct","per-order","fee-tax"];
-      var els = {};
-      ids.forEach(function (k) { els[k] = document.getElementById("ebay-" + k); });
-      var out = {};
-      ["total","fees","fee-tax","shipping","net","profit","breakeven"].forEach(function (k) {
-        out[k] = document.getElementById("ebay-out-" + k);
-      });
-      function num(el) { return parseFloat(el.value) || 0; }
-      function money(v) {
-        return (v < 0 ? "−C$" : "C$") +
-          Math.abs(v).toLocaleString("en-CA", {minimumFractionDigits: 2, maximumFractionDigits: 2});
-      }
-      function calc() {
-        var price = num(els.price);
-        var shipping = num(els.shipping);
-        var label = num(els.label);
-        var cost = num(els.cost);
-        var buyerTaxRate = num(els["buyer-tax"]) / 100;
-        var feeRate = num(els["fee-pct"]) / 100;
-        var perOrder = num(els["per-order"]);
-        var feeTaxRate = num(els["fee-tax"]) / 100;
-
-        var buyerTax = (price + shipping) * buyerTaxRate;
-        var total = price + shipping + buyerTax;
-        var fees = feeRate * total + perOrder;
-        var feeTax = fees * feeTaxRate;
-        var net = price + shipping - fees - feeTax - label;
-        var profit = net - cost;
-
-        // Solve profit = 0 for price:
-        // price = (cost + label + (1+feeTaxRate)*perOrder)
-        //         / (1 - (1+feeTaxRate)*feeRate*(1+buyerTaxRate)) - shipping
-        var denom = 1 - (1 + feeTaxRate) * feeRate * (1 + buyerTaxRate);
-        var breakeven = denom > 0
-          ? (cost + label + (1 + feeTaxRate) * perOrder) / denom - shipping
-          : NaN;
-
-        out.total.textContent = money(total);
-        out.fees.textContent = money(fees);
-        out["fee-tax"].textContent = money(feeTax);
-        out.shipping.textContent = money(shipping - label);
-        out.net.textContent = money(net);
-        out.profit.textContent = (profit >= 0 ? "+" : "") + money(profit);
-        out.profit.style.color = profit >= 0 ? "" : "#e5534b";
-        out.breakeven.textContent = isNaN(breakeven) ? "—" : money(Math.max(0, breakeven));
-      }
-      ids.forEach(function (k) { els[k].addEventListener("input", calc); });
-      calc();
-    })();
-  </script>
-
-  <script>
-    (function () {
-      // Numista catalogue search URL parameters (verified 2026-12-30):
-      // r = keywords, e = issuer slug, a = year, v = face value, ct = coin.
-      var issuerSlugs = {
-        "united states": "etats-unis", "usa": "etats-unis", "us": "etats-unis",
-        "united kingdom": "royaume-uni", "uk": "royaume-uni",
-        "great britain": "royaume-uni"
-      };
-      document.getElementById("numista-form").addEventListener("submit", function (ev) {
-        ev.preventDefault();
-        var q = document.getElementById("numista-query").value.trim();
-        var issuer = document.getElementById("numista-issuer").value.trim();
-        var year = document.getElementById("numista-year").value.trim();
-        var face = document.getElementById("numista-face").value.trim();
-        var params = new URLSearchParams();
-        if (issuer) {
-          var slug = issuerSlugs[issuer.toLowerCase()] ||
-            issuer.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-              .replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
-          if (slug) params.set("e", slug);
-        }
-        if (q) params.set("r", q);
-        params.set("ct", "coin");
-        if (face) params.set("v", face);
-        if (year) params.set("a", year);
-        window.open("https://en.numista.com/catalogue/index.php?" + params.toString(),
-          "_blank", "noopener");
-      });
-    })();
-  </script>
 </body>
 </html>

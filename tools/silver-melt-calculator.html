@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Silver Melt Calculator | Chris Tavakoli</title>
+  <meta name="description" content="Melt value and pure silver weight for common silver coins, in CAD or USD.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://christavakoli.com/tools/silver-melt-calculator.html">
+  <meta property="og:title" content="Silver Melt Calculator">
+  <meta property="og:description" content="Melt value and pure silver weight for common silver coins, in CAD or USD.">
+  <link rel="canonical" href="https://christavakoli.com/tools/silver-melt-calculator.html">
+  <link rel="stylesheet" href="../css/tools.css">
+  <style>
+    /* Silver melt calculator (tools landing page only). */
+    .utility-site .melt-calc { margin: 0 0 42px; }
+    .utility-site .melt-calc h2 { margin-top: 0; }
+    .utility-site .melt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 20px;
+    }
+    .utility-site .melt-wide { grid-column: 1 / -1; }
+    .utility-site .melt-currency {
+      display: inline-flex;
+      gap: 0;
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .utility-site .melt-currency button {
+      padding: 9px 22px;
+      border: 0;
+      background: var(--field);
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .utility-site .melt-currency button[aria-pressed="true"] {
+      background: var(--accent);
+      color: #fff;
+    }
+    .utility-site .melt-results {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .utility-site .melt-result {
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+    }
+    .utility-site .melt-result span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .utility-site .melt-result strong { font-size: 1.25rem; }
+    .utility-site .melt-total strong { font-size: 1.6rem; color: var(--accent); }
+    .utility-site .melt-note { margin: 14px 0 0; color: var(--muted); font-size: 0.88rem; }
+    @media (max-width: 620px) {
+      .utility-site .melt-grid,
+      .utility-site .melt-results { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script src="../js/shared.js" defer></script>
+</head>
+<body class="utility-site" data-home="./">
+  <div id="tools-header"></div>
+
+  <main class="wrap main-content">
+    <h1>Silver melt calculator</h1>
+    <p class="page-intro">Melt value and pure silver weight for common silver coins, in CAD or USD.</p>
+
+    <!-- AD_SLOT_TOP: Paste an optional ad snippet inside this empty container. -->
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <section class="panel melt-calc" id="silver-melt-calculator" aria-labelledby="melt-heading">
+      <h2 id="melt-heading">Silver melt calculator</h2>
+      <p class="subtle">Pick a coin or enter your own weight and fineness. Melt value and silver weight only.</p>
+
+      <div class="melt-currency" role="group" aria-label="Currency">
+        <button type="button" id="melt-cur-cad" aria-pressed="true">CAD</button>
+        <button type="button" id="melt-cur-usd" aria-pressed="false">USD</button>
+      </div>
+
+      <div class="melt-grid">
+        <div class="melt-wide">
+          <label for="melt-preset">Coin</label>
+          <select id="melt-preset"></select>
+        </div>
+        <div>
+          <label for="melt-weight">Coin weight (grams)</label>
+          <input id="melt-weight" type="number" min="0" step="0.01" inputmode="decimal">
+        </div>
+        <div>
+          <label for="melt-fineness">Silver fineness (%)</label>
+          <input id="melt-fineness" type="number" min="0" max="100" step="0.1" inputmode="decimal">
+        </div>
+        <div>
+          <label for="melt-qty">Quantity</label>
+          <input id="melt-qty" type="number" min="1" step="1" value="1" inputmode="numeric">
+        </div>
+        <div>
+          <label for="melt-spot">Silver spot price (per troy oz)</label>
+          <input id="melt-spot" type="number" min="0" step="0.01" inputmode="decimal">
+        </div>
+      </div>
+
+      <div class="melt-results" aria-live="polite">
+        <div class="melt-result"><span>Coin weight</span><strong id="melt-out-weight">—</strong></div>
+        <div class="melt-result"><span>Pure silver weight</span><strong id="melt-out-pure">—</strong></div>
+        <div class="melt-result"><span>Melt value per coin</span><strong id="melt-out-each">—</strong></div>
+        <div class="melt-result melt-total"><span>Total melt value</span><strong id="melt-out-total">—</strong></div>
+      </div>
+      <p class="melt-note" id="melt-spot-note">Spot price: loading live price…</p>
+    </section>
+
+    <p><a href="./">← All tools</a></p>
+  </main>
+
+  <div id="tools-footer"></div>
+
+  <script>
+    (function () {
+      var TROY_OZ_G = 31.1034768;
+      var presets = [
+        ["Canada 80% silver dollar", 23.3276, 80],
+        ["Canada 50% silver dollar (1967–1968 type)", 23.3276, 50],
+        ["Canada 80% 50 cents", 11.6638, 80],
+        ["Canada 50% 50 cents", 11.6638, 50],
+        ["Canada 80% 25 cents", 5.8319, 80],
+        ["Canada 80% 10 cents", 2.3328, 80],
+        ["Canada 80% 5 cents", 1.1664, 80],
+        ["USA Morgan / Peace dollar (90%)", 26.73, 90],
+        ["USA 90% half dollar", 12.50, 90],
+        ["USA 40% Kennedy half dollar", 11.50, 40],
+        ["USA 90% quarter", 6.25, 90],
+        ["USA 90% dime", 2.50, 90],
+        ["USA 35% war nickel", 5.00, 35],
+        ["UK sterling half crown (pre-1920)", 14.14, 92.5],
+        ["UK sterling florin (pre-1920)", 11.31, 92.5],
+        ["UK sterling shilling (pre-1920)", 5.66, 92.5],
+        ["UK 50% half crown (1920–1946)", 14.14, 50],
+        ["Mexico 8 reales", 27.07, 90.27],
+        ["1 oz silver coin / bar (99.9%)", 31.1035, 99.9],
+        ["Custom weight & fineness", null, null]
+      ];
+      var els = {};
+      ["preset","weight","fineness","qty","spot"].forEach(function (k) {
+        els[k] = document.getElementById("melt-" + k);
+      });
+      var out = {
+        weight: document.getElementById("melt-out-weight"),
+        pure: document.getElementById("melt-out-pure"),
+        each: document.getElementById("melt-out-each"),
+        total: document.getElementById("melt-out-total"),
+        note: document.getElementById("melt-spot-note")
+      };
+      var btnCad = document.getElementById("melt-cur-cad");
+      var btnUsd = document.getElementById("melt-cur-usd");
+      // Fallback spot if live fetch fails: C$61.16/oz baseline, USD at ~1.40.
+      var spot = { CAD: 61.16, USD: 61.16 / 1.40 };
+      var spotLive = { CAD: false, USD: false };
+      var currency = "CAD";
+
+      presets.forEach(function (p, i) {
+        var o = document.createElement("option");
+        o.value = i;
+        o.textContent = p[1] === null ? p[0]
+          : p[0] + " — " + p[1].toFixed(2) + " g, " + p[2] + "%";
+        els.preset.appendChild(o);
+      });
+      els.preset.value = "2"; // Canada 80% 50 cents
+
+      function money(v) {
+        return (currency === "CAD" ? "C$" : "US$") +
+          v.toLocaleString("en-CA", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      }
+      function calc() {
+        var w = parseFloat(els.weight.value) || 0;
+        var f = (parseFloat(els.fineness.value) || 0) / 100;
+        var q = Math.max(1, parseFloat(els.qty.value) || 1);
+        var sp = parseFloat(els.spot.value) || 0;
+        var pureG = w * f;
+        var asw = pureG / TROY_OZ_G;
+        var each = asw * sp;
+        out.weight.textContent = w.toFixed(2) + " g";
+        out.pure.textContent = pureG.toFixed(3) + " g (" + asw.toFixed(4) + " troy oz)";
+        out.each.textContent = money(each);
+        out.total.textContent = money(each * q);
+      }
+      function applyPreset() {
+        var p = presets[Number(els.preset.value)];
+        if (p[1] !== null) {
+          els.weight.value = p[1];
+          els.fineness.value = p[2];
+        }
+        calc();
+      }
+      function setCurrency(c) {
+        currency = c;
+        btnCad.setAttribute("aria-pressed", c === "CAD" ? "true" : "false");
+        btnUsd.setAttribute("aria-pressed", c === "USD" ? "true" : "false");
+        els.spot.value = spot[c].toFixed(2);
+        out.note.textContent = spotLive[c]
+          ? "Spot price: live silver spot in " + c + " (gold-api.com). Edit it to use your own price."
+          : "Spot price: fallback " + (c === "CAD" ? "C$61.16" : "US$" + spot.USD.toFixed(2)) +
+            "/oz — live price unavailable. Edit it to use your own price.";
+        calc();
+      }
+      els.preset.addEventListener("change", applyPreset);
+      ["weight","fineness","qty"].forEach(function (k) {
+        els[k].addEventListener("input", calc);
+      });
+      els.spot.addEventListener("input", function () {
+        spot[currency] = parseFloat(els.spot.value) || 0;
+        calc();
+      });
+      btnCad.addEventListener("click", function () { setCurrency("CAD"); });
+      btnUsd.addEventListener("click", function () { setCurrency("USD"); });
+
+      applyPreset();
+      setCurrency("CAD");
+
+      ["CAD", "USD"].forEach(function (c) {
+        fetch("https://api.gold-api.com/price/XAG/" + c)
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function (d) {
+            if (d && d.price > 0) {
+              spot[c] = d.price;
+              spotLive[c] = true;
+              if (currency === c) setCurrency(c);
+            }
+          })
+          .catch(function () { /* keep fallback, already labelled */ });
+      });
+    })();
+  </script>
+</body>
+</html>

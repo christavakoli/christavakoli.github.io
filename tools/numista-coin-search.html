@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Numista Coin Search | Chris Tavakoli</title>
+  <meta name="description" content="Search the Numista catalogue by keyword, country, year, and face value. Results open on Numista.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://christavakoli.com/tools/numista-coin-search.html">
+  <meta property="og:title" content="Numista Coin Search">
+  <meta property="og:description" content="Search the Numista catalogue by keyword, country, year, and face value. Results open on Numista.">
+  <link rel="canonical" href="https://christavakoli.com/tools/numista-coin-search.html">
+  <link rel="stylesheet" href="../css/tools.css">
+  <style>
+    /* Silver melt calculator (tools landing page only). */
+    .utility-site .melt-calc { margin: 0 0 42px; }
+    .utility-site .melt-calc h2 { margin-top: 0; }
+    .utility-site .melt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 20px;
+    }
+    .utility-site .melt-wide { grid-column: 1 / -1; }
+    .utility-site .melt-currency {
+      display: inline-flex;
+      gap: 0;
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .utility-site .melt-currency button {
+      padding: 9px 22px;
+      border: 0;
+      background: var(--field);
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .utility-site .melt-currency button[aria-pressed="true"] {
+      background: var(--accent);
+      color: #fff;
+    }
+    .utility-site .melt-results {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .utility-site .melt-result {
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+    }
+    .utility-site .melt-result span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .utility-site .melt-result strong { font-size: 1.25rem; }
+    .utility-site .melt-total strong { font-size: 1.6rem; color: var(--accent); }
+    .utility-site .melt-note { margin: 14px 0 0; color: var(--muted); font-size: 0.88rem; }
+    @media (max-width: 620px) {
+      .utility-site .melt-grid,
+      .utility-site .melt-results { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script src="../js/shared.js" defer></script>
+</head>
+<body class="utility-site" data-home="./">
+  <div id="tools-header"></div>
+
+  <main class="wrap main-content">
+    <h1>Numista coin search</h1>
+    <p class="page-intro">Look up any coin in the Numista catalogue. Results open on Numista in a new tab.</p>
+
+    <!-- AD_SLOT_TOP: Paste an optional ad snippet inside this empty container. -->
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <section class="panel melt-calc" id="numista-search" aria-labelledby="numista-heading">
+      <h2 id="numista-heading">Search Numista catalogue</h2>
+      <p class="subtle">Look up any coin in the Numista catalogue. Results open on Numista in a new tab — catalogue data source: Numista.</p>
+
+      <form id="numista-form">
+        <div class="melt-grid">
+          <div class="melt-wide">
+            <label for="numista-query">Search keywords</label>
+            <input id="numista-query" type="search" autocomplete="off" placeholder="e.g. goose dollar, Morgan, 8 reales">
+          </div>
+          <div>
+            <label for="numista-issuer">Country / issuer (optional)</label>
+            <input id="numista-issuer" type="text" autocomplete="off" placeholder="e.g. Canada">
+          </div>
+          <div>
+            <label for="numista-year">Year (optional)</label>
+            <input id="numista-year" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 1967">
+          </div>
+          <div>
+            <label for="numista-face">Face value (optional)</label>
+            <input id="numista-face" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 1, 0.25, 50">
+          </div>
+        </div>
+        <p class="melt-note">Tip: quotes search an exact phrase, * is a wildcard, and -word excludes a word. Face value is the number only, in the coin's own currency.</p>
+        <button type="submit" class="btn primary" style="margin-top:16px">Search on Numista</button>
+      </form>
+    </section>
+
+    <p><a href="./">← All tools</a></p>
+  </main>
+
+  <div id="tools-footer"></div>
+
+  <script>
+    (function () {
+      // Numista catalogue search URL parameters (verified 2026-12-30):
+      // r = keywords, e = issuer slug, a = year, v = face value, ct = coin.
+      var issuerSlugs = {
+        "united states": "etats-unis", "usa": "etats-unis", "us": "etats-unis",
+        "united kingdom": "royaume-uni", "uk": "royaume-uni",
+        "great britain": "royaume-uni"
+      };
+      document.getElementById("numista-form").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var q = document.getElementById("numista-query").value.trim();
+        var issuer = document.getElementById("numista-issuer").value.trim();
+        var year = document.getElementById("numista-year").value.trim();
+        var face = document.getElementById("numista-face").value.trim();
+        var params = new URLSearchParams();
+        if (issuer) {
+          var slug = issuerSlugs[issuer.toLowerCase()] ||
+            issuer.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+              .replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+          if (slug) params.set("e", slug);
+        }
+        if (q) params.set("r", q);
+        params.set("ct", "coin");
+        if (face) params.set("v", face);
+        if (year) params.set("a", year);
+        window.open("https://en.numista.com/catalogue/index.php?" + params.toString(),
+          "_blank", "noopener");
+      });
+    })();
+  </script>
+</body>
+</html>
