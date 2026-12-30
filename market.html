@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Market | Chris Tavakoli</title>
-  <meta name="description" content="Market overview — exchange rates and market data." />
+  <meta name="description" content="Gold, silver, exchange rates and market prices." />
   <meta property="og:title" content="Market | Chris Tavakoli" />
-  <meta property="og:description" content="Market overview — exchange rates and market data." />
+  <meta property="og:description" content="Gold, silver, exchange rates and market prices." />
   <link rel="icon" type="image/png" href="logowebsite1.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -30,14 +30,14 @@
     <div class="container">
       <h1 class="section-title">Market Overview</h1>
       <p class="section-subtitle">
-        Real-time financial benchmarks, commodity tracking, foreign exchange rates, and public debt indices.
+        Gold, silver, exchange rates and the U.S. national debt.
       </p>
 
       <div class="market-stack">
         <div class="card widget-card">
           <div class="card-header">
-            <h3>Global Markets & Asset Trends</h3>
-            <span class="badge">Live Stream</span>
+            <h3>Metals, stocks, forex and crypto</h3>
+            <span class="badge">Live</span>
           </div>
 
           <div class="widget-frame">
@@ -97,7 +97,7 @@
         <div class="grid grid-2">
           <div class="card card-tight">
             <h3>U.S. National Debt</h3>
-            <p class="section-subtitle">Official Treasury Daily Feed</p>
+            <p class="section-subtitle">From the U.S. Treasury, updated daily</p>
 
             <div class="market-item">
               <div>
@@ -107,14 +107,14 @@
               <div class="price highlighted-price" id="us-debt-value">Loading...</div>
             </div>
 
-            <p class="meta" id="us-debt-date">Fetching latest available date...</p>
+            <p class="meta" id="us-debt-date">Loading...</p>
 
             <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.12); margin: 18px 0;" />
 
             <div class="market-item">
               <div>
                 <div class="asset-name">Gold / Silver Ratio</div>
-                <div class="asset-meta" id="gs-ratio-meta">Fetching gold and silver prices...</div>
+                <div class="asset-meta" id="gs-ratio-meta">Loading gold and silver prices...</div>
               </div>
               <div class="price highlighted-price" id="gs-ratio-value">Loading...</div>
             </div>
@@ -125,7 +125,7 @@
           <div class="card card-tight">
             <h3>CAD Exchange Rates</h3>
             <p class="section-subtitle">
-              CAD base comparison values
+              What 1 Canadian dollar buys
             </p>
 
             <div id="fx-rates-list">
@@ -136,7 +136,7 @@
               </div>
             </div>
 
-            <p class="meta" id="fx-date">Fetching latest FX date...</p>
+            <p class="meta" id="fx-date">Loading...</p>
             <p class="meta" id="fx-irr-note"></p>
           </div>
         </div>
@@ -172,7 +172,7 @@
           debtDate.textContent = "Treasury date: " + latest.record_date;
         } else {
           debtValue.textContent = "Unavailable";
-          debtDate.textContent = "No debt data returned.";
+          debtDate.textContent = "No debt numbers came back.";
         }
       } catch (error) {
         debtValue.textContent = "Unavailable";
@@ -227,8 +227,8 @@
         fxList.innerHTML = "";
 
         if (!data.rates) {
-          fxList.innerHTML = "<p>Exchange rates unavailable right now.</p>";
-          fxDate.textContent = "No FX data returned.";
+          fxList.innerHTML = "<p>Exchange rates are not available right now.</p>";
+          fxDate.textContent = "No exchange rates came back.";
           return;
         }
 
@@ -249,14 +249,14 @@
         });
 
         fxDate.textContent = data.date
-          ? "FX Date: " + data.date
-          : "FX date unavailable.";
+          ? "Exchange rate date: " + data.date
+          : "Exchange rate date not available.";
         fxIrrNote.textContent =
-          "CAD/IRR Tehran open-market rate · Source: alanchand.com · " +
-          irr.date + (irr.live ? "" : " (fallback value)");
+          "CAD/IRR Tehran open market rate. Source: alanchand.com. " +
+          irr.date + (irr.live ? "" : " (backup value)");
       } catch (error) {
         fxList.innerHTML = "<p>Could not load exchange rates right now.</p>";
-        fxDate.textContent = "FX request failed.";
+        fxDate.textContent = "Could not load the exchange rate date.";
       }
     }
 
@@ -286,7 +286,7 @@
         const silverPrice = 43.69;
         ratioValue.textContent = (goldPrice / silverPrice).toFixed(1) + " : 1";
         ratioMeta.textContent = "Gold " + fmt(goldPrice) + " / Silver " + fmt(silverPrice) + " per oz (USD, fallback values)";
-        ratioNote.textContent = "Live prices unavailable — showing fallback values. Ounces of silver equal to 1 oz of gold.";
+        ratioNote.textContent = "Live prices did not load, so these are backup values. This is how many ounces of silver equal 1 oz of gold.";
       }
     }
 

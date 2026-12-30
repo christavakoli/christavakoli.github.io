@@ -138,7 +138,7 @@
         width * height > 50000000
       ) {
         throw new Error(
-          `${file.name} exceeds the output limit of 16,384 pixels per side or 50 million pixels total.`
+          `${file.name} is too big. The limit is 16,384 pixels a side and 50 million pixels in total.`
         );
       }
 
@@ -149,7 +149,7 @@
       const context = canvas.getContext("2d");
 
       if (!context) {
-        throw new Error("Canvas is unavailable in this browser.");
+        throw new Error("This browser cannot draw the image.");
       }
 
       if (format.value === "image/jpeg") {
@@ -172,7 +172,7 @@
         const label = format.options[format.selectedIndex].text;
 
         throw new Error(
-          `Your browser cannot export ${label}. Choose another format or browser.`
+          `Your browser cannot make ${label} files. Pick another format.`
         );
       }
 
@@ -195,7 +195,7 @@
 
         if (selectedFiles.length > 1 && !window.JSZip) {
           throw new Error(
-            "The ZIP library did not load. Check your connection and reload."
+            "The ZIP code did not load. Check your connection and reload the page."
           );
         }
 
@@ -237,9 +237,9 @@
           CVTools.download(archive, "converted-images.zip");
         }
 
-        CVTools.toast(`${results.length} image(s) converted.`);
+        CVTools.toast(`${results.length} ${results.length === 1 ? "image" : "images"} converted.`);
       } catch (error) {
-        CVTools.showError(error.message || "Image conversion failed.");
+        CVTools.showError(error.message || "The images could not be converted.");
       } finally {
         button.disabled = false;
       }

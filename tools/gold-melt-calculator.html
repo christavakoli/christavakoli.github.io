@@ -5,14 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <title>Gold Melt Calculator | Chris Tavakoli</title>
-  <meta name="description" content="Melt value and pure gold weight for gold coins and jewellery, in CAD or USD.">
+  <meta name="description" content="Work out melt value and pure gold weight for gold coins and jewellery. CAD or USD.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://christavakoli.com/tools/gold-melt-calculator.html">
   <meta property="og:title" content="Gold Melt Calculator">
-  <meta property="og:description" content="Melt value and pure gold weight for gold coins and jewellery, in CAD or USD.">
+  <meta property="og:description" content="Work out melt value and pure gold weight for gold coins and jewellery. CAD or USD.">
   <link rel="canonical" href="https://christavakoli.com/tools/gold-melt-calculator.html">
   <link rel="stylesheet" href="../css/tools.css">
-  <link rel="icon" type="image/png" href="../logowebsite1.png">
   <style>
     /* Gold melt calculator. */
     .utility-site .melt-calc { margin: 0 0 42px; }
@@ -74,14 +73,14 @@
 
   <main class="wrap main-content">
     <h1>Gold melt calculator</h1>
-    <p class="page-intro">Melt value and pure gold weight for gold coins and jewellery, in CAD or USD.</p>
+    <p class="page-intro">Work out melt value and pure gold weight for gold coins and jewellery. CAD or USD.</p>
 
     <!-- AD_SLOT_TOP: Paste an optional ad snippet inside this empty container. -->
     <div class="ad-slot" aria-label="Advertisement"></div>
 
     <section class="panel melt-calc" id="gold-melt-calculator" aria-labelledby="melt-heading">
       <h2 id="melt-heading">Gold melt calculator</h2>
-      <p class="subtle">Pick a coin or enter your own weight and karat / fineness. Melt value and gold weight only.</p>
+      <p class="subtle">Pick a coin or item, or type in the weight and karat yourself. This only works out melt value and gold weight.</p>
 
       <div class="melt-currency" role="group" aria-label="Currency">
         <button type="button" id="melt-cur-cad" aria-pressed="true">CAD</button>
@@ -116,12 +115,12 @@
       </div>
 
       <div class="melt-results" aria-live="polite">
-        <div class="melt-result"><span>Weight</span><strong id="melt-out-weight">—</strong></div>
-        <div class="melt-result"><span>Pure gold weight</span><strong id="melt-out-pure">—</strong></div>
-        <div class="melt-result"><span>Melt value per item</span><strong id="melt-out-each">—</strong></div>
-        <div class="melt-result melt-total"><span>Total melt value</span><strong id="melt-out-total">—</strong></div>
+        <div class="melt-result"><span>Weight</span><strong id="melt-out-weight">...</strong></div>
+        <div class="melt-result"><span>Pure gold weight</span><strong id="melt-out-pure">...</strong></div>
+        <div class="melt-result"><span>Melt value per item</span><strong id="melt-out-each">...</strong></div>
+        <div class="melt-result melt-total"><span>Total melt value</span><strong id="melt-out-total">...</strong></div>
       </div>
-      <p class="melt-note" id="melt-spot-note">Spot price: loading live price…</p>
+      <p class="melt-note" id="melt-spot-note">Spot price: loading live price...</p>
     </section>
 
     <p><a href="./">← All tools</a></p>
@@ -141,9 +140,9 @@
         ["USA American Gold Eagle 1 oz (22k)", 33.931, 91.67],
         ["South Africa Krugerrand 1 oz (22k)", 33.931, 91.67],
         ["British sovereign (22k)", 7.988, 91.67],
-        ["18k gold jewellery \u2014 enter weight", null, 75],
-        ["14k gold jewellery \u2014 enter weight", null, 58.3],
-        ["10k gold jewellery \u2014 enter weight", null, 41.7],
+        ["18k gold jewellery, enter weight", null, 75],
+        ["14k gold jewellery, enter weight", null, 58.3],
+        ["10k gold jewellery, enter weight", null, 41.7],
         ["Custom weight & fineness", null, null]
       ];
       var els = {};
@@ -168,7 +167,7 @@
         var o = document.createElement("option");
         o.value = i;
         o.textContent = p[1] === null ? p[0]
-          : p[0] + " — " + p[1].toFixed(2) + " g, " + p[2] + "%";
+          : p[0] + ": " + p[1].toFixed(2) + " g, " + p[2] + "%";
         els.preset.appendChild(o);
       });
       els.preset.value = "0"; // 1 oz gold
@@ -206,9 +205,9 @@
         btnUsd.setAttribute("aria-pressed", c === "USD" ? "true" : "false");
         els.spot.value = spot[c].toFixed(2);
         out.note.textContent = spotLive[c]
-          ? "Spot price: live gold spot in " + c + " (gold-api.com). Edit it to use your own price."
-          : "Spot price: fallback " + (c === "CAD" ? "C$" + spot.CAD.toFixed(2) : "US$" + spot.USD.toFixed(2)) +
-            "/oz — live price unavailable. Edit it to use your own price.";
+          ? "Spot price: live gold price in " + c + " from gold-api.com. You can change it."
+          : "Spot price: using " + (c === "CAD" ? "C$" + spot.CAD.toFixed(2) : "US$" + spot.USD.toFixed(2)) +
+            "/oz because the live price did not load. You can change it.";
         calc();
       }
       els.preset.addEventListener("change", applyPreset);
@@ -241,7 +240,7 @@
               if (currency === c) setCurrency(c);
             }
           })
-          .catch(function () { /* keep fallback, already labelled */ });
+          .catch(function () { /* Keep the fallback price. The note above says so. */ });
       });
     })();
   </script>

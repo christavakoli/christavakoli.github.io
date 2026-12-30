@@ -44,9 +44,9 @@
     footer.innerHTML = `
       <footer class="site-footer">
         <div class="wrap footer-inner">
-          <span>Private browser tools</span>
+          <span>Browser tools</span>
           <span>
-            Your files are processed locally on your device.
+            Your files stay on your device.
           </span>
         </div>
       </footer>`;
@@ -140,7 +140,7 @@
   async function copy(text) {
     if (!navigator.clipboard?.writeText) {
       throw new Error(
-        "Clipboard access is unavailable in this browser."
+        "This browser will not let the page copy text."
       );
     }
 

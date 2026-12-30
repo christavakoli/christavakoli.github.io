@@ -137,7 +137,7 @@
       ) {
         input.value = "";
         CVTools.showError(
-          "Choose a PNG, JPG or WebP logo no larger than 1 MB."
+          "Pick a PNG, JPG or WebP logo. It has to be 1 MB or smaller."
         );
         return;
       }
@@ -152,7 +152,7 @@
           reader.readAsDataURL(file);
         });
 
-        // Confirm that the selected file can actually be decoded as an image.
+        // Check the file really opens as an image.
         const testImage = new Image();
         testImage.src = dataUrl;
         await testImage.decode();
@@ -162,7 +162,7 @@
         onChange();
       } catch (_) {
         CVTools.showError(
-          "That logo could not be opened. Try another PNG, JPG or WebP file."
+          "That logo would not open. Try another PNG, JPG or WebP file."
         );
       } finally {
         input.value = "";

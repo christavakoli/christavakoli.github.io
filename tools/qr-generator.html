@@ -4,24 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <title>Private QR Code Generator for Links, Text & Wi-Fi | Chris Tavakoli</title>
-  <meta name="description" content="Create colored QR codes for URLs, text and Wi-Fi credentials. Download PNG or vector SVG directly from your browser.">
+  <title>QR Code Generator | Chris Tavakoli</title>
+  <meta name="description" content="Make QR codes for links, text and Wi-Fi. Download them as PNG or SVG.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://christavakoli.com/tools/qr-generator.html">
-  <meta property="og:title" content="Private QR Code Generator">
-  <meta property="og:description" content="Generate custom PNG and SVG QR codes locally.">
+  <meta property="og:title" content="QR Code Generator">
+  <meta property="og:description" content="Make QR codes in your browser and download them.">
   <link rel="canonical" href="https://christavakoli.com/tools/qr-generator.html">
   <link rel="stylesheet" href="../css/tools.css">
-  <link rel="icon" type="image/png" href="../logowebsite1.png">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "Private QR Code Generator",
+      "name": "QR Code Generator",
       "url": "https://christavakoli.com/tools/qr-generator.html",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any modern browser",
-      "description": "Create QR codes for URLs, text and Wi-Fi with PNG and SVG downloads."
+      "description": "Make QR codes for links, text and Wi-Fi. Download PNG or SVG."
     }
   </script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
@@ -33,9 +32,9 @@
 
   <main class="wrap main-content">
     <h1>QR code generator</h1>
-    <p class="page-intro">Make custom QR codes for links, plain text and Wi-Fi.</p>
+    <p class="page-intro">Make a QR code for a link, some text or your Wi-Fi.</p>
 
-    <!-- AD_SLOT_TOP: Paste an optional ad snippet inside this empty container. -->
+    <!-- AD_SLOT_TOP: Ad slot. Paste ad code in the box below if you want one. -->
     <div class="ad-slot" aria-label="Advertisement"></div>
 
     <div id="error-banner" class="error-banner" role="alert" hidden></div>
@@ -102,9 +101,9 @@
           </div>
 
           <p class="hint">
-            Use contrasting colors for reliable scanning. Wi-Fi passwords
-            are encoded in the QR code itself; share the image only with
-            people you want to give access to.
+            Pick colors with good contrast so phones can scan the code.
+            A Wi-Fi code holds the password. Only share it with people
+            you want on your network.
           </p>
 
           <div class="actions">
@@ -119,7 +118,7 @@
 
           <div id="qr-preview" class="qr-preview"
                aria-label="Generated QR code preview">
-            <p class="hint">Your QR code will appear here.</p>
+            <p class="hint">Your QR code will show up here.</p>
           </div>
 
           <div class="actions">
@@ -131,33 +130,32 @@
         </section>
 
         <p class="privacy-notice">
-          Privacy: QR content is processed locally on your device and is never uploaded.
-          Anyone who receives a generated QR image can read its encoded content.
+          Nothing gets uploaded. But anyone with the QR image can read what is in it.
         </p>
       </div>
 
       <aside>
-        <!-- AD_SLOT_SIDEBAR: Paste an optional ad snippet inside this empty container. -->
+        <!-- AD_SLOT_SIDEBAR: Ad slot. Paste ad code in the box below if you want one. -->
         <div class="ad-slot" aria-label="Advertisement"></div>
       </aside>
     </div>
 
     <section class="faq" aria-labelledby="faq-heading">
-      <h2 id="faq-heading">How it works & FAQ</h2>
+      <h2 id="faq-heading">Questions</h2>
 
       <div class="panel">
         <h3>How do I create a Wi-Fi QR code?</h3>
-        <p>Select Wi-Fi, enter the network name and security details, then generate the code. Scan it with a compatible device to join the network.</p>
+        <p>Pick Wi-Fi. Type the network name and password. Then make the code. A phone can scan it to join the network.</p>
       </div>
 
       <div class="panel">
         <h3>What is the difference between PNG and SVG?</h3>
-        <p>PNG is a pixel image. SVG is vector artwork and can be enlarged without becoming blurry.</p>
+        <p>PNG is a normal image. SVG is vector art. You can make an SVG bigger and it stays sharp.</p>
       </div>
 
       <div class="panel">
         <h3>Is it safe to share a Wi-Fi QR code?</h3>
-        <p>Only share it with people you trust. A Wi-Fi QR code contains the network details, including its password when you enter one.</p>
+        <p>Only share it with people you trust. The code holds your network name and password.</p>
       </div>
     </section>
   </main>

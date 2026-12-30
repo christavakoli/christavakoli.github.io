@@ -10,7 +10,7 @@
   function assertLibrary() {
     if (!window.PDFLib) {
       throw new Error(
-        "The PDF library did not load. Check your connection and reload this page."
+        "The PDF code did not load. Check your connection and reload the page."
       );
     }
   }
@@ -33,7 +33,7 @@
 
       const name = document.createElement("strong");
       name.textContent = `${index + 1}. ${entry.file.name}` +
-        (isPdf ? ` — ${entry.pageCount} page(s)` : "");
+        (isPdf ? `, ${entry.pageCount} ${entry.pageCount === 1 ? "page" : "pages"}` : "");
 
       const controls = document.createElement("div");
       controls.className = "actions";
@@ -95,7 +95,7 @@
 
       if (!match) {
         throw new Error(
-          `Invalid page entry "${part.trim()}". Use page numbers or ranges like 2-5.`
+          `"${part.trim()}" is not a page number or range. Try something like 2-5.`
         );
       }
 
@@ -114,7 +114,7 @@
         if (page === last) break;
 
         if (result.length > 10000) {
-          throw new Error("Too many pages were selected.");
+          throw new Error("That is too many pages.");
         }
       }
     }
@@ -134,7 +134,7 @@
         for (const file of files) {
           if (!/\.pdf$/i.test(file.name) && file.type !== "application/pdf") {
             throw new Error(
-              `${file.name} is not a PDF. Previously accepted files remain selected.`
+              `${file.name} is not a PDF. The files you already picked are still there.`
             );
           }
 
@@ -146,14 +146,14 @@
             );
           } catch (_) {
             throw new Error(
-              `Could not open ${file.name}. It may be damaged or password-protected.`
+              `Could not open ${file.name}. It may be damaged, or it may have a password.`
             );
           }
 
           const pageCount = documentToInspect.getPageCount();
 
           if (pageCount < 1) {
-            throw new Error(`${file.name} contains no pages.`);
+            throw new Error(`${file.name} has no pages.`);
           }
 
           pdfEntries.push({ file, pageCount, selection: "" });
@@ -240,7 +240,7 @@
       CVTools.toast("PDF ready.");
     } catch (error) {
       CVTools.showError(
-        error.message || "Could not create the PDF. Check your selected files."
+        error.message || "The PDF could not be made. Check your files and try again."
       );
     } finally {
       button.disabled = false;
@@ -258,7 +258,7 @@
       return pdf.embedJpg(bytes);
     }
 
-    // pdf-lib embeds PNG and JPG. Decode WebP through Canvas first.
+    // pdf-lib takes PNG and JPG. WebP goes through Canvas first.
     const url = URL.createObjectURL(file);
 
     try {
@@ -271,11 +271,11 @@
       canvas.height = image.naturalHeight;
 
       if (!canvas.width || !canvas.height) {
-        throw new Error("The image has invalid dimensions.");
+        throw new Error("That image has a size this tool cannot use.");
       }
 
       const context = canvas.getContext("2d");
-      if (!context) throw new Error("Canvas is unavailable.");
+      if (!context) throw new Error("This browser cannot draw the image.");
 
       context.drawImage(image, 0, 0);
 
@@ -284,7 +284,7 @@
       });
 
       if (!blob) {
-        throw new Error("The image could not be converted.");
+        throw new Error("That image could not be converted.");
       }
 
       return pdf.embedPng(await blob.arrayBuffer());
@@ -315,7 +315,7 @@
             embedded = await embedForPdf(pdf, entry.file);
           } catch (_) {
             throw new Error(
-              `Could not read ${entry.file.name}. The image may be damaged or too large.`
+              `Could not read ${entry.file.name}. It may be damaged or too big.`
             );
           }
 
@@ -334,7 +334,7 @@
         );
         CVTools.toast("PDF ready.");
       } catch (error) {
-        CVTools.showError(error.message || "Could not create the PDF.");
+        CVTools.showError(error.message || "The PDF could not be made.");
       } finally {
         button.disabled = false;
       }

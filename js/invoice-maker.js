@@ -75,12 +75,12 @@
       const priceText =
         item.querySelector(".item-price").value;
 
-      // An unused default item does not appear in the preview.
+      // The empty starter row stays out of the preview.
       if (!description && !strict) continue;
 
       if (!description) {
         throw new Error(
-          "Every invoice item needs a description. Remove unused items."
+          "Every item needs a description. Delete the rows you do not need."
         );
       }
 
@@ -90,7 +90,7 @@
 
       if (amountCents > 1000000000) {
         throw new Error(
-          "An invoice item exceeds the maximum supported amount."
+          "One item is too big for this tool."
         );
       }
 
@@ -103,7 +103,7 @@
     }
 
     if (strict && rows.length === 0) {
-      throw new Error("Add at least one completed invoice item.");
+      throw new Error("Add at least one item with a price.");
     }
 
     return rows;
@@ -117,7 +117,7 @@
 
     if (subtotal > 1000000000) {
       throw new Error(
-        "The invoice subtotal exceeds the maximum supported amount."
+        "The subtotal is too big for this tool."
       );
     }
 
@@ -143,7 +143,7 @@
 
     if (total > 1000000000) {
       throw new Error(
-        "The invoice total exceeds the maximum supported amount."
+        "The total is too big for this tool."
       );
     }
 
@@ -174,7 +174,7 @@
       const tr = document.createElement("tr");
       const td = document.createElement("td");
       td.colSpan = 4;
-      td.textContent = "Add an item to preview your invoice.";
+      td.textContent = "Add an item and it will show up here.";
       tr.append(td);
       outputItems.append(tr);
     }
@@ -187,7 +187,7 @@
     );
     D.setText(
       "out-inv-discount",
-      `−${D.money(totals.discount, currency)}`
+      `-${D.money(totals.discount, currency)}`
     );
     D.setText(
       "out-inv-tax-label",
@@ -204,7 +204,7 @@
       "out-inv-tax",
       "out-inv-total"
     ]) {
-      D.setText(id, "—");
+      D.setText(id, "...");
     }
 
     D.setText("out-inv-tax-label", "Tax");
@@ -247,10 +247,10 @@
           outputId,
           D.byId(inputId).value
             ? D.displayDate(D.byId(inputId).value)
-            : "—"
+            : "..."
         );
       } catch (_) {
-        D.setText(outputId, "—");
+        D.setText(outputId, "...");
       }
     }
 
@@ -267,7 +267,7 @@
       putItemRows(rows, currency);
       showTotals(totalsFor(rows), currency);
     } catch (_) {
-      // Keep the preview usable while someone is editing an incomplete value.
+      // Let people keep typing while a value is half finished.
       outputItems.replaceChildren();
       showInvalidTotals();
     }
@@ -341,7 +341,7 @@
       window.print();
     } catch (error) {
       CVTools.showError(
-        error.message || "Check your invoice details before printing."
+        error.message || "Check the invoice before you print it."
       );
     }
   });

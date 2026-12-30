@@ -12,7 +12,6 @@
   <meta property="og:description" content="Days, weeks, months and business days between two dates.">
   <link rel="canonical" href="https://christavakoli.com/tools/date-difference-calculator.html">
   <link rel="stylesheet" href="../css/tools.css">
-  <link rel="icon" type="image/png" href="../logowebsite1.png">
   <style>
     /* Date difference calculator. */
     .utility-site .date-calc { margin: 0 0 42px; }
@@ -84,7 +83,7 @@
 
     <section class="panel date-calc" id="date-difference-calculator" aria-labelledby="date-heading">
       <h2 id="date-heading">Date difference calculator</h2>
-      <p class="subtle">Pick a start and end date. Tick “Include end date” to count both the first and last day.</p>
+      <p class="subtle">Pick a start date and an end date. Tick Include end date if you want to count both the first day and the last day.</p>
 
       <div class="date-grid">
         <div>
@@ -106,12 +105,12 @@
       </div>
 
       <div class="date-results" aria-live="polite">
-        <div class="date-result date-total"><span>Total days</span><strong id="date-out-days">—</strong></div>
-        <div class="date-result"><span>Calendar breakdown</span><strong id="date-out-calendar">—</strong></div>
-        <div class="date-result"><span>Weeks</span><strong id="date-out-weeks">—</strong></div>
-        <div class="date-result"><span>Business days (Mon–Fri)</span><strong id="date-out-business">—</strong></div>
-        <div class="date-result"><span>Hours</span><strong id="date-out-hours">—</strong></div>
-        <div class="date-result"><span>Minutes</span><strong id="date-out-minutes">—</strong></div>
+        <div class="date-result date-total"><span>Total days</span><strong id="date-out-days">...</strong></div>
+        <div class="date-result"><span>Calendar breakdown</span><strong id="date-out-calendar">...</strong></div>
+        <div class="date-result"><span>Weeks</span><strong id="date-out-weeks">...</strong></div>
+        <div class="date-result"><span>Business days (Mon to Fri)</span><strong id="date-out-business">...</strong></div>
+        <div class="date-result"><span>Hours</span><strong id="date-out-hours">...</strong></div>
+        <div class="date-result"><span>Minutes</span><strong id="date-out-minutes">...</strong></div>
       </div>
       <p class="date-note" id="date-note"></p>
     </section>
@@ -139,7 +138,7 @@
 
       function fmt(n) { return n.toLocaleString("en-CA"); }
       function plural(n, word) { return fmt(n) + " " + word + (n === 1 ? "" : "s"); }
-      // Parse yyyy-mm-dd as UTC so DST never shifts the count.
+      // Read the date as UTC so daylight saving time never shifts the count.
       function parse(v) {
         var p = (v || "").split("-");
         if (p.length !== 3) return null;
@@ -150,7 +149,7 @@
         function pad(n) { return (n < 10 ? "0" : "") + n; }
         return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
       }
-      // Calendar years/months/days from a to b (a <= b), end-inclusive adds a day.
+      // Calendar years, months and days from a to b. Including the end date adds a day.
       function breakdown(a, b, extra) {
         var end = new Date(b.getTime() + extra * DAY_MS);
         var years = end.getUTCFullYear() - a.getUTCFullYear();
@@ -168,7 +167,7 @@
         return parts.join(", ");
       }
       function businessDays(a, b, extra) {
-        // Count Mon-Fri days in [a, b) plus the end day itself when included.
+        // Count Monday to Friday days, plus the end day itself when it is included.
         var total = Math.round((b - a) / DAY_MS) + extra;
         var weeks = Math.floor(total / 7);
         var count = weeks * 5;
@@ -182,7 +181,7 @@
       function calc() {
         var a = parse(startEl.value), b = parse(endEl.value);
         if (!a || !b) {
-          Object.keys(out).forEach(function (k) { out[k].textContent = k === "note" ? "" : "—"; });
+          Object.keys(out).forEach(function (k) { out[k].textContent = k === "note" ? "" : "..."; });
           return;
         }
         var raw = Math.round((b - a) / DAY_MS);
@@ -190,17 +189,17 @@
         var lo = negative ? b : a, hi = negative ? a : b;
         var extra = includeEl.checked ? 1 : 0;
         var days = Math.abs(raw) + extra;
-        var sign = negative ? "−" : "";
+        var sign = negative ? "-" : "";
         out.days.textContent = sign + plural(days, "day");
-        out.calendar.textContent = (negative ? "−" : "") + breakdown(lo, hi, extra);
+        out.calendar.textContent = (negative ? "-" : "") + breakdown(lo, hi, extra);
         out.weeks.textContent = sign + plural(Math.floor(days / 7), "week") +
           (days % 7 ? ", " + plural(days % 7, "day") : "");
         out.business.textContent = sign + plural(businessDays(lo, hi, extra), "business day");
         out.hours.textContent = sign + plural(days * 24, "hour");
         out.minutes.textContent = sign + plural(days * 1440, "minute");
         out.note.textContent = negative
-          ? "End date is before start date — showing the difference as negative."
-          : (includeEl.checked ? "Both the start and end dates are counted." : "");
+          ? "The end date is before the start date, so the numbers below are negative."
+          : (includeEl.checked ? "Both the start date and the end date are counted." : "");
       }
 
       var today = new Date();

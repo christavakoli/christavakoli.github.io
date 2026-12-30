@@ -4,24 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <title>Private Image Converter, Resizer & Compressor | Chris Tavakoli</title>
-  <meta name="description" content="Convert PNG, JPG, WebP and supported AVIF images. Resize and compress locally, then download one image or a batch ZIP.">
+  <title>Image Converter and Resizer | Chris Tavakoli</title>
+  <meta name="description" content="Convert PNG, JPG, WebP and AVIF images. Resize them and set the quality. Nothing gets uploaded.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://christavakoli.com/tools/image-converter.html">
-  <meta property="og:title" content="Private Image Converter">
-  <meta property="og:description" content="Convert and resize images without uploading them.">
+  <meta property="og:title" content="Image Converter">
+  <meta property="og:description" content="Convert and resize images in your browser.">
   <link rel="canonical" href="https://christavakoli.com/tools/image-converter.html">
   <link rel="stylesheet" href="../css/tools.css">
-  <link rel="icon" type="image/png" href="../logowebsite1.png">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "Private Image Converter",
+      "name": "Image Converter",
       "url": "https://christavakoli.com/tools/image-converter.html",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Any modern browser",
-      "description": "Browser-based image conversion, resizing and compression."
+      "description": "Convert, resize and compress images in your browser."
     }
   </script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
@@ -33,9 +32,9 @@
 
   <main class="wrap main-content">
     <h1>Image converter</h1>
-    <p class="page-intro">Convert formats, resize an entire batch, and adjust output quality.</p>
+    <p class="page-intro">Convert images. Resize a whole batch at once. Pick the quality you want.</p>
 
-    <!-- AD_SLOT_TOP: Paste an optional ad snippet inside this empty container. -->
+    <!-- AD_SLOT_TOP: Ad slot. Paste ad code in the box below if you want one. -->
     <div class="ad-slot" aria-label="Advertisement"></div>
 
     <div id="error-banner" class="error-banner" role="alert" hidden></div>
@@ -99,9 +98,9 @@
           <input id="image-quality" type="range" min="1" max="100" value="85">
 
           <p class="hint">
-            Quality affects JPG, WebP and AVIF if your browser supports the
-            selected encoder. Exact dimensions can change the aspect ratio.
-            Re-encoding through Canvas does not copy the source image's EXIF metadata.
+            Quality applies to JPG, WebP and AVIF. Your browser has to support
+            the format you pick. Exact sizes can stretch the image.
+            EXIF data does not carry over to the new file.
           </p>
 
           <div class="actions">
@@ -115,32 +114,32 @@
         </section>
 
         <p class="privacy-notice">
-          Privacy: Your images are processed locally on your device and are never uploaded.
+          Your images stay on your device. Nothing gets uploaded.
         </p>
       </div>
 
       <aside>
-        <!-- AD_SLOT_SIDEBAR: Paste an optional ad snippet inside this empty container. -->
+        <!-- AD_SLOT_SIDEBAR: Ad slot. Paste ad code in the box below if you want one. -->
         <div class="ad-slot" aria-label="Advertisement"></div>
       </aside>
     </div>
 
     <section class="faq" aria-labelledby="faq-heading">
-      <h2 id="faq-heading">How it works & FAQ</h2>
+      <h2 id="faq-heading">Questions</h2>
 
       <div class="panel">
         <h3>How do I convert multiple images?</h3>
-        <p>Select several files and an output format. One result downloads directly; multiple results download together in a ZIP.</p>
+        <p>Pick your files and a format. One image downloads on its own. More than one comes in a ZIP file.</p>
       </div>
 
       <div class="panel">
         <h3>Can I export AVIF?</h3>
-        <p>Only if your browser supports AVIF encoding through Canvas. If it does not, the tool displays an error rather than silently saving another format.</p>
+        <p>Only if your browser can make AVIF files. If it cannot, you will see an error. The tool will not save a different format instead.</p>
       </div>
 
       <div class="panel">
-        <h3>What happens to EXIF information?</h3>
-        <p>The image is decoded and re-encoded using Canvas. Source EXIF metadata is not copied to the output. Keep the original if you need its metadata.</p>
+        <h3>Does EXIF data carry over?</h3>
+        <p>No. The new image will not have the old EXIF data. Keep the original if you need it.</p>
       </div>
     </section>
   </main>

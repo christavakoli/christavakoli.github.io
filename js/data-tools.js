@@ -13,7 +13,7 @@
     output.value = "";
     outputExtension = "";
     previewContainer.replaceChildren();
-    previewStatus.textContent = "Convert data to see a preview.";
+    previewStatus.textContent = "Convert something and the table will show up here.";
   }
 
   function parseCsv(source) {
@@ -78,7 +78,7 @@
       throw new Error("A quoted CSV field was not closed.");
     }
 
-    // A trailing newline finishes the previous row; it is not an extra row.
+    // A newline at the end closes the last row. It is not a new row.
     if (row.length > 0 || field !== "" || afterClosingQuote ||
         !/[\r\n]$/.test(text)) {
       row.push(field);
@@ -99,7 +99,7 @@
     const objects = rows.map((cells, index) => {
       if (cells.length !== headers.length) {
         throw new Error(
-          `CSV row ${index + 2} has ${cells.length} field(s); ` +
+          `CSV row ${index + 2} has ${cells.length} fields. ` +
           `${headers.length} were expected.`
         );
       }
@@ -136,7 +136,7 @@
           Array.isArray(row)
         )) {
       throw new Error(
-        "JSON-to-CSV input must be a nonempty array of objects."
+        "For JSON to CSV, paste a list of objects. It cannot be empty."
       );
     }
 
@@ -145,7 +145,7 @@
     ];
 
     if (!headers.length) {
-      throw new Error("The JSON objects contain no columns.");
+      throw new Error("Those objects have no fields to turn into columns.");
     }
 
     return { headers, objects: value };
@@ -185,7 +185,7 @@
     previewContainer.append(table);
     previewStatus.textContent =
       `Showing ${Math.min(objects.length, 50)} of ` +
-      `${objects.length} data row(s).`;
+      `${objects.length} data ${objects.length === 1 ? "row" : "rows"}.`;
   }
 
   input.addEventListener("input", clearResult);

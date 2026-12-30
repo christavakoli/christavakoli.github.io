@@ -4,15 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <title>JSON to CSV & CSV to JSON Converter | Chris Tavakoli</title>
-  <meta name="description" content="Convert JSON and CSV both ways, validate and format JSON, and preview data in a table. Everything runs locally in your browser.">
+  <title>JSON to CSV and CSV to JSON Converter | Chris Tavakoli</title>
+  <meta name="description" content="Convert JSON to CSV and back. Check and format JSON. See the data in a table. Nothing gets uploaded.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://christavakoli.com/tools/json-csv.html">
-  <meta property="og:title" content="Private JSON & CSV Converter">
-  <meta property="og:description" content="Convert and preview structured data without uploading it.">
+  <meta property="og:title" content="JSON and CSV Converter">
+  <meta property="og:description" content="Convert JSON and CSV in your browser.">
   <link rel="canonical" href="https://christavakoli.com/tools/json-csv.html">
   <link rel="stylesheet" href="../css/tools.css">
-  <link rel="icon" type="image/png" href="../logowebsite1.png">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -21,7 +20,7 @@
       "url": "https://christavakoli.com/tools/json-csv.html",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any modern browser",
-      "description": "Convert JSON and CSV, format JSON, and preview tables locally."
+      "description": "Convert JSON and CSV. Format JSON. Preview it in a table."
     }
   </script>
   <script src="../js/shared.js" defer></script>
@@ -32,9 +31,9 @@
 
   <main class="wrap main-content">
     <h1>JSON & CSV converter</h1>
-    <p class="page-intro">Convert, validate, format, and preview your data.</p>
+    <p class="page-intro">Convert JSON and CSV. Check your JSON. See it in a table.</p>
 
-    <!-- AD_SLOT_TOP: Paste an optional ad snippet inside this empty container. -->
+    <!-- AD_SLOT_TOP: Ad slot. Paste ad code in the box below if you want one. -->
     <div class="ad-slot" aria-label="Advertisement"></div>
 
     <div id="error-banner" class="error-banner" role="alert" hidden></div>
@@ -46,8 +45,8 @@
 
           <label for="conversion-direction">Conversion direction</label>
           <select id="conversion-direction">
-            <option value="json-to-csv">JSON → CSV</option>
-            <option value="csv-to-json">CSV → JSON</option>
+            <option value="json-to-csv">JSON to CSV</option>
+            <option value="csv-to-json">CSV to JSON</option>
           </select>
 
           <label for="data-input">Input</label>
@@ -79,37 +78,37 @@
 
         <section class="panel" aria-labelledby="preview-heading">
           <h2 id="preview-heading">Table preview</h2>
-          <p id="preview-status" class="hint">Convert data to see a preview.</p>
+          <p id="preview-status" class="hint">Your table will show up here after you convert.</p>
           <div id="table-preview" class="table-scroll"></div>
         </section>
 
         <p class="privacy-notice">
-          Privacy: Your data is processed locally on your device and is never uploaded.
+          Your data stays on your device. Nothing gets uploaded.
         </p>
       </div>
 
       <aside>
-        <!-- AD_SLOT_SIDEBAR: Paste an optional ad snippet inside this empty container. -->
+        <!-- AD_SLOT_SIDEBAR: Ad slot. Paste ad code in the box below if you want one. -->
         <div class="ad-slot" aria-label="Advertisement"></div>
       </aside>
     </div>
 
     <section class="faq" aria-labelledby="faq-heading">
-      <h2 id="faq-heading">How it works & FAQ</h2>
+      <h2 id="faq-heading">Questions</h2>
 
       <div class="panel">
         <h3>What JSON can I convert to CSV?</h3>
-        <p>Enter a nonempty array of objects, such as <code>[{"name":"Ada"}]</code>. The tool gathers columns from all objects. Nested arrays and objects become JSON text inside CSV cells.</p>
+        <p>Use a list of objects, like <code>[{"name":"Ada"}]</code>. Columns come from every object in the list. Nested lists and objects stay as JSON text in the CSV cell.</p>
       </div>
 
       <div class="panel">
         <h3>Does CSV support commas and line breaks?</h3>
-        <p>Yes. Quoted fields can contain commas, line breaks, and escaped double quotes. The first CSV row supplies the column names.</p>
+        <p>Yes. Put the field in quotes. It can hold commas, line breaks and double quotes. The first row is used for the column names.</p>
       </div>
 
       <div class="panel">
-        <h3>Are numbers automatically detected in CSV?</h3>
-        <p>No. CSV cells become JSON strings, which preserves values such as ZIP codes with leading zeroes.</p>
+        <h3>Do numbers stay numbers?</h3>
+        <p>No. Every CSV cell becomes text in JSON. That keeps things like ZIP codes with a leading zero intact.</p>
       </div>
     </section>
   </main>

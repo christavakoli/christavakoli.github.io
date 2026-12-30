@@ -4,24 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <title>Merge, Split & Reorder PDF Pages Privately | Chris Tavakoli</title>
-  <meta name="description" content="Merge PDFs, choose page order, extract ranges and turn images into PDFs without uploading files.">
+  <title>Merge and Split PDF Pages | Chris Tavakoli</title>
+  <meta name="description" content="Merge PDFs. Pick the page order. Pull out pages. Make a PDF from images. Files stay on your device.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://christavakoli.com/tools/merge-pdf.html">
-  <meta property="og:title" content="Private PDF Merge & Split Tool">
-  <meta property="og:description" content="Organize PDF pages locally in your browser.">
+  <meta property="og:title" content="PDF Merge and Split">
+  <meta property="og:description" content="Put PDF pages in order in your browser. Nothing gets uploaded.">
   <link rel="canonical" href="https://christavakoli.com/tools/merge-pdf.html">
   <link rel="stylesheet" href="../css/tools.css">
-  <link rel="icon" type="image/png" href="../logowebsite1.png">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "Private PDF Tools",
+      "name": "PDF Tools",
       "url": "https://christavakoli.com/tools/merge-pdf.html",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any modern browser",
-      "description": "Merge, reorder and extract PDF pages; create PDFs from images locally."
+      "description": "Merge PDFs, move pages around, pull out pages, and make PDFs from images."
     }
   </script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" defer></script>
@@ -33,9 +32,9 @@
 
   <main class="wrap main-content">
     <h1>PDF tools</h1>
-    <p class="page-intro">Merge documents, arrange pages, extract a range, or create a PDF from images.</p>
+    <p class="page-intro">Merge PDFs. Move pages around. Pull out the pages you need. Or make a PDF from images.</p>
 
-    <!-- AD_SLOT_TOP: Paste an optional ad snippet inside this empty container. -->
+    <!-- AD_SLOT_TOP: Ad slot. Paste ad code in the box below if you want one. -->
     <div class="ad-slot" aria-label="Advertisement"></div>
 
     <div id="error-banner" class="error-banner" role="alert" hidden></div>
@@ -51,8 +50,8 @@
           </div>
 
           <p class="hint">
-            Use the arrows to rearrange files. For each file, optionally enter
-            pages in output order, such as 3,1,5-7. Leave blank for all pages.
+            Use the arrows to change the file order. You can also type the pages
+            you want, like 3,1,5-7. Leave it blank to use every page.
           </p>
 
           <ul id="pdf-list" class="item-list" aria-label="Selected PDF documents"></ul>
@@ -78,8 +77,8 @@
           </div>
 
           <p class="hint">
-            Each image becomes one page, in the order shown. WebP images are
-            converted to PNG locally before being added.
+            Each image gets its own page. They stay in the order shown.
+            WebP images get turned into PNG first.
           </p>
 
           <ul id="pdf-image-list" class="item-list" aria-label="Selected images"></ul>
@@ -95,32 +94,32 @@
         </section>
 
         <p class="privacy-notice">
-          Privacy: Your files are processed locally on your device and are never uploaded.
+          Your files stay on your device. Nothing gets uploaded.
         </p>
       </div>
 
       <aside>
-        <!-- AD_SLOT_SIDEBAR: Paste an optional ad snippet inside this empty container. -->
+        <!-- AD_SLOT_SIDEBAR: Ad slot. Paste ad code in the box below if you want one. -->
         <div class="ad-slot" aria-label="Advertisement"></div>
       </aside>
     </div>
 
     <section class="faq" aria-labelledby="faq-heading">
-      <h2 id="faq-heading">How it works & FAQ</h2>
+      <h2 id="faq-heading">Questions</h2>
 
       <div class="panel">
-        <h3>How do I merge PDFs in a particular order?</h3>
-        <p>Add your PDFs, move files with the arrows, and optionally specify a page order for each file. The downloaded document follows that order.</p>
+        <h3>How do I merge PDFs in the order I want?</h3>
+        <p>Add your PDFs. Move them with the arrows. Type a page order for a file if you want one. The download follows that order.</p>
       </div>
 
       <div class="panel">
         <h3>How do I split or extract pages?</h3>
-        <p>Add a single PDF, enter the pages you want—such as <code>2-4,8</code>—and download the result. Enter <code>5-3</code> to reverse a range.</p>
+        <p>Add one PDF. Type the pages you want, like <code>2-4,8</code>. Then download it. Type <code>5-3</code> if you want a range in reverse.</p>
       </div>
 
       <div class="panel">
-        <h3>Can I open password-protected PDFs?</h3>
-        <p>No. If you are authorized to use an encrypted document, unlock it with a PDF application first.</p>
+        <h3>What about PDFs with a password?</h3>
+        <p>Those will not open here. Unlock the file in a PDF app first, if you have the right to use it.</p>
       </div>
     </section>
   </main>

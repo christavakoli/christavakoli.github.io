@@ -5,38 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
 
-  <title>Editable Store-Style Receipt Maker | Chris Tavakoli</title>
+  <title>Receipt Maker | Chris Tavakoli</title>
   <meta name="description"
-        content="Create an editable store-style receipt with items, tax, payment details, an optional barcode and a thermal-paper preview. Print or save as PDF in your browser.">
+        content="Make a store receipt with items, tax and payment details. Add a barcode if you want one. Print it or save it as a PDF.">
 
   <meta property="og:type" content="website">
   <meta property="og:url"
         content="https://christavakoli.com/tools/receipt-maker.html">
-  <meta property="og:title" content="Editable Store-Style Receipt Maker">
+  <meta property="og:title" content="Receipt Maker">
   <meta property="og:description"
-        content="Create and print customizable store-style receipts locally in your browser.">
+        content="Make and print store receipts in your browser.">
 
   <link rel="canonical"
         href="https://christavakoli.com/tools/receipt-maker.html">
   <link rel="stylesheet" href="../css/tools.css">
-  <link rel="icon" type="image/png" href="../logowebsite1.png">
 
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "Store-Style Receipt Maker",
+      "name": "Receipt Maker",
       "url": "https://christavakoli.com/tools/receipt-maker.html",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any modern browser",
-      "description": "Create, preview and print customizable store-style receipts locally in the browser."
+      "description": "Make a receipt, check the preview, then print it."
     }
   </script>
 
   <style>
     /*
-     * Receipt-specific styles are contained in this file.
-     * They do not modify your existing site or other tools.
+     * Receipt page styles. Kept in this file so the other tools
+     * are not affected.
      */
 
     .utility-site .receipt-builder {
@@ -304,10 +303,10 @@
     <h1 class="receipt-page-title">Receipt maker</h1>
 
     <p class="page-intro receipt-page-intro">
-      Create a customizable store-style receipt with a live thermal-paper preview.
+      Fill in the details and watch the receipt update. It is sized for thermal paper.
     </p>
 
-    <!-- AD_SLOT_TOP: Optional advertising snippet. -->
+    <!-- AD_SLOT_TOP: Ad slot. Paste ad code in the box below if you want one. -->
     <div class="ad-slot receipt-page-ad" aria-label="Advertisement"></div>
 
     <div id="error-banner" class="error-banner"
@@ -326,7 +325,7 @@
           <input id="store-logo" type="file"
                  accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
           <p class="hint">
-            PNG, JPG or WebP, up to 1 MB. Use only a logo you have permission to use.
+            PNG, JPG or WebP. Up to 1 MB. Only use a logo you have the right to use.
           </p>
           <button id="remove-logo" class="btn" type="button">
             Remove logo
@@ -373,11 +372,11 @@
             <div>
               <label for="receipt-currency">Currency</label>
               <select id="receipt-currency">
-                <option value="USD">USD — US dollar</option>
-                <option value="GBP">GBP — British pound</option>
-                <option value="EUR">EUR — euro</option>
-                <option value="CAD">CAD — Canadian dollar</option>
-                <option value="AUD">AUD — Australian dollar</option>
+                <option value="USD">USD (US dollar)</option>
+                <option value="GBP">GBP (British pound)</option>
+                <option value="EUR">EUR (euro)</option>
+                <option value="CAD">CAD (Canadian dollar)</option>
+                <option value="AUD">AUD (Australian dollar)</option>
               </select>
             </div>
 
@@ -416,8 +415,7 @@
           <h2 id="payment-heading">Totals and payment</h2>
 
           <p class="hint">
-            A fixed discount is subtracted before tax. Tax is then added
-            to the discounted subtotal.
+            The discount comes off first. Tax is worked out on what is left.
           </p>
 
           <div class="cols-2">
@@ -476,15 +474,15 @@
           <textarea id="footer-message" rows="3">Thank you for your purchase.</textarea>
 
           <label for="barcode-value">
-            Barcode reference (optional; 1–12 digits)
+            Barcode reference (optional, 1 to 12 digits)
           </label>
           <input id="barcode-value" type="text"
                  inputmode="numeric" maxlength="12"
                  placeholder="Receipt reference">
 
           <p class="hint">
-            The barcode encodes only the digits you enter. It does not
-            register a sale or connect to a store system.
+            The barcode only holds the digits you type. It does not record
+            a sale or connect to a store system.
           </p>
         </section>
 
@@ -496,16 +494,15 @@
         </div>
 
         <p class="privacy-notice">
-          Privacy: Details and logos are processed in this browser tab.
-          This tool does not upload or automatically save them.
-          Create receipts only for transactions you are authorized to document.
+          Everything stays in this browser tab. Nothing gets uploaded or saved.
+          Only make receipts for sales you have the right to document.
         </p>
       </div>
 
       <div class="receipt-preview-column">
         <h2>Live preview</h2>
         <p class="hint">
-          For a thermal printer, select its 80 mm paper setting in the print dialog.
+          Using a thermal printer? Pick its 80 mm paper setting in the print window.
         </p>
 
         <article class="receipt-paper" id="receipt-paper"
@@ -536,12 +533,12 @@
           <div class="receipt-meta">
             <div class="receipt-pair">
               <span>Receipt:</span>
-              <span id="preview-receipt-number">—</span>
+              <span id="preview-receipt-number">...</span>
             </div>
 
             <div class="receipt-pair">
               <span>Date:</span>
-              <span id="preview-datetime">—</span>
+              <span id="preview-datetime">...</span>
             </div>
 
             <div id="preview-cashier-line" hidden>
@@ -554,7 +551,7 @@
           <div class="receipt-totals">
             <div class="receipt-pair">
               <span>SUBTOTAL</span>
-              <span id="preview-subtotal">—</span>
+              <span id="preview-subtotal">...</span>
             </div>
 
             <div id="preview-discount-line"
@@ -565,19 +562,19 @@
 
             <div class="receipt-pair">
               <span id="preview-tax-label">TAX (0%)</span>
-              <span id="preview-tax">—</span>
+              <span id="preview-tax">...</span>
             </div>
 
             <div class="receipt-pair receipt-grand-total">
               <span>TOTAL</span>
-              <span id="preview-total">—</span>
+              <span id="preview-total">...</span>
             </div>
           </div>
 
           <div class="receipt-payment">
             <div class="receipt-pair">
               <span id="preview-payment-method">CARD SALE</span>
-              <span id="preview-payment-total">—</span>
+              <span id="preview-payment-total">...</span>
             </div>
 
             <div id="preview-card-line" hidden>
@@ -621,21 +618,21 @@
 
     <section class="faq receipt-faq"
              aria-labelledby="faq-heading">
-      <h2 id="faq-heading">How it works & FAQ</h2>
+      <h2 id="faq-heading">Questions</h2>
 
       <div class="panel">
-        <h3>Can I change the store-style layout?</h3>
-        <p>Yes. Enter your own store information, upload an authorized logo, add or remove items, and edit the messages, tax and payment details. The narrow preview updates as you type.</p>
+        <h3>Can I change how the receipt looks?</h3>
+        <p>Yes. Change the store details, logo, items, messages, tax and payment info. The preview updates as you type.</p>
       </div>
 
       <div class="panel">
         <h3>How do I print or save the receipt?</h3>
-        <p>Complete the required fields and choose Print / Save as PDF. For a thermal printer, select its 80 mm paper option if available. Available paper settings depend on your browser and printer. [developer.mozilla.org](https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/%40page)</p>
+        <p>Fill in the required fields. Then choose Print / Save as PDF. On a thermal printer, pick the 80 mm paper option if you see one. The options depend on your browser and printer.</p>
       </div>
 
       <div class="panel">
         <h3>Does the barcode prove a purchase?</h3>
-        <p>No. It only represents the reference digits you enter. This tool does not verify transactions or process payments.</p>
+        <p>No. It only holds the digits you typed. This tool does not check sales or take payments.</p>
       </div>
     </section>
   </main>
@@ -699,8 +696,8 @@
 
         if (!expression.test(String(raw).trim())) {
           throw new Error(
-            `${label} must be a nonnegative number with at most ` +
-            `${places} decimal place(s).`
+            `${label} must be zero or more, with at most ` +
+            `${places} decimal ${places === 1 ? "place" : "places"}.`
           );
         }
 
@@ -851,7 +848,7 @@
           if (!name) {
             if (strict) {
               throw new Error(
-                "Every item needs a description. Remove unused items."
+                "Every item needs a description. Delete the rows you do not need."
               );
             }
 
@@ -876,7 +873,7 @@
 
           if (amountCents > 1000000000) {
             throw new Error(
-              "An item exceeds the supported amount."
+              "One item is too big for this tool."
             );
           }
 
@@ -891,7 +888,7 @@
 
         if (strict && !result.length) {
           throw new Error(
-            "Add at least one completed receipt item."
+            "Add at least one item with a price."
           );
         }
 
@@ -906,7 +903,7 @@
 
         if (subtotal > 1000000000) {
           throw new Error(
-            "The receipt subtotal exceeds the supported amount."
+            "The subtotal is too big for this tool."
           );
         }
 
@@ -936,7 +933,7 @@
 
         if (total > 1000000000) {
           throw new Error(
-            "The receipt total exceeds the supported amount."
+            "The total is too big for this tool."
           );
         }
 
@@ -1007,7 +1004,7 @@
           "preview-total",
           "preview-payment-total"
         ]) {
-          text(id, "—");
+          text(id, "...");
         }
 
         get("preview-discount-line").hidden = true;
@@ -1138,7 +1135,7 @@
 
         text(
           "preview-receipt-number",
-          value("receipt-number") || "—"
+          value("receipt-number") || "..."
         );
 
         try {
@@ -1146,10 +1143,10 @@
             "preview-datetime",
             value("receipt-datetime")
               ? formatDateTime(value("receipt-datetime"))
-              : "—"
+              : "..."
           );
         } catch (_) {
-          text("preview-datetime", "—");
+          text("preview-datetime", "...");
         }
 
         const cashier = value("receipt-cashier");
@@ -1194,7 +1191,7 @@
           } else {
             const message = document.createElement("p");
             message.textContent =
-              "Add an item to preview your receipt.";
+              "Add an item and it will show up here.";
             itemsPreview.append(message);
           }
 
@@ -1207,7 +1204,7 @@
 
           text(
             "preview-discount",
-            `−${money(totals.discount)}`
+            `-${money(totals.discount)}`
           );
 
           get("preview-discount-line").hidden =
@@ -1245,12 +1242,12 @@
             );
           }
         } catch (_) {
-          // Keep editing possible while an amount is incomplete.
+          // Let people keep typing while an amount is half finished.
           itemsPreview.replaceChildren();
 
           const message = document.createElement("p");
           message.textContent =
-            "Finish editing item amounts to see the totals.";
+            "Finish the item amounts to see the totals.";
           itemsPreview.append(message);
 
           showInvalidAmounts();
@@ -1280,7 +1277,7 @@
           !/^\d{4}$/.test(lastFour)
         ) {
           throw new Error(
-            "The optional card ending must be exactly four digits."
+            "The card ending needs exactly four digits."
           );
         }
 
@@ -1291,7 +1288,7 @@
           !/^\d{1,12}$/.test(barcode)
         ) {
           throw new Error(
-            "The optional barcode reference must contain 1–12 digits."
+            "The barcode reference needs 1 to 12 digits."
           );
         }
 
@@ -1336,7 +1333,7 @@
           ) {
             input.value = "";
             error(
-              "Choose a PNG, JPG or WebP logo no larger than 1 MB."
+              "Pick a PNG, JPG or WebP logo. It has to be 1 MB or smaller."
             );
             return;
           }
@@ -1369,7 +1366,7 @@
             preview.hidden = false;
           } catch (_) {
             error(
-              "That logo could not be opened. Try another image."
+              "That logo would not open. Try another image."
             );
           } finally {
             input.value = "";
@@ -1403,7 +1400,7 @@
           } catch (problem) {
             error(
               problem.message ||
-              "Check your receipt details before printing."
+              "Check the receipt before you print it."
             );
           }
         }

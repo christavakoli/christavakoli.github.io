@@ -119,7 +119,7 @@
       ? `diff-line ${className}`
       : "diff-line";
 
-    // A nonbreaking space keeps an intentionally blank line visible.
+    // A nonbreaking space keeps a blank line visible.
     line.textContent = text === "" ? "\u00A0" : text;
     container.append(line);
   }
@@ -137,7 +137,7 @@
     revisedResult.replaceChildren();
 
     if (!original && !revised) {
-      CVTools.showError("Enter text in at least one comparison box.");
+      CVTools.showError("Put text in at least one box.");
       return;
     }
 
@@ -146,12 +146,12 @@
 
     if (left.length > 750 || right.length > 750) {
       CVTools.showError(
-        "Comparison is limited to 750 lines per side. Shorten the text and try again."
+        "You can compare up to 750 lines a side. Shorten the text and try again."
       );
       return;
     }
 
-    // Longest-common-subsequence lengths for line-by-line comparison.
+    // Longest common subsequence table for the line comparison.
     const lengths = Array.from(
       { length: left.length + 1 },
       () => new Uint16Array(right.length + 1)

@@ -5,26 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
 
-  <title>Free Private Invoice Maker & Printable Invoice | Chris Tavakoli</title>
-  <meta name="description" content="Create an editable customer invoice with line items, discounts and tax. Preview, print or save as PDF without uploading customer information.">
+  <title>Invoice Maker | Chris Tavakoli</title>
+  <meta name="description" content="Make an invoice with items, a discount and tax. Print it or save it as a PDF. Nothing gets uploaded.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://christavakoli.com/tools/invoice-maker.html">
-  <meta property="og:title" content="Private Invoice Maker">
-  <meta property="og:description" content="Create and print customer invoices directly in your browser.">
+  <meta property="og:title" content="Invoice Maker">
+  <meta property="og:description" content="Make and print invoices in your browser.">
   <link rel="canonical" href="https://christavakoli.com/tools/invoice-maker.html">
 
   <link rel="stylesheet" href="../css/tools.css">
-  <link rel="icon" type="image/png" href="../logowebsite1.png">
 
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "Private Invoice Maker",
+      "name": "Invoice Maker",
       "url": "https://christavakoli.com/tools/invoice-maker.html",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any modern browser",
-      "description": "Create, preview and print customer invoices locally in the browser."
+      "description": "Make an invoice, check the preview, then print it."
     }
   </script>
 
@@ -38,10 +37,10 @@
   <main class="wrap main-content">
     <h1>Invoice maker</h1>
     <p class="page-intro">
-      Build a professional customer invoice, then print it or save it as a PDF.
+      Fill in the details. Check the preview. Print it or save it as a PDF.
     </p>
 
-    <!-- AD_SLOT_TOP: Paste an optional ad snippet inside this empty container. -->
+    <!-- AD_SLOT_TOP: Ad slot. Paste ad code in the box below if you want one. -->
     <div class="ad-slot" aria-label="Advertisement"></div>
 
     <div id="error-banner" class="error-banner" role="alert" hidden></div>
@@ -75,7 +74,7 @@
           <input id="inv-logo" type="file"
                  accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
           <p class="hint">
-            PNG, JPG or WebP; maximum 1 MB. The image stays in this browser tab.
+            PNG, JPG or WebP. Up to 1 MB. It stays in this tab.
           </p>
           <button id="inv-remove-logo" class="btn" type="button">
             Remove logo
@@ -101,11 +100,11 @@
             <div>
               <label for="inv-currency">Currency</label>
               <select id="inv-currency">
-                <option value="USD">USD — US dollar</option>
-                <option value="GBP">GBP — British pound</option>
-                <option value="EUR">EUR — euro</option>
-                <option value="CAD">CAD — Canadian dollar</option>
-                <option value="AUD">AUD — Australian dollar</option>
+                <option value="USD">USD (US dollar)</option>
+                <option value="GBP">GBP (British pound)</option>
+                <option value="EUR">EUR (euro)</option>
+                <option value="CAD">CAD (Canadian dollar)</option>
+                <option value="AUD">AUD (Australian dollar)</option>
               </select>
             </div>
             <div>
@@ -122,7 +121,7 @@
         <section class="panel" aria-labelledby="items-heading">
           <h2 id="items-heading">Line items</h2>
           <p class="hint">
-            Enter a description, quantity and unit price for each item.
+            Add a description, quantity and price for each item.
           </p>
 
           <div id="inv-items" class="editable-items"></div>
@@ -166,14 +165,14 @@
         </div>
 
         <p class="privacy-notice">
-          Privacy: Invoice details and uploaded logos are processed locally on
-          your device. This tool does not upload them or automatically save them.
+          Your invoice and logo stay on your device. Nothing gets uploaded.
+          Nothing gets saved either.
         </p>
       </div>
 
       <div class="document-preview-column">
         <h2>Live preview</h2>
-        <p class="hint">Print output contains only the white invoice below.</p>
+        <p class="hint">Only the white invoice below will print.</p>
 
         <article id="invoice-paper" class="document-paper invoice-paper"
                  aria-label="Invoice preview">
@@ -245,21 +244,21 @@
     </div>
 
     <section class="faq" aria-labelledby="inv-faq-heading">
-      <h2 id="inv-faq-heading">How it works & FAQ</h2>
+      <h2 id="inv-faq-heading">Questions</h2>
 
       <div class="panel">
         <h3>How do I make an invoice?</h3>
-        <p>Enter your business and customer details, add line items, then review the live preview. Use Print / Save as PDF when it looks right.</p>
+        <p>Fill in your details and the customer details. Add your items. Check the preview. Then use Print / Save as PDF.</p>
       </div>
 
       <div class="panel">
         <h3>How are tax and discounts calculated?</h3>
-        <p>The fixed discount is deducted from the line-item subtotal first. The selected tax percentage is then applied to the remaining amount.</p>
+        <p>The discount comes off the subtotal first. Tax is worked out on what is left.</p>
       </div>
 
       <div class="panel">
         <h3>Is my invoice saved?</h3>
-        <p>No. This version does not automatically store your entries. Print or save the completed invoice before closing the tab.</p>
+        <p>No. Nothing is saved for you. Print or save the invoice before you close the tab.</p>
       </div>
     </section>
   </main>

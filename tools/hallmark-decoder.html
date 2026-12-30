@@ -5,14 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <title>Hallmark Decoder | Chris Tavakoli</title>
-  <meta name="description" content="Identify silver and gold hallmarks by shape, symbol and number: country, purity and date range.">
+  <meta name="description" content="Match a silver or gold hallmark by shape, symbol and number to find the country, purity and date range.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://christavakoli.com/tools/hallmark-decoder.html">
   <meta property="og:title" content="Hallmark Decoder">
-  <meta property="og:description" content="Identify hallmarks by shape, symbol and number: country, purity and date range.">
+  <meta property="og:description" content="Match a hallmark by shape, symbol and number to find the country, purity and date range.">
   <link rel="canonical" href="https://christavakoli.com/tools/hallmark-decoder.html">
   <link rel="stylesheet" href="../css/tools.css">
-  <link rel="icon" type="image/png" href="../logowebsite1.png">
   <style>
     .utility-site .hm { margin: 0 0 42px; }
     .utility-site .hm h2 { margin-top: 0; }
@@ -61,14 +60,14 @@
 
   <main class="wrap main-content">
     <h1>Hallmark decoder</h1>
-    <p class="page-intro">Pick the shape, symbol and any number or letters you can see. Matches narrow down as you choose.</p>
+    <p class="page-intro">Pick the shape and symbol. Add any number or letters you can read. The list gets shorter as you choose.</p>
 
     <!-- AD_SLOT_TOP: Paste an optional ad snippet inside this empty container. -->
     <div class="ad-slot" aria-label="Advertisement"></div>
 
     <section class="panel hm" aria-labelledby="hm-heading">
       <h2 id="hm-heading">What do you see?</h2>
-      <p class="subtle">Example: elongated hexagon + dog head + 3 = Hungary, 800 silver. A walking lion alone = British sterling.</p>
+      <p class="subtle">For example, elongated hexagon plus dog head plus 3 means Hungary, 800 silver. A walking lion on its own means British sterling.</p>
 
       <div class="hm-filters">
         <div>
@@ -130,7 +129,7 @@
 
       <div class="hm-results" id="hm-results" aria-live="polite"></div>
 
-      <p class="hm-note">A guide to common systems, not a guarantee: marks can be worn, copied, or struck on plate. A number alone (925, 800) is a maker's claim in many countries and does not name the country. Maker's marks are not covered — those need a maker register for the country identified here.</p>
+      <p class="hm-note">This is a guide to common marks, not a guarantee. Marks can be worn or copied, and some are struck on plate. A number on its own, like 925 or 800, often does not tell you the country. Maker marks are not listed here. For those, check a maker register for the country you find here.</p>
     </section>
 
     <p><a href="./">← All tools</a></p>
@@ -144,73 +143,73 @@
       // icons are original to this page.
       var ENTRIES = [
         // Britain
-        {c:"Britain", n:"Lion passant (walking lion)", p:"Sterling silver, 925", d:"1544–present", s:["shield","oval","rectangle","none"], y:["lion-walking"], t:"925 sterling lion passant walking", g:"LION", m:"The English standard mark for sterling silver. Look beside it for a town mark, date letter and maker's mark."},
-        {c:"Britain", n:"Britannia figure", p:"Britannia silver, 958", d:"1697–present (only standard 1697–1720)", s:["shield","oval","rectangle"], y:["woman"], t:"958 britannia", g:"958", m:"A seated female figure. Higher purity than sterling; compulsory 1697–1720, optional since."},
-        {c:"Britain", n:"Lion's head erased", p:"Britannia silver, 958", d:"1697–present", s:["shield","oval"], y:["lion-head"], t:"958 lion head erased jagged", g:"958", m:"Lion head with a jagged neckline, struck with the Britannia figure instead of the leopard head."},
-        {c:"Britain", n:"Thistle", p:"Sterling silver, 925 (Edinburgh)", d:"1759–1975", s:["shield","oval"], y:["thistle"], t:"925 thistle edinburgh scotland", g:"925", m:"Edinburgh's standard mark for sterling before the lion rampant replaced it."},
-        {c:"Britain", n:"Lion rampant (standing lion)", p:"Sterling silver, 925 (Edinburgh)", d:"1975–present", s:["shield","oval"], y:["lion-standing"], t:"925 lion rampant edinburgh", g:"925", m:"Edinburgh sterling mark since 1975. A standing lion with a numeral beside it may instead be Dutch."},
-        {c:"Britain", n:"Leopard head", p:"London assay office", d:"1300–present (crowned before 1821)", s:["shield","oval"], y:["leopard"], t:"london leopard crowned", g:"LDN", m:"Town mark: tested in London. A crown on the leopard points to before 1821."},
-        {c:"Britain", n:"Anchor", p:"Birmingham assay office", d:"1773–present", s:["shield","oval","rectangle"], y:["anchor"], t:"birmingham anchor", g:"⚓", m:"Town mark: tested in Birmingham. It says where, not how pure — read the standard mark beside it."},
-        {c:"Britain", n:"Crown (Sheffield)", p:"Sheffield assay office", d:"1773–1975", s:["shield","oval"], y:["crown"], t:"sheffield crown", g:"♛", m:"Town mark for Sheffield silver until the Yorkshire rose replaced it in 1975. A crown can also be a gold standard mark — check the number beside it."},
-        {c:"Britain", n:"Yorkshire rose", p:"Sheffield assay office", d:"1975–present", s:["shield","oval"], y:["rose"], t:"sheffield rose yorkshire", g:"ROSE", m:"Modern Sheffield town mark."},
-        {c:"Britain", n:"Castle with three towers", p:"Edinburgh assay office", d:"1485–present", s:["shield","oval"], y:["castle"], t:"edinburgh castle towers scotland", g:"EDIN", m:"Town mark: tested in Edinburgh. Purity comes from the thistle, lion rampant or number beside it."},
-        {c:"Britain", n:"Three wheatsheaves and a sword", p:"Chester assay office", d:"1779–1962", s:["shield"], y:["wheatsheaf"], t:"chester wheatsheaf wheat sheaf sword garb", g:"CHES", m:"Chester town mark, common on watch cases and rings. The office closed in 1962, so the piece is no later than that."},
-        {c:"Britain", n:"Date letter", p:"Year of assay", d:"1478–present (varies by office)", s:["shield","oval","rectangle","circle"], y:["letter"], t:"date letter year cycle", g:"a", m:"A single letter in a shield gives the year, but each office ran its own alphabet cycle — the letter only dates the piece against that office's chart."},
+        {c:"Britain", n:"Lion passant (walking lion)", p:"Sterling silver, 925", d:"1544 to present", s:["shield","oval","rectangle","none"], y:["lion-walking"], t:"925 sterling lion passant walking", g:"LION", m:"The English standard mark for sterling silver. Look beside it for a town mark, date letter and maker's mark."},
+        {c:"Britain", n:"Britannia figure", p:"Britannia silver, 958", d:"1697 to present (only standard 1697 to 1720)", s:["shield","oval","rectangle"], y:["woman"], t:"958 britannia", g:"958", m:"A seated female figure. It is purer than sterling. It was the only standard from 1697 to 1720, and optional after that."},
+        {c:"Britain", n:"Lion's head erased", p:"Britannia silver, 958", d:"1697 to present", s:["shield","oval"], y:["lion-head"], t:"958 lion head erased jagged", g:"958", m:"Lion head with a jagged neckline, struck with the Britannia figure instead of the leopard head."},
+        {c:"Britain", n:"Thistle", p:"Sterling silver, 925 (Edinburgh)", d:"1759 to 1975", s:["shield","oval"], y:["thistle"], t:"925 thistle edinburgh scotland", g:"925", m:"Edinburgh's standard mark for sterling before the lion rampant replaced it."},
+        {c:"Britain", n:"Lion rampant (standing lion)", p:"Sterling silver, 925 (Edinburgh)", d:"1975 to present", s:["shield","oval"], y:["lion-standing"], t:"925 lion rampant edinburgh", g:"925", m:"Edinburgh sterling mark since 1975. A standing lion with a numeral beside it may instead be Dutch."},
+        {c:"Britain", n:"Leopard head", p:"London assay office", d:"1300 to present (crowned before 1821)", s:["shield","oval"], y:["leopard"], t:"london leopard crowned", g:"LDN", m:"Town mark: tested in London. A crown on the leopard points to before 1821."},
+        {c:"Britain", n:"Anchor", p:"Birmingham assay office", d:"1773 to present", s:["shield","oval","rectangle"], y:["anchor"], t:"birmingham anchor", g:"⚓", m:"Town mark. It was tested in Birmingham. That tells you where, not how pure it is. Check the standard mark next to it."},
+        {c:"Britain", n:"Crown (Sheffield)", p:"Sheffield assay office", d:"1773 to 1975", s:["shield","oval"], y:["crown"], t:"sheffield crown", g:"♛", m:"Town mark for Sheffield silver until the Yorkshire rose replaced it in 1975. A crown can also be a gold mark. Check the number next to it."},
+        {c:"Britain", n:"Yorkshire rose", p:"Sheffield assay office", d:"1975 to present", s:["shield","oval"], y:["rose"], t:"sheffield rose yorkshire", g:"ROSE", m:"Modern Sheffield town mark."},
+        {c:"Britain", n:"Castle with three towers", p:"Edinburgh assay office", d:"1485 to present", s:["shield","oval"], y:["castle"], t:"edinburgh castle towers scotland", g:"EDIN", m:"Town mark: tested in Edinburgh. Purity comes from the thistle, lion rampant or number beside it."},
+        {c:"Britain", n:"Three wheatsheaves and a sword", p:"Chester assay office", d:"1779 to 1962", s:["shield"], y:["wheatsheaf"], t:"chester wheatsheaf wheat sheaf sword garb", g:"CHES", m:"Chester town mark, common on watch cases and rings. The office closed in 1962, so the piece is no later than that."},
+        {c:"Britain", n:"Date letter", p:"Year of assay", d:"1478 to present (varies by office)", s:["shield","oval","rectangle","circle"], y:["letter"], t:"date letter year cycle", g:"a", m:"A single letter in a shield gives the year, but each office used its own letter cycle. You need that office's chart to get the year."},
         {c:"Britain", n:"925 in a shield or oval", p:"Sterling silver, 925", d:"Modern (imports from 1904)", s:["shield","oval"], y:["number"], t:"925 numeric fineness", g:"925", m:"Modern numeric fineness mark. With a town mark and sponsor's initials it is a full British hallmark."},
 
         // Austria-Hungary / Hungary
-        {c:"Austria-Hungary", n:"Diana head with 1", p:"Silver, 950", d:"1867–1922", s:["oval","hexagon","octagon"], y:["woman"], t:"1 950 diana crescent", g:"1", m:"Woman's head with a crescent in her hair. The numeral is the grade: 1 is the highest. A letter gives the assay town."},
-        {c:"Austria-Hungary", n:"Diana head with 2", p:"Silver, 900", d:"1867–1922", s:["oval","hexagon","octagon"], y:["woman"], t:"2 900 diana crescent", g:"2", m:"Diana head, second grade. Letter beside it is the assay town (A Vienna, P Pest/Budapest, C Prague)."},
-        {c:"Austria-Hungary", n:"Diana head with 3", p:"Silver, 800", d:"1867–1922", s:["oval","hexagon","octagon"], y:["woman"], t:"3 800 diana crescent", g:"3", m:"Diana head, third grade — the common standard. Letter beside it is the assay town."},
-        {c:"Austria-Hungary", n:"Diana head with 4", p:"Silver, 750", d:"1867–1922", s:["oval","hexagon","octagon"], y:["woman"], t:"4 750 diana crescent", g:"4", m:"Diana head, fourth and lowest silver grade."},
-        {c:"Hungary", n:"Dog / greyhound head with 3 and P", p:"Silver, 800 (Pest assay)", d:"1872–1937", s:["hexagon"], y:["dog"], t:"3 800 p pest budapest dog greyhound", g:"3·P", m:"Small-work mark in an elongated hexagon: 3 means 800 silver, P means assayed at Pest (Budapest). Hungary kept this system after the empire ended, into the 1930s."},
-        {c:"Austria-Hungary", n:"Dog / greyhound head with 3", p:"Silver, 800", d:"1872–1922 (Hungary later)", s:["hexagon"], y:["dog"], t:"3 800 dog greyhound small", g:"3", m:"The small-items version of the Diana system. The letter in front of the nose is the assay town: A Vienna, P Pest/Budapest, C Prague, D Brno, G Graz."},
-        {c:"Austria-Hungary", n:"Lion head with 4", p:"Silver, 750", d:"1872–1922", s:["hexagon"], y:["lion-head"], t:"4 750 lion head small", g:"4", m:"Small-work mark for the lowest silver grade, 750."},
-        {c:"Austria-Hungary", n:"Town letter (A, P, C…)", p:"Assay town", d:"1872–1922", s:["hexagon","oval"], y:["letter"], t:"a p c d g vienna pest prague brno graz town", g:"P", m:"Not a date letter. A = Vienna, P = Pest/Budapest, C = Prague, D = Brno, G = Graz. Letters were reassigned over time, so treat as a guide."},
+        {c:"Austria-Hungary", n:"Diana head with 1", p:"Silver, 950", d:"1867 to 1922", s:["oval","hexagon","octagon"], y:["woman"], t:"1 950 diana crescent", g:"1", m:"Woman's head with a crescent in her hair. The numeral is the grade: 1 is the highest. A letter gives the assay town."},
+        {c:"Austria-Hungary", n:"Diana head with 2", p:"Silver, 900", d:"1867 to 1922", s:["oval","hexagon","octagon"], y:["woman"], t:"2 900 diana crescent", g:"2", m:"Diana head, second grade. Letter beside it is the assay town (A Vienna, P Pest/Budapest, C Prague)."},
+        {c:"Austria-Hungary", n:"Diana head with 3", p:"Silver, 800", d:"1867 to 1922", s:["oval","hexagon","octagon"], y:["woman"], t:"3 800 diana crescent", g:"3", m:"Diana head, third grade. This was the common standard. The letter next to it is the assay town."},
+        {c:"Austria-Hungary", n:"Diana head with 4", p:"Silver, 750", d:"1867 to 1922", s:["oval","hexagon","octagon"], y:["woman"], t:"4 750 diana crescent", g:"4", m:"Diana head, fourth and lowest silver grade."},
+        {c:"Hungary", n:"Dog / greyhound head with 3 and P", p:"Silver, 800 (Pest assay)", d:"1872 to 1937", s:["hexagon"], y:["dog"], t:"3 800 p pest budapest dog greyhound", g:"3·P", m:"Small work mark in an elongated hexagon: 3 means 800 silver, P means assayed at Pest (Budapest). Hungary kept this system after the empire ended, into the 1930s."},
+        {c:"Austria-Hungary", n:"Dog / greyhound head with 3", p:"Silver, 800", d:"1872 to 1922 (Hungary later)", s:["hexagon"], y:["dog"], t:"3 800 dog greyhound small", g:"3", m:"The small item version of the Diana system. The letter in front of the nose is the assay town: A Vienna, P Pest/Budapest, C Prague, D Brno, G Graz."},
+        {c:"Austria-Hungary", n:"Lion head with 4", p:"Silver, 750", d:"1872 to 1922", s:["hexagon"], y:["lion-head"], t:"4 750 lion head small", g:"4", m:"Small work mark for the lowest silver grade, 750."},
+        {c:"Austria-Hungary", n:"Town letter (A, P, C, etc.)", p:"Assay town", d:"1872 to 1922", s:["hexagon","oval"], y:["letter"], t:"a p c d g vienna pest prague brno graz town", g:"P", m:"Not a date letter. A = Vienna, P = Pest/Budapest, C = Prague, D = Brno, G = Graz. Letters were reassigned over time, so treat as a guide."},
 
         // France
-        {c:"France", n:"Minerva head with 1", p:"Silver, 950 (925 from 1973)", d:"1838–present", s:["octagon","oval"], y:["woman"], t:"1 950 925 minerva helmet", g:"1", m:"Helmeted head in profile. Numeral 1 is the first standard: 950 before 1973, 925 since."},
-        {c:"France", n:"Minerva head with 2", p:"Silver, 800", d:"1838–present", s:["octagon","rectangle"], y:["woman"], t:"2 800 minerva helmet", g:"2", m:"Helmeted head, second standard 800."},
-        {c:"France", n:"Boar head", p:"Silver, at least 800 (Paris, small work)", d:"1838–1962", s:["oval","none"], y:["boar"], t:"800 boar paris small", g:"800", m:"Small-items guarantee mark for Paris. Tiny — often only a few millimetres."},
-        {c:"France", n:"Crab", p:"Silver, at least 800 (small work)", d:"1838–present", s:["oval","none"], y:["crab"], t:"800 crab crayfish small province", g:"800", m:"Small-items mark used outside Paris, and nationwide since the early 1960s."},
-        {c:"France", n:"Eagle head", p:"Gold, 750 (18k)", d:"1838–present", s:["oval","none"], y:["eagle"], t:"750 18k eagle gold", g:"750", m:"French guarantee mark for 18 karat gold."},
-        {c:"France", n:"Owl", p:"Imported gold", d:"1893–present", s:["oval","none"], y:["owl"], t:"owl import gold", g:"OWL", m:"Struck on gold imported into France; read the fineness from the accompanying marks."},
-        {c:"France", n:"Maker's mark in a lozenge", p:"French maker", d:"1838–present", s:["lozenge"], y:["letter"], t:"lozenge diamond maker poincon", g:"◆", m:"Initials inside a horizontal diamond is the classic French maker's punch — a strong French tell beside a Minerva, boar or crab."},
+        {c:"France", n:"Minerva head with 1", p:"Silver, 950 (925 from 1973)", d:"1838 to present", s:["octagon","oval"], y:["woman"], t:"1 950 925 minerva helmet", g:"1", m:"Helmeted head in profile. Numeral 1 is the first standard: 950 before 1973, 925 since."},
+        {c:"France", n:"Minerva head with 2", p:"Silver, 800", d:"1838 to present", s:["octagon","rectangle"], y:["woman"], t:"2 800 minerva helmet", g:"2", m:"Helmeted head, second standard 800."},
+        {c:"France", n:"Boar head", p:"Silver, at least 800 (Paris, small work)", d:"1838 to 1962", s:["oval","none"], y:["boar"], t:"800 boar paris small", g:"800", m:"Small item guarantee mark for Paris. It is tiny, often only a few millimetres across."},
+        {c:"France", n:"Crab", p:"Silver, at least 800 (small work)", d:"1838 to present", s:["oval","none"], y:["crab"], t:"800 crab crayfish small province", g:"800", m:"Small item mark used outside Paris. It has been used across France since the early 1960s."},
+        {c:"France", n:"Eagle head", p:"Gold, 750 (18k)", d:"1838 to present", s:["oval","none"], y:["eagle"], t:"750 18k eagle gold", g:"750", m:"French guarantee mark for 18 karat gold."},
+        {c:"France", n:"Owl", p:"Imported gold", d:"1893 to present", s:["oval","none"], y:["owl"], t:"owl import gold", g:"OWL", m:"Struck on gold brought into France. Read the fineness from the marks with it."},
+        {c:"France", n:"Maker's mark in a lozenge", p:"French maker", d:"1838 to present", s:["lozenge"], y:["letter"], t:"lozenge diamond maker poincon", g:"◆", m:"Initials in a horizontal diamond are the usual French maker punch. Next to a Minerva, boar or crab, that points strongly to France."},
 
         // Germany
-        {c:"Germany", n:"Crescent moon and crown with 800", p:"Silver, 800", d:"1888–present", s:["none","rectangle","oval"], y:["crescent"], t:"800 crescent crown halbmond krone", g:"800", m:"German national mark from 1888, stamped by the maker under legal liability. The number is the fineness."},
-        {c:"Germany", n:"Crescent moon and crown with 835 or 925", p:"Silver, 835 / 925", d:"1888–present", s:["none","rectangle","oval"], y:["crescent"], t:"835 925 crescent crown", g:"835", m:"Same German system at a higher standard. Crescent plus crown always means Germany, 1888 or later."},
+        {c:"Germany", n:"Crescent moon and crown with 800", p:"Silver, 800", d:"1888 to present", s:["none","rectangle","oval"], y:["crescent"], t:"800 crescent crown halbmond krone", g:"800", m:"German national mark from 1888, stamped by the maker under legal liability. The number is the fineness."},
+        {c:"Germany", n:"Crescent moon and crown with 835 or 925", p:"Silver, 835 / 925", d:"1888 to present", s:["none","rectangle","oval"], y:["crescent"], t:"835 925 crescent crown", g:"835", m:"Same German system at a higher standard. Crescent plus crown always means Germany, 1888 or later."},
         {c:"Germany", n:"12 or 13 (Lot)", p:"Silver, 750 / about 812", d:"Before 1888", s:["none","rectangle"], y:["number"], t:"12 13 lot loth", g:"13", m:"Older German grading in sixteenths: 12 Lot = 750, 13 Lot = about 812, 14 Lot = 875."},
 
         // Netherlands
-        {c:"Netherlands", n:"Lion with 1", p:"Silver, 934 (first standard)", d:"1814–1953", s:["shield","oval","rectangle"], y:["lion-standing","lion-walking"], t:"1 934 lion dutch netherlands", g:"1", m:"Dutch lion fineness mark. The numeral matters: a lion with a number is Dutch, not British."},
-        {c:"Netherlands", n:"Lion with 2", p:"Silver, 833 (second standard)", d:"1814–1953", s:["shield","oval","rectangle"], y:["lion-standing","lion-walking"], t:"2 833 lion dutch netherlands", g:"2", m:"Dutch second standard. From 1953 the standards became 925 / 835 / 800 with Roman numerals."},
-        {c:"Netherlands", n:"Sword", p:"Silver, at least 833 (small work)", d:"1906–present", s:["none","rectangle"], y:["sword"], t:"sword small dutch 833", g:"⚔", m:"Dutch small-items mark, common on miniature silver and spoons."},
-        {c:"Netherlands", n:"Key", p:"Tax mark on older silver", d:"1852–1927", s:["none","oval"], y:["key"], t:"key tax dutch", g:"⚷", m:"Struck when older Dutch silver re-entered trade and tax was paid. It does not give the purity."},
-        {c:"Netherlands", n:"Minerva head with a letter", p:"Dutch assay office", d:"1814–present", s:["oval","circle"], y:["woman"], t:"minerva office letter dutch", g:"NL", m:"In the Netherlands the helmeted head names the assay office by its tiny letter — a different job from the French Minerva."},
+        {c:"Netherlands", n:"Lion with 1", p:"Silver, 934 (first standard)", d:"1814 to 1953", s:["shield","oval","rectangle"], y:["lion-standing","lion-walking"], t:"1 934 lion dutch netherlands", g:"1", m:"Dutch lion fineness mark. The numeral matters: a lion with a number is Dutch, not British."},
+        {c:"Netherlands", n:"Lion with 2", p:"Silver, 833 (second standard)", d:"1814 to 1953", s:["shield","oval","rectangle"], y:["lion-standing","lion-walking"], t:"2 833 lion dutch netherlands", g:"2", m:"Dutch second standard. From 1953 the standards became 925 / 835 / 800 with Roman numerals."},
+        {c:"Netherlands", n:"Sword", p:"Silver, at least 833 (small work)", d:"1906 to present", s:["none","rectangle"], y:["sword"], t:"sword small dutch 833", g:"⚔", m:"Dutch small item mark, common on miniature silver and spoons."},
+        {c:"Netherlands", n:"Key", p:"Tax mark on older silver", d:"1852 to 1927", s:["none","oval"], y:["key"], t:"key tax dutch", g:"⚷", m:"Struck when older Dutch silver came back into trade and tax was paid on it. It does not give the purity."},
+        {c:"Netherlands", n:"Minerva head with a letter", p:"Dutch assay office", d:"1814 to present", s:["oval","circle"], y:["woman"], t:"minerva office letter dutch", g:"NL", m:"In the Netherlands, the helmeted head names the assay office with a tiny letter. That is a different job from the French Minerva."},
 
         // Russia
-        {c:"Russia", n:"Kokoshnik head with 84", p:"Silver, 875 (84 zolotnik)", d:"1896–1917", s:["oval","rectangle"], y:["woman"], t:"84 875 kokoshnik zolotnik", g:"84", m:"Woman in a traditional headdress. 84 of 96 parts = 875 silver, the common Imperial standard. Facing left is earlier (to 1908), right is 1908–1917."},
-        {c:"Russia", n:"Kokoshnik head with 88", p:"Silver, 916 (88 zolotnik)", d:"1896–1917", s:["oval","rectangle"], y:["woman"], t:"88 916 kokoshnik zolotnik", g:"88", m:"Higher Imperial grade, 88 of 96 parts. Often seen on quality work — and often faked, so check the whole mark set."},
+        {c:"Russia", n:"Kokoshnik head with 84", p:"Silver, 875 (84 zolotnik)", d:"1896 to 1917", s:["oval","rectangle"], y:["woman"], t:"84 875 kokoshnik zolotnik", g:"84", m:"Woman in a traditional headdress. 84 of 96 parts = 875 silver, the common Imperial standard. Facing left is earlier (to 1908), right is 1908 to 1917."},
+        {c:"Russia", n:"Kokoshnik head with 88", p:"Silver, 916 (88 zolotnik)", d:"1896 to 1917", s:["oval","rectangle"], y:["woman"], t:"88 916 kokoshnik zolotnik", g:"88", m:"Higher Imperial grade, 88 of 96 parts. Often seen on good work. It is also often faked, so check all the marks together."},
         {c:"Russia", n:"84 / 88 / 91 alone", p:"Silver, 875 / 916 / 947", d:"Imperial period", s:["rectangle","oval","none"], y:["number"], t:"84 88 91 zolotnik russian", g:"84", m:"Zolotnik grading: divide by 96 for purity. Before the kokoshnik, look for city arms, an assay master's initials and a year."},
         {c:"Russia", n:"Star with hammer and sickle, 875", p:"Silver, 875 (Soviet)", d:"1958 onward", s:["none","rectangle"], y:["star"], t:"875 star hammer sickle soviet ussr", g:"875", m:"Soviet state mark with metric fineness, replacing the zolotnik numbers."},
 
         // USA / Canada
-        {c:"USA / Canada", n:"STERLING", p:"Sterling silver, 925", d:"Late 1850s–present", s:["none","rectangle","oval"], y:["word"], t:"sterling 925 word", g:"925", m:"No assay office in the US or Canada: the word is the maker's legal claim of 925. The maker's name or trademark beside it does the identifying."},
-        {c:"USA / Canada", n:"COIN / COIN SILVER", p:"Silver, about 900", d:"Mostly before 1870", s:["none","rectangle"], y:["word"], t:"coin coin silver 900 dollar pure coin", g:"900", m:"American coin-standard silver, about 900 fine, from before sterling took over in the 1860s."},
+        {c:"USA / Canada", n:"STERLING", p:"Sterling silver, 925", d:"Late 1850s to present", s:["none","rectangle","oval"], y:["word"], t:"sterling 925 word", g:"925", m:"No assay office in the US or Canada: the word is the maker's legal claim of 925. The maker's name or trademark beside it does the identifying."},
+        {c:"USA / Canada", n:"COIN / COIN SILVER", p:"Silver, about 900", d:"Mostly before 1870", s:["none","rectangle"], y:["word"], t:"coin coin silver 900 dollar pure coin", g:"900", m:"American coin standard silver, about 900 fine, from before sterling took over in the 1860s."},
         {c:"USA / Canada", n:"925 with a maker's name", p:"Sterling silver, 925", d:"Modern", s:["none","rectangle","oval"], y:["number"], t:"925 maker trademark", g:"925", m:"A bare 925 with no trademark is often a modern import. With a known maker (Gorham, Tiffany, Birks and similar) it is North American sterling."},
-        {c:"USA / Canada", n:"Lion, anchor and letter together", p:"Maker's trademark (e.g. Gorham)", d:"19th–20th century", s:["shield","oval","none"], y:["lion-walking","anchor"], t:"gorham pseudo hallmark lion anchor g", g:"G", m:"American makers sometimes struck British-looking rows of symbols. Without a real town mark and date-letter sequence, it is a trademark, not a British hallmark."},
+        {c:"USA / Canada", n:"Lion, anchor and letter together", p:"Maker's trademark (e.g. Gorham)", d:"19th to 20th century", s:["shield","oval","none"], y:["lion-walking","anchor"], t:"gorham pseudo hallmark lion anchor g", g:"G", m:"American makers sometimes struck rows of symbols that look British. Without a real town mark and date letter sequence, it is a trademark, not a British hallmark."},
 
         // Italy / Spain / Scandinavia
-        {c:"Italy", n:"Star, number and province letters", p:"Maker registration; fineness beside it (800 / 925)", d:"1968–present", s:["hexagon","lozenge"], y:["star"], t:"star province ar vi mi fi italy registration", g:"★", m:"Five-pointed star, registration number and two province letters (AR Arezzo, VI Vicenza, MI Milan) inside a lozenge. The 800 or 925 next to it is the purity."},
-        {c:"Spain", n:"915 / five-pointed star", p:"Silver, 915", d:"1934 system onward", s:["none","rectangle","oval"], y:["star","number"], t:"915 star spain spanish", g:"915", m:"915 is a characteristically Spanish standard; in the 1934 system a five-pointed star signified 915 silver."},
-        {c:"Sweden", n:"Three crowns with S", p:"Swedish silver (often 830)", d:"1759–present", s:["shield","hexagon","oval"], y:["crown"], t:"three crowns s sweden swedish 830", g:"♛♛♛", m:"Swedish national control mark; an S identifies silver. Read the separate fineness, town and date-letter marks for purity and year."},
-        {c:"Denmark", n:"Three towers", p:"Danish silver (826, later 830)", d:"1893–present", s:["shield","none"], y:["castle"], t:"three towers denmark danish copenhagen 830", g:"830", m:"Copenhagen towers became the national mark in 1893; small digits under the towers can give the year."},
-        {c:"Scandinavia", n:"830S / 925S", p:"Silver, 830 / 925", d:"20th century–present", s:["none","rectangle","oval"], y:["number"], t:"830s 925s norway denmark scandinavian s", g:"830S", m:"The S suffix is Scandinavian. 830S alone usually points to Norway or Denmark; the maker and any crown or tower mark settle the country."},
+        {c:"Italy", n:"Star, number and province letters", p:"Maker registration; fineness beside it (800 / 925)", d:"1968 to present", s:["hexagon","lozenge"], y:["star"], t:"star province ar vi mi fi italy registration", g:"★", m:"Five-pointed star, registration number and two province letters (AR Arezzo, VI Vicenza, MI Milan) inside a lozenge. The 800 or 925 next to it is the purity."},
+        {c:"Spain", n:"915 / five-pointed star", p:"Silver, 915", d:"1934 system onward", s:["none","rectangle","oval"], y:["star","number"], t:"915 star spain spanish", g:"915", m:"915 is a typical Spanish standard. In the 1934 system, a five-pointed star meant 915 silver."},
+        {c:"Sweden", n:"Three crowns with S", p:"Swedish silver (often 830)", d:"1759 to present", s:["shield","hexagon","oval"], y:["crown"], t:"three crowns s sweden swedish 830", g:"♛♛♛", m:"Swedish national control mark. The S means silver. Read the separate fineness, town and date letter marks for purity and year."},
+        {c:"Denmark", n:"Three towers", p:"Danish silver (826, later 830)", d:"1893 to present", s:["shield","none"], y:["castle"], t:"three towers denmark danish copenhagen 830", g:"830", m:"Copenhagen towers became the national mark in 1893; small digits under the towers can give the year."},
+        {c:"Scandinavia", n:"830S / 925S", p:"Silver, 830 / 925", d:"20th century to present", s:["none","rectangle","oval"], y:["number"], t:"830s 925s norway denmark scandinavian s", g:"830S", m:"The S suffix is Scandinavian. 830S alone usually points to Norway or Denmark; the maker and any crown or tower mark settle the country."},
 
         // Warnings
-        {c:"Plate warnings", n:"EPNS / EP / A1 / quadruple plate", p:"Silver plate, not solid silver", d:"19th century–present", s:["none","rectangle","shield"], y:["word","letter"], t:"epns ep a1 plate plated electroplate quadruple triple", g:"EP", m:"Electroplate marks. A thin silver coating over base metal — melt value is near zero whatever the other stamps look like."},
-        {c:"Plate warnings", n:"German silver / nickel silver / alpaca", p:"No silver content", d:"—", s:["none"], y:["word"], t:"german silver nickel silver alpaca alpacca", g:"0", m:"White copper-nickel-zinc alloys. Despite the name, they contain no silver at all."}
+        {c:"Plate warnings", n:"EPNS / EP / A1 / quadruple plate", p:"Silver plate, not solid silver", d:"19th century to present", s:["none","rectangle","shield"], y:["word","letter"], t:"epns ep a1 plate plated electroplate quadruple triple", g:"EP", m:"Electroplate marks. This is a thin silver coating over base metal. Melt value is close to zero, no matter what the other stamps look like."},
+        {c:"Plate warnings", n:"German silver / nickel silver / alpaca", p:"No silver content", d:"...", s:["none"], y:["word"], t:"german silver nickel silver alpaca alpacca", g:"0", m:"White alloys of copper, nickel and zinc. The name is misleading. They have no silver in them at all."}
       ];
 
       var shapeEl = document.getElementById("hm-shape");
@@ -277,7 +276,7 @@
         if (!list.length) {
           var p = document.createElement("p");
           p.className = "hm-note";
-          p.textContent = "No match. Try removing the shape — worn punches are easy to misread — or search only the number.";
+          p.textContent = "No match. Try clearing the shape. Worn marks are easy to misread. You can also search by number only.";
           resultsEl.appendChild(p);
           return;
         }

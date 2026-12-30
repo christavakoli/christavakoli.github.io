@@ -6,9 +6,9 @@
   const outputItems = D.byId("out-rec-items");
   const currencyInput = D.byId("rec-currency");
 
-  // Code 39 encodings for the ten digits and the start/stop symbol.
-  // Each nine-element pattern alternates bar/space, starting with a bar.
-  // A set bit represents a wide element.
+  // Code 39 patterns for the ten digits and the start/stop symbol.
+  // Each pattern has nine parts, bar then space, starting with a bar.
+  // A set bit means a wide part.
   const digitPatterns = [
     0x034, 0x121, 0x061, 0x160, 0x031,
     0x130, 0x070, 0x025, 0x124, 0x064
@@ -113,7 +113,7 @@
 
       if (!description) {
         throw new Error(
-          "Every receipt item needs a description. Remove unused items."
+          "Every item needs a description. Delete the rows you do not need."
         );
       }
 
@@ -123,7 +123,7 @@
 
       if (amountCents > 1000000000) {
         throw new Error(
-          "A receipt item exceeds the maximum supported amount."
+          "One item is too big for this tool."
         );
       }
 
@@ -137,7 +137,7 @@
     }
 
     if (strict && rows.length === 0) {
-      throw new Error("Add at least one completed receipt item.");
+      throw new Error("Add at least one item with a price.");
     }
 
     return rows;
@@ -151,7 +151,7 @@
 
     if (subtotal > 1000000000) {
       throw new Error(
-        "The receipt subtotal exceeds the maximum supported amount."
+        "The subtotal is too big for this tool."
       );
     }
 
@@ -165,7 +165,7 @@
 
     if (total > 1000000000) {
       throw new Error(
-        "The receipt total exceeds the maximum supported amount."
+        "The total is too big for this tool."
       );
     }
 
@@ -212,7 +212,7 @@
 
     if (rows.length === 0) {
       const message = document.createElement("p");
-      message.textContent = "Add an item to preview your receipt.";
+      message.textContent = "Add an item and it will show up here.";
       outputItems.append(message);
     }
   }
@@ -224,7 +224,7 @@
       "out-rec-total",
       "out-rec-payment-total"
     ]) {
-      D.setText(id, "—");
+      D.setText(id, "...");
     }
 
     D.setText("out-rec-tax-label", "TAX");
@@ -294,11 +294,11 @@
       return;
     }
 
-    // Ten narrow-element widths of whitespace on both sides.
+    // Ten narrow widths of blank space on both sides.
     const state = { position: 10 };
 
     appendPattern(svg, startStopPattern, state);
-    state.position += 1; // Inter-character gap.
+    state.position += 1; // Gap between characters.
 
     for (const digit of value) {
       appendPattern(
@@ -319,7 +319,6 @@
       `0 0 ${totalWidth} 48`
     );
     svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
-    );
   }
 
   function render() {
@@ -372,7 +371,7 @@
 
     D.setText(
       "out-rec-number",
-      D.value("rec-number") || "—"
+      D.value("rec-number") || "..."
     );
 
     try {
@@ -380,10 +379,10 @@
 
       D.setText(
         "out-rec-datetime",
-        rawDate ? dateTimeForDisplay(rawDate) : "—"
+        rawDate ? dateTimeForDisplay(rawDate) : "..."
       );
     } catch (_) {
-      D.setText("out-rec-datetime", "—");
+      D.setText("out-rec-datetime", "...");
     }
 
     const cashier = D.value("rec-cashier");
@@ -463,7 +462,7 @@
 
     if (lastFour && !/^\d{4}$/.test(lastFour)) {
       throw new Error(
-        "Enter exactly four digits for the optional card ending."
+        "The card ending needs exactly four digits."
       );
     }
 
@@ -479,7 +478,7 @@
     if (barcode &&
         !/^\d{1,18}$/.test(barcode)) {
       throw new Error(
-        "The optional barcode reference must contain 1–18 digits only."
+        "The barcode reference needs 1 to 18 digits, numbers only."
       );
     }
 
@@ -520,7 +519,7 @@
       } catch (error) {
         CVTools.showError(
           error.message ||
-          "Check your receipt details before printing."
+          "Check the receipt before you print it."
         );
       }
     });

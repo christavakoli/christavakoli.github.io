@@ -20,7 +20,7 @@
 
     const message = document.createElement("p");
     message.className = "hint";
-    message.textContent = "Your QR code will appear here.";
+    message.textContent = "Your QR code will show up here.";
     preview.append(message);
   }
 
@@ -67,12 +67,12 @@
         parsed = new URL(value);
       } catch (_) {
         throw new Error(
-          "Enter a complete URL beginning with https:// or http://."
+          "Type the full link. It should start with https:// or http://."
         );
       }
 
       if (!["https:", "http:"].includes(parsed.protocol)) {
-        throw new Error("Only http:// and https:// website URLs are supported.");
+        throw new Error("Only links that start with http:// or https:// work here.");
       }
 
       return parsed.href;
@@ -108,7 +108,7 @@
 
   function checkedColor(value) {
     if (!/^#[0-9a-fA-F]{6}$/.test(value)) {
-      throw new Error("Choose valid foreground and background colors.");
+      throw new Error("Pick two valid colors.");
     }
 
     return value;
@@ -129,7 +129,7 @@
     const context = canvas.getContext("2d");
 
     if (!context) {
-      throw new Error("Canvas is unavailable in this browser.");
+      throw new Error("This browser cannot draw the QR code.");
     }
 
     context.fillStyle = background;
@@ -188,7 +188,7 @@
       try {
         if (!window.QRCode) {
           throw new Error(
-            "The QR library did not load. Check your connection and reload."
+            "The QR code library did not load. Check your connection and reload the page."
           );
         }
 
@@ -201,9 +201,8 @@
         );
 
         /*
-         * QRCode.js creates the encoded module matrix. Its own temporary
-         * rendering is detached; both downloadable formats below are drawn
-         * directly from the resulting matrix.
+         * QRCode.js builds the code pattern. The PNG and SVG below are
+         * both drawn from that pattern.
          */
         const temporaryElement = document.createElement("div");
 
@@ -223,7 +222,7 @@
           typeof matrix.getModuleCount !== "function" ||
           typeof matrix.isDark !== "function"
         ) {
-          throw new Error("Could not read the generated QR code.");
+          throw new Error("The QR code could not be read back.");
         }
 
         const count = matrix.getModuleCount();
@@ -249,8 +248,8 @@
         CVTools.toast("QR code generated.");
       } catch (error) {
         const message = /code length overflow/i.test(error.message || "")
-          ? "That content is too long for a QR code. Shorten it and try again."
-          : error.message || "Could not generate the QR code.";
+          ? "That is too much text for one QR code. Shorten it and try again."
+          : error.message || "The QR code could not be made.";
 
         CVTools.showError(message);
       }
@@ -260,7 +259,7 @@
     CVTools.showError("");
 
     if (!generatedCanvas) {
-      CVTools.showError("Generate a QR code before downloading it.");
+      CVTools.showError("Make a QR code first, then download it.");
       return;
     }
 
@@ -270,7 +269,7 @@
       });
 
       if (!blob) {
-        throw new Error("Could not create the PNG file.");
+        throw new Error("The PNG file could not be made.");
       }
 
       CVTools.download(blob, "qr-code.png");
@@ -283,7 +282,7 @@
     CVTools.showError("");
 
     if (!generatedSvg) {
-      CVTools.showError("Generate a QR code before downloading it.");
+      CVTools.showError("Make a QR code first, then download it.");
       return;
     }
 

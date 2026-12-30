@@ -5,16 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <title>eBay Fee &amp; Profit Calculator | Chris Tavakoli</title>
-  <meta name="description" content="Net in hand, profit, and break-even price after eBay fees, tax on fees, and shipping. All amounts in CAD.">
+  <meta name="description" content="See what you keep after eBay fees, tax on fees and shipping. Includes the sale price you need to break even. All amounts in CAD.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://christavakoli.com/tools/ebay-fee-profit-calculator.html">
   <meta property="og:title" content="eBay Fee &amp; Profit Calculator">
-  <meta property="og:description" content="Net in hand, profit, and break-even price after eBay fees, tax on fees, and shipping. All amounts in CAD.">
+  <meta property="og:description" content="See what you keep after eBay fees, tax on fees and shipping. Includes the sale price you need to break even. All amounts in CAD.">
   <link rel="canonical" href="https://christavakoli.com/tools/ebay-fee-profit-calculator.html">
   <link rel="stylesheet" href="../css/tools.css">
-  <link rel="icon" type="image/png" href="../logowebsite1.png">
   <style>
-    /* Silver melt calculator (tools landing page only). */
+    /* eBay fee and profit calculator. */
     .utility-site .melt-calc { margin: 0 0 42px; }
     .utility-site .melt-calc h2 { margin-top: 0; }
     .utility-site .melt-grid {
@@ -74,14 +73,14 @@
 
   <main class="wrap main-content">
     <h1>eBay fee &amp; profit calculator</h1>
-    <p class="page-intro">What you actually keep after eBay fees, tax on fees, and the shipping label.</p>
+    <p class="page-intro">See what you keep after eBay fees, tax on fees and the shipping label.</p>
 
     <!-- AD_SLOT_TOP: Paste an optional ad snippet inside this empty container. -->
     <div class="ad-slot" aria-label="Advertisement"></div>
 
     <section class="panel melt-calc" id="ebay-fee-profit-calculator" aria-labelledby="ebay-heading">
       <h2 id="ebay-heading">eBay fee &amp; profit calculator</h2>
-      <p class="subtle">What you actually keep after eBay fees, tax on fees, and the shipping label. All amounts in CAD, every field editable.</p>
+      <p class="subtle">See what you keep after eBay fees, tax on fees and the shipping label. All amounts are in CAD. You can change every number.</p>
 
       <div class="melt-grid">
         <div>
@@ -109,7 +108,7 @@
           <input id="ebay-fee-pct" type="number" min="0" step="0.01" value="13.25" inputmode="decimal">
         </div>
         <div>
-          <label for="ebay-per-order">Per-order fee (C$)</label>
+          <label for="ebay-per-order">Fee per order (C$)</label>
           <input id="ebay-per-order" type="number" min="0" step="0.01" value="0.40" inputmode="decimal">
         </div>
         <div>
@@ -119,15 +118,15 @@
       </div>
 
       <div class="melt-results" aria-live="polite">
-        <div class="melt-result"><span>Total buyer pays</span><strong id="ebay-out-total">—</strong></div>
-        <div class="melt-result"><span>eBay fees</span><strong id="ebay-out-fees">—</strong></div>
-        <div class="melt-result"><span>Tax on fees</span><strong id="ebay-out-fee-tax">—</strong></div>
-        <div class="melt-result"><span>Shipping contribution (charged − label)</span><strong id="ebay-out-shipping">—</strong></div>
-        <div class="melt-result"><span>Net in hand</span><strong id="ebay-out-net">—</strong></div>
-        <div class="melt-result melt-total"><span>Profit (net − cost)</span><strong id="ebay-out-profit">—</strong></div>
-        <div class="melt-result"><span>Break-even sale price</span><strong id="ebay-out-breakeven">—</strong></div>
+        <div class="melt-result"><span>Total buyer pays</span><strong id="ebay-out-total">...</strong></div>
+        <div class="melt-result"><span>eBay fees</span><strong id="ebay-out-fees">...</strong></div>
+        <div class="melt-result"><span>Tax on fees</span><strong id="ebay-out-fee-tax">...</strong></div>
+        <div class="melt-result"><span>Shipping contribution (charged minus label cost)</span><strong id="ebay-out-shipping">...</strong></div>
+        <div class="melt-result"><span>Net in hand</span><strong id="ebay-out-net">...</strong></div>
+        <div class="melt-result melt-total"><span>Profit (net minus cost)</span><strong id="ebay-out-profit">...</strong></div>
+        <div class="melt-result"><span>Sale price to break even</span><strong id="ebay-out-breakeven">...</strong></div>
       </div>
-      <p class="melt-note">Buyer tax is collected and remitted by eBay, but eBay charges its fee on the tax too — that's why it's included above.</p>
+      <p class="melt-note">eBay collects the buyer tax and sends it in, but it still charges its fee on the tax. That is why buyer tax is in the math above.</p>
     </section>
 
     <p><a href="./">← All tools</a></p>
@@ -146,7 +145,7 @@
       });
       function num(el) { return parseFloat(el.value) || 0; }
       function money(v) {
-        return (v < 0 ? "−C$" : "C$") +
+        return (v < 0 ? "-C$" : "C$") +
           Math.abs(v).toLocaleString("en-CA", {minimumFractionDigits: 2, maximumFractionDigits: 2});
       }
       function calc() {
@@ -181,7 +180,7 @@
         out.net.textContent = money(net);
         out.profit.textContent = (profit >= 0 ? "+" : "") + money(profit);
         out.profit.style.color = profit >= 0 ? "" : "#e5534b";
-        out.breakeven.textContent = isNaN(breakeven) ? "—" : money(Math.max(0, breakeven));
+        out.breakeven.textContent = isNaN(breakeven) ? "..." : money(Math.max(0, breakeven));
       }
       ids.forEach(function (k) { els[k].addEventListener("input", calc); });
       calc();

@@ -5,16 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <title>Numista Coin Search | Chris Tavakoli</title>
-  <meta name="description" content="Search the Numista catalogue by keyword, country, year, and face value. Results open on Numista.">
+  <meta name="description" content="Search Numista by keyword, country, year or face value. Results open on Numista.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://christavakoli.com/tools/numista-coin-search.html">
   <meta property="og:title" content="Numista Coin Search">
-  <meta property="og:description" content="Search the Numista catalogue by keyword, country, year, and face value. Results open on Numista.">
+  <meta property="og:description" content="Search Numista by keyword, country, year or face value. Results open on Numista.">
   <link rel="canonical" href="https://christavakoli.com/tools/numista-coin-search.html">
   <link rel="stylesheet" href="../css/tools.css">
-  <link rel="icon" type="image/png" href="../logowebsite1.png">
   <style>
-    /* Silver melt calculator (tools landing page only). */
+    /* Numista coin search. */
     .utility-site .melt-calc { margin: 0 0 42px; }
     .utility-site .melt-calc h2 { margin-top: 0; }
     .utility-site .melt-grid {
@@ -74,14 +73,14 @@
 
   <main class="wrap main-content">
     <h1>Numista coin search</h1>
-    <p class="page-intro">Look up any coin in the Numista catalogue. Results open on Numista in a new tab.</p>
+    <p class="page-intro">Look up a coin on Numista. Results open in a new tab.</p>
 
     <!-- AD_SLOT_TOP: Paste an optional ad snippet inside this empty container. -->
     <div class="ad-slot" aria-label="Advertisement"></div>
 
     <section class="panel melt-calc" id="numista-search" aria-labelledby="numista-heading">
       <h2 id="numista-heading">Search Numista catalogue</h2>
-      <p class="subtle">Look up any coin in the Numista catalogue. Results open on Numista in a new tab — catalogue data source: Numista.</p>
+      <p class="subtle">Look up a coin on Numista. Results open in a new tab. The catalogue data comes from Numista.</p>
 
       <form id="numista-form">
         <div class="melt-grid">
@@ -102,7 +101,7 @@
             <input id="numista-face" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 1, 0.25, 50">
           </div>
         </div>
-        <p class="melt-note">Tip: quotes search an exact phrase, * is a wildcard, and -word excludes a word. Face value is the number only, in the coin's own currency.</p>
+        <p class="melt-note">Tip: use quotes for an exact phrase. Use * as a wildcard. Put a minus sign before a word to leave it out, like this: -token. For face value, type the number only, in the coin's own currency.</p>
         <button type="submit" class="btn primary" style="margin-top:16px">Search on Numista</button>
       </form>
     </section>
@@ -114,7 +113,7 @@
 
   <script>
     (function () {
-      // Numista catalogue search URL parameters (verified 2026-12-30):
+      // Numista catalogue search URL parameters (checked 30 Dec 2026):
       // r = keywords, e = issuer slug, a = year, v = face value, ct = coin.
       var issuerSlugs = {
         "united states": "etats-unis", "usa": "etats-unis", "us": "etats-unis",

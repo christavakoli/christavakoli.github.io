@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Coin for Sale | Christavakoli</title>
-  <meta name="description" id="meta-desc" content="Silver coin for sale in Canadian dollars at Christavakoli." />
+  <meta name="description" id="meta-desc" content="Silver coin for sale. Price in Canadian dollars." />
   <link rel="canonical" id="meta-canonical" href="https://www.christavakoli.com/forsale.html" />
   <meta property="og:type" content="product" />
   <meta property="og:site_name" content="Christavakoli" />
   <meta property="og:title" id="og-title" content="Coin for Sale | Christavakoli" />
-  <meta property="og:description" id="og-desc" content="Silver coin for sale in Canadian dollars at Christavakoli." />
+  <meta property="og:description" id="og-desc" content="Silver coin for sale. Price in Canadian dollars." />
   <meta property="og:url" id="og-url" content="https://www.christavakoli.com/forsale.html" />
   <!-- og:image/twitter:image stay on the existing logo until a real coin photo
        is confirmed to exist (see setCoinMeta); coins/<id>-1.jpg paths are
@@ -20,7 +20,7 @@
   <meta property="og:image:alt" id="og-image-alt" content="Christavakoli logo" />
   <meta name="twitter:card" id="twitter-card" content="summary" />
   <meta name="twitter:title" id="twitter-title" content="Coin for Sale | Christavakoli" />
-  <meta name="twitter:description" id="twitter-desc" content="Silver coin for sale in Canadian dollars at Christavakoli." />
+  <meta name="twitter:description" id="twitter-desc" content="Silver coin for sale. Price in Canadian dollars." />
   <meta name="twitter:image" id="twitter-image" content="https://www.christavakoli.com/logowebsite1.png" />
   <meta name="twitter:image:alt" id="twitter-image-alt" content="Christavakoli logo" />
   <link rel="icon" type="image/png" href="logowebsite1.png" />
@@ -36,7 +36,7 @@
   <a class="skip-link" href="#main">Skip to coin listings</a>
   <header class="site-header">
     <div class="container nav">
-      <a href="index.html" class="logo-image-link" aria-label="Christavakoli — home">
+      <a href="index.html" class="logo-image-link" aria-label="Christavakoli home page">
         <img src="logowebsite1.png" alt="" width="40" height="40" class="site-logo-image" />
       </a>
       <nav class="nav-links" aria-label="Primary">
@@ -53,7 +53,7 @@
     <div class="container">
       <nav aria-label="Breadcrumb"><p><a href="forsale.html" class="back-link">&larr; Back to For Sale</a></p></nav>
       <div id="coin-detail">
-        <p class="section-subtitle">Loading coin details&hellip;</p>
+        <p class="section-subtitle">Loading coin details...</p>
       </div>
     </div>
   </main>
@@ -118,18 +118,18 @@
       function coinLabel(c) {
         return [c.year, c.issuer, c.title || c.name, c.mintmark].filter(hasValue).join(" ");
       }
-      function altFor(c, i) { return coinLabel(c) + " \u2014 " + (VIEWS[i] || "detail"); }
+      function altFor(c, i) { return coinLabel(c) + ", " + (VIEWS[i] || "detail"); }
 
       function setCoinMeta(c, displayName) {
         var label = coinLabel(c) || displayName;
         var price = hasValue(c.price) ? formatPrice(c.price) + " CAD" : "";
-        var title = label + (price ? " \u2014 " + price : "") + " | Christavakoli";
-        var desc = label + " for sale" + (price ? " \u2014 " + price : "") + "." +
+        var title = label + (price ? ", " + price : "") + " | Christavakoli";
+        var desc = label + " for sale" + (price ? ", " + price : "") + "." +
           (formatComposition(c) ? " " + formatComposition(c) + "." : "") +
           (hasValue(c.weightG) ? " " + formatWeight(c.weightG) + " g." : "") +
           (hasValue(c.mintage) && String(c.mintage).toLowerCase() !== "not listed"
             ? " Mintage " + formatNumber(c.mintage) + "." : "") +
-          " Silver coin, priced in Canadian dollars.";
+          " Silver coin. Price in Canadian dollars.";
         var url = "https://www.christavakoli.com/coin.html?id=" + encodeURIComponent(c.id);
         document.title = title;
         function set(id, attr, val) {
@@ -145,7 +145,7 @@
         set("twitter-desc", "content", desc);
         // Keep the logo fallback for og:image/twitter:image until the coin's
         // first photo actually exists: photos[] lists planned paths
-        // (coins/<id>-1.jpg … -8.jpg) before any files are uploaded, so only
+        // (coins/<id>-1.jpg to -8.jpg) before any files are uploaded, so only
         // switch after a probe load succeeds. On error, nothing changes.
         if (c.photos && c.photos.length && hasValue(c.photos[0])) {
           var probe = new Image();
@@ -170,8 +170,8 @@
         document.head.appendChild(robots);
         container.innerHTML =
           '<h1 class="section-title">Coin not found</h1>' +
-          '<p class="section-subtitle">Sorry, we could not find that coin. It may have been sold or the link may be incorrect.</p>' +
-          '<p><a href="forsale.html" class="back-link">&larr; Browse all coins for sale</a></p>';
+          '<p class="section-subtitle">I could not find that coin. It may have sold, or the link may be wrong.</p>' +
+          '<p><a href="forsale.html" class="back-link">&larr; See all coins for sale</a></p>';
       }
 
       var id = new URLSearchParams(window.location.search).get("id");
@@ -191,7 +191,7 @@
         qtyText = qty > 0 ? qty + " available" : "Sold";
       }
 
-      // Details table — only rows with a value are shown.
+      // Details table. Only rows with a value are shown.
       var rows = [];
       function addRow(label, valueHtml) {
         if (hasValue(valueHtml)) {
@@ -217,7 +217,7 @@
 
       // Price freshness from COIN_META (daily silver update writes these).
       var meta = window.COIN_META || {};
-      var freshnessParts = ["Price in CAD, updated with the silver market"];
+      var freshnessParts = ["Price in Canadian dollars, set from the silver price"];
       if (hasValue(meta.updated)) {
         var dateParts = String(meta.updated).split("-");
         var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -252,10 +252,10 @@
               ? '<table class="coin-details-table"><tbody>' + rows.join("") + "</tbody></table>"
               : "") +
             '<div class="coin-contact">' +
-              "<h2>Interested in this coin?</h2>" +
-              "<p>Contact for inquiries: " +
+              "<h2>Want this coin?</h2>" +
+              "<p>Email me at " +
               '<a href="mailto:cetinquiries@gmail.com?subject=' + encodeURIComponent("Coin inquiry: " + name) + '">cetinquiries@gmail.com</a></p>' +
-              "<p>Payment by e-transfer or crypto, or pay at local pickup.</p>" +
+              "<p>Pay by e-transfer or crypto, or pay when you pick it up.</p>" +
             "</div>" +
           "</section>" +
         "</div>";
@@ -289,7 +289,7 @@
       }
 
       // Pre-create thumb buttons in photo index order (hidden), reveal each
-      // as its probe loads — so thumb order never depends on network timing.
+      // as its probe loads, so thumb order never depends on network timing.
       photos.forEach(function (src, index) {
         var button = document.createElement("button");
         button.type = "button";
@@ -314,7 +314,7 @@
           thumbImg.src = src;
           button.hidden = false;
           // Main photo = lowest index that has loaded. If a lower-index
-          // photo arrives later, it takes over — unless the user has
+          // photo arrives later, it takes over, unless the user has
           // already picked a photo themselves.
           if (!userPicked && (currentIndex === null || index < currentIndex)) {
             currentIndex = index;
@@ -325,7 +325,7 @@
         probe.src = src;
       });
 
-      // ---- Related coins (snippet from DETAIL-UX.md) -------------------
+      // Related coins.
       function relatedCoins(current, all, count) {
         var STOP = { the:1, of:1, and:1, in:1, a:1, an:1, "-":1 };
         function words(s) {
@@ -379,7 +379,7 @@
         section.className = "related-coins";
         section.setAttribute("aria-labelledby", "related-heading");
         var heading = Number(coin.qty) > 0
-          ? "More like this" : "Similar coins still available";
+          ? "Other coins like this" : "Similar coins that are still for sale";
         section.innerHTML =
           '<h2 id="related-heading" class="section-title">' + heading + "</h2>" +
           '<div class="grid grid-3">' +

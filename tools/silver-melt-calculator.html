@@ -5,14 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <title>Silver Melt Calculator | Chris Tavakoli</title>
-  <meta name="description" content="Melt value and pure silver weight for common silver coins, in CAD or USD.">
+  <meta name="description" content="Work out melt value and pure silver weight for common silver coins. CAD or USD.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://christavakoli.com/tools/silver-melt-calculator.html">
   <meta property="og:title" content="Silver Melt Calculator">
-  <meta property="og:description" content="Melt value and pure silver weight for common silver coins, in CAD or USD.">
+  <meta property="og:description" content="Work out melt value and pure silver weight for common silver coins. CAD or USD.">
   <link rel="canonical" href="https://christavakoli.com/tools/silver-melt-calculator.html">
   <link rel="stylesheet" href="../css/tools.css">
-  <link rel="icon" type="image/png" href="../logowebsite1.png">
   <style>
     /* Silver melt calculator (tools landing page only). */
     .utility-site .melt-calc { margin: 0 0 42px; }
@@ -74,14 +73,14 @@
 
   <main class="wrap main-content">
     <h1>Silver melt calculator</h1>
-    <p class="page-intro">Melt value and pure silver weight for common silver coins, in CAD or USD.</p>
+    <p class="page-intro">Work out melt value and pure silver weight for common silver coins. CAD or USD.</p>
 
     <!-- AD_SLOT_TOP: Paste an optional ad snippet inside this empty container. -->
     <div class="ad-slot" aria-label="Advertisement"></div>
 
     <section class="panel melt-calc" id="silver-melt-calculator" aria-labelledby="melt-heading">
       <h2 id="melt-heading">Silver melt calculator</h2>
-      <p class="subtle">Pick a coin or enter your own weight and fineness. Melt value and silver weight only.</p>
+      <p class="subtle">Pick a coin, or type in the weight and fineness yourself. This only works out melt value and silver weight.</p>
 
       <div class="melt-currency" role="group" aria-label="Currency">
         <button type="button" id="melt-cur-cad" aria-pressed="true">CAD</button>
@@ -112,12 +111,12 @@
       </div>
 
       <div class="melt-results" aria-live="polite">
-        <div class="melt-result"><span>Coin weight</span><strong id="melt-out-weight">—</strong></div>
-        <div class="melt-result"><span>Pure silver weight</span><strong id="melt-out-pure">—</strong></div>
-        <div class="melt-result"><span>Melt value per coin</span><strong id="melt-out-each">—</strong></div>
-        <div class="melt-result melt-total"><span>Total melt value</span><strong id="melt-out-total">—</strong></div>
+        <div class="melt-result"><span>Coin weight</span><strong id="melt-out-weight">...</strong></div>
+        <div class="melt-result"><span>Pure silver weight</span><strong id="melt-out-pure">...</strong></div>
+        <div class="melt-result"><span>Melt value per coin</span><strong id="melt-out-each">...</strong></div>
+        <div class="melt-result melt-total"><span>Total melt value</span><strong id="melt-out-total">...</strong></div>
       </div>
-      <p class="melt-note" id="melt-spot-note">Spot price: loading live price…</p>
+      <p class="melt-note" id="melt-spot-note">Spot price: loading live price...</p>
     </section>
 
     <p><a href="./">← All tools</a></p>
@@ -130,7 +129,7 @@
       var TROY_OZ_G = 31.1034768;
       var presets = [
         ["Canada 80% silver dollar", 23.3276, 80],
-        ["Canada 50% silver dollar (1967–1968 type)", 23.3276, 50],
+        ["Canada 50% silver dollar (1967 to 1968 type)", 23.3276, 50],
         ["Canada 80% 50 cents", 11.6638, 80],
         ["Canada 50% 50 cents", 11.6638, 50],
         ["Canada 80% 25 cents", 5.8319, 80],
@@ -142,10 +141,10 @@
         ["USA 90% quarter", 6.25, 90],
         ["USA 90% dime", 2.50, 90],
         ["USA 35% war nickel", 5.00, 35],
-        ["UK sterling half crown (pre-1920)", 14.14, 92.5],
-        ["UK sterling florin (pre-1920)", 11.31, 92.5],
-        ["UK sterling shilling (pre-1920)", 5.66, 92.5],
-        ["UK 50% half crown (1920–1946)", 14.14, 50],
+        ["UK sterling half crown (before 1920)", 14.14, 92.5],
+        ["UK sterling florin (before 1920)", 11.31, 92.5],
+        ["UK sterling shilling (before 1920)", 5.66, 92.5],
+        ["UK 50% half crown (1920 to 1946)", 14.14, 50],
         ["Mexico 8 reales", 27.07, 90.27],
         ["1 oz silver coin / bar (99.9%)", 31.1035, 99.9],
         ["Custom weight & fineness", null, null]
@@ -172,7 +171,7 @@
         var o = document.createElement("option");
         o.value = i;
         o.textContent = p[1] === null ? p[0]
-          : p[0] + " — " + p[1].toFixed(2) + " g, " + p[2] + "%";
+          : p[0] + ": " + p[1].toFixed(2) + " g, " + p[2] + "%";
         els.preset.appendChild(o);
       });
       els.preset.value = "2"; // Canada 80% 50 cents
@@ -208,9 +207,9 @@
         btnUsd.setAttribute("aria-pressed", c === "USD" ? "true" : "false");
         els.spot.value = spot[c].toFixed(2);
         out.note.textContent = spotLive[c]
-          ? "Spot price: live silver spot in " + c + " (gold-api.com). Edit it to use your own price."
-          : "Spot price: fallback " + (c === "CAD" ? "C$61.16" : "US$" + spot.USD.toFixed(2)) +
-            "/oz — live price unavailable. Edit it to use your own price.";
+          ? "Spot price: live silver price in " + c + " from gold-api.com. You can change it."
+          : "Spot price: using " + (c === "CAD" ? "C$61.16" : "US$" + spot.USD.toFixed(2)) +
+            "/oz because the live price did not load. You can change it.";
         calc();
       }
       els.preset.addEventListener("change", applyPreset);
@@ -237,7 +236,7 @@
               if (currency === c) setCurrency(c);
             }
           })
-          .catch(function () { /* keep fallback, already labelled */ });
+          .catch(function () { /* Keep the fallback price. The note above says so. */ });
       });
     })();
   </script>

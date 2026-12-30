@@ -4,24 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <title>Word Counter, Text Cleaner, Case Converter & Diff | Chris Tavakoli</title>
-  <meta name="description" content="Count words and characters, estimate reading time, clean whitespace, change case and compare text side by side.">
+  <title>Word Counter and Text Tools | Chris Tavakoli</title>
+  <meta name="description" content="Count words and characters. Clean up spacing. Change letter case. Compare two versions of a text.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://christavakoli.com/tools/text-tools.html">
-  <meta property="og:title" content="Private Text Tools">
-  <meta property="og:description" content="Count, clean, transform and compare text locally.">
+  <meta property="og:title" content="Text Tools">
+  <meta property="og:description" content="Count, clean and compare text in your browser.">
   <link rel="canonical" href="https://christavakoli.com/tools/text-tools.html">
   <link rel="stylesheet" href="../css/tools.css">
-  <link rel="icon" type="image/png" href="../logowebsite1.png">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "Private Text Tools",
+      "name": "Text Tools",
       "url": "https://christavakoli.com/tools/text-tools.html",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any modern browser",
-      "description": "Word counting, whitespace cleanup, case conversion and line comparison."
+      "description": "Count words, clean up spacing, change case and compare lines."
     }
   </script>
   <script src="../js/shared.js" defer></script>
@@ -32,9 +31,9 @@
 
   <main class="wrap main-content">
     <h1>Text tools</h1>
-    <p class="page-intro">Count, clean, transform and compare text.</p>
+    <p class="page-intro">Count words. Clean up spacing. Change the case. Compare two versions.</p>
 
-    <!-- AD_SLOT_TOP: Paste an optional ad snippet inside this empty container. -->
+    <!-- AD_SLOT_TOP: Ad slot. Paste ad code in the box below if you want one. -->
     <div class="ad-slot" aria-label="Advertisement"></div>
 
     <div id="error-banner" class="error-banner" role="alert" hidden></div>
@@ -62,7 +61,7 @@
                   Trim lines and remove extra blank lines
                 </option>
                 <option value="collapse-spaces">
-                  Collapse spaces; keep line breaks
+                  Collapse spaces, keep line breaks
                 </option>
                 <option value="single-line">
                   Make one line
@@ -116,8 +115,8 @@
           </div>
 
           <p class="hint">
-            Removed lines appear red; added lines appear green.
-            Maximum: 750 lines per side.
+            Removed lines are red. Added lines are green.
+            You can compare up to 750 lines on each side.
           </p>
 
           <div class="cols-2">
@@ -136,32 +135,32 @@
         </section>
 
         <p class="privacy-notice">
-          Privacy: Your text is processed locally on your device and is never uploaded.
+          Your text stays on your device. Nothing gets uploaded.
         </p>
       </div>
 
       <aside>
-        <!-- AD_SLOT_SIDEBAR: Paste an optional ad snippet inside this empty container. -->
+        <!-- AD_SLOT_SIDEBAR: Ad slot. Paste ad code in the box below if you want one. -->
         <div class="ad-slot" aria-label="Advertisement"></div>
       </aside>
     </div>
 
     <section class="faq" aria-labelledby="faq-heading">
-      <h2 id="faq-heading">How it works & FAQ</h2>
+      <h2 id="faq-heading">Questions</h2>
 
       <div class="panel">
         <h3>How is reading time estimated?</h3>
-        <p>The estimate uses 200 words per minute. Your actual reading speed may differ.</p>
+        <p>It uses 200 words a minute. Your speed may be faster or slower.</p>
       </div>
 
       <div class="panel">
         <h3>What does the comparison highlight?</h3>
-        <p>It compares complete lines in order, highlighting lines removed from the original and lines added to the revision.</p>
+        <p>It goes line by line. Removed lines and added lines get highlighted.</p>
       </div>
 
       <div class="panel">
         <h3>Will cleaning change my text?</h3>
-        <p>Yes. Cleanup and case conversion replace the contents of the editor. Copy your original text first if you need to keep it.</p>
+        <p>Yes. The cleaned text replaces what is in the box. Copy your original first if you want to keep it.</p>
       </div>
     </section>
   </main>
