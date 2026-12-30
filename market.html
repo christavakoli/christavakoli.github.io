@@ -108,6 +108,18 @@
             </div>
 
             <p class="meta" id="us-debt-date">Fetching latest available date...</p>
+
+            <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.12); margin: 18px 0;" />
+
+            <div class="market-item">
+              <div>
+                <div class="asset-name">Gold / Silver Ratio</div>
+                <div class="asset-meta" id="gs-ratio-meta">Fetching gold and silver prices...</div>
+              </div>
+              <div class="price highlighted-price" id="gs-ratio-value">Loading...</div>
+            </div>
+
+            <p class="meta" id="gs-ratio-note">Ounces of silver equal to 1 oz of gold.</p>
           </div>
 
           <div class="card card-tight">
@@ -219,8 +231,39 @@
       }
     }
 
+    async function loadGoldSilverRatio() {
+      const ratioValue = document.getElementById("gs-ratio-value");
+      const ratioMeta = document.getElementById("gs-ratio-meta");
+      const ratioNote = document.getElementById("gs-ratio-note");
+      const fmt = n => n.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      try {
+        const [goldRes, silverRes] = await Promise.all([
+          fetch("https://api.gold-api.com/price/XAU/USD"),
+          fetch("https://api.gold-api.com/price/XAG/USD")
+        ]);
+        const gold = await goldRes.json();
+        const silver = await silverRes.json();
+        const goldPrice = Number(gold.price);
+        const silverPrice = Number(silver.price);
+
+        if (!(goldPrice > 0) || !(silverPrice > 0)) throw new Error("bad prices");
+
+        ratioValue.textContent = (goldPrice / silverPrice).toFixed(1) + " : 1";
+        ratioMeta.textContent = "Gold " + fmt(goldPrice) + " / Silver " + fmt(silverPrice) + " per oz (USD)";
+      } catch (error) {
+        // Fallback: baseline silver C$61.16/oz (~US$43.69) and gold ~US$3,549
+        const goldPrice = 3548.90;
+        const silverPrice = 43.69;
+        ratioValue.textContent = (goldPrice / silverPrice).toFixed(1) + " : 1";
+        ratioMeta.textContent = "Gold " + fmt(goldPrice) + " / Silver " + fmt(silverPrice) + " per oz (USD, fallback values)";
+        ratioNote.textContent = "Live prices unavailable — showing fallback values. Ounces of silver equal to 1 oz of gold.";
+      }
+    }
+
     loadDebtData();
     loadCadRates();
+    loadGoldSilverRatio();
   </script>
   <script src="background.js"></script>
 </body>
