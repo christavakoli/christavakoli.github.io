@@ -38,7 +38,11 @@
     .shop-info-row{display:flex;gap:18px;align-items:stretch;margin:0 0 18px}
     .shop-info-row .shipping-box{flex:1.1 1 0;margin:0}
     .shop-info-row .contact-box{flex:1 1 0;margin:0}
-    @media (max-width:820px){.shop-info-row{flex-direction:column}}
+    .how-to-buy-pointer{font-weight:600}
+    .how-to-buy-pointer a{color:inherit;text-decoration:none}
+    .how-to-buy-arrow{font-size:1.25rem;line-height:1}
+    .how-to-buy-arrow::after{content:"\2192"}
+    @media (max-width:820px){.shop-info-row{flex-direction:column}.how-to-buy-arrow::after{content:"\2193"}}
   </style>
   <noscript>
     <style>
@@ -81,7 +85,7 @@
           <span>Free tracked shipping</span><span><strong>Canada orders over C$200 / USA orders over C$300</strong></span>
           <span>Local pickup</span><span><strong>Free</strong> in West/North Vancouver, Vancouver BC</span>
           <span>Rest of world</span><span>Email me for a quote</span>
-          <span>Combined shipping</span><span>Buying more than one coin? <strong>Email me at <a href="mailto:cetinquiries@gmail.com?subject=Coin%20inquiry">cetinquiries@gmail.com</a></strong> and I will combine the shipping so you only pay for it once</span>
+          <span class="how-to-buy-pointer"><a href="#how-to-buy-title">How to buy?</a></span><span class="how-to-buy-arrow" aria-hidden="true"></span>
         </div>
       </div>
       <section class="card contact-box" aria-labelledby="how-to-buy-title">
@@ -102,7 +106,7 @@
       </section>
       </div>
       <p class="shop-freshness" id="shop-freshness">
-        <strong>92 listings</strong> · prices in CAD · silver spot C$59.30/oz · updated Dec 22, 2026
+        <strong>92 listings</strong> · prices in CAD · silver spot C$59.30/oz
       </p>
 
       <div class="shop-controls" role="search" aria-label="Search and filter coins">
@@ -125,6 +129,12 @@
           <option value="10-25">C$10.00 to C$24.99</option>
           <option value="25-50">C$25.00 to C$49.99</option>
           <option value="50-">C$50.00 and up</option>
+        </select>
+        <label class="visually-hidden" for="coin-availability">Availability</label>
+        <select id="coin-availability" class="shop-filter" aria-label="Filter by availability">
+          <option value="">All coins</option>
+          <option value="available">Available</option>
+          <option value="sold">Sold</option>
         </select>
         <label class="visually-hidden" for="coin-sort">Sort by</label>
         <select id="coin-sort" class="shop-sort" aria-label="Sort coins">
@@ -172,11 +182,6 @@
         if (!el || !coins.length) return;
         var parts = ["<strong>" + coins.length + " listings</strong>", "prices in CAD"];
         if (meta.spotCAD) parts.push("silver spot C$" + Number(meta.spotCAD).toFixed(2) + "/oz");
-        if (meta.updated) {
-          var d = new Date(meta.updated + "T00:00:00");
-          parts.push("updated " + (isNaN(d) ? meta.updated
-            : d.toLocaleDateString("en-CA", { month: "short", day: "numeric", year: "numeric" })));
-        }
         el.innerHTML = parts.join(" · ");
       })();
 
@@ -185,6 +190,7 @@
       var countrySelect = document.getElementById("coin-country");
       var sortSelect = document.getElementById("coin-sort");
       var priceSelect = document.getElementById("coin-price");
+      var availabilitySelect = document.getElementById("coin-availability");
       var clearButton = document.getElementById("coin-clear");
       var resultsCount = document.getElementById("results-count");
       var emptyMessage = document.getElementById("shop-empty");
@@ -316,6 +322,7 @@
           if (searchInput.value.trim()) params.set("q", searchInput.value.trim());
           if (countrySelect.value) params.set("country", countrySelect.value);
           if (priceSelect.value) params.set("price", priceSelect.value);
+          if (availabilitySelect.value) params.set("status", availabilitySelect.value);
           if (sortSelect.value !== "price-desc") params.set("sort", sortSelect.value);
           var qs = params.toString();
           history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
@@ -329,6 +336,8 @@
           if (country && issuers.indexOf(country) !== -1) countrySelect.value = country;
           var price = params.get("price");
           if (price && ["0-10","10-25","25-50","50-"].indexOf(price) !== -1) priceSelect.value = price;
+          var status = params.get("status");
+          if (status && ["available","sold"].indexOf(status) !== -1) availabilitySelect.value = status;
           var sort = params.get("sort");
           if (sort === "year") sort = "year-asc"; // legacy links
           if (sort && ["price-desc","price-asc","year-asc","year-desc","name"].indexOf(sort) !== -1) sortSelect.value = sort;
@@ -339,9 +348,13 @@
         var tokens = normalize(searchInput.value).split(" ").filter(Boolean);
         var priceBand = priceSelect.value;
         var country = countrySelect.value;
+        var availability = availabilitySelect.value;
         var sort = sortSelect.value;
 
         var visible = coins.filter(function (coin) {
+          var isSold = coin.qty != null && Number(coin.qty) <= 0;
+          if (availability === "available" && isSold) return false;
+          if (availability === "sold" && !isSold) return false;
           if (country && coin.issuer !== country) return false;
           if (priceBand) {
             var parts = priceBand.split("-");
@@ -373,7 +386,7 @@
         }
         var coinTotal = visible.reduce(function (sum, c) { return sum + availableQty(c); }, 0);
         var allTotal = coins.reduce(function (sum, c) { return sum + availableQty(c); }, 0);
-        var filtered = tokens.length || country || priceBand;
+        var filtered = tokens.length || country || priceBand || availability;
         resultsCount.textContent = filtered
           ? "Showing " + visible.length + " of " + coins.length + " listings (" +
             coinTotal + " of " + allTotal + " coins)"
@@ -395,11 +408,13 @@
       });
       countrySelect.addEventListener("change", render);
       priceSelect.addEventListener("change", render);
+      availabilitySelect.addEventListener("change", render);
       sortSelect.addEventListener("change", render);
       clearButton.addEventListener("click", function () {
         searchInput.value = "";
         countrySelect.value = "";
         priceSelect.value = "";
+        availabilitySelect.value = "";
         sortSelect.value = "price-desc";
         render();
         searchInput.focus();
