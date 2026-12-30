@@ -35,6 +35,10 @@
     .shop-freshness{margin:-8px 0 20px;color:var(--muted);font-size:.92rem}
     .shop-freshness strong{color:var(--text);font-weight:600}
     .contact-box{margin-top:32px}
+    .shop-info-row{display:flex;gap:18px;align-items:stretch;margin:0 0 18px}
+    .shop-info-row .shipping-box{flex:1.1 1 0;margin:0}
+    .shop-info-row .contact-box{flex:1 1 0;margin:0}
+    @media (max-width:820px){.shop-info-row{flex-direction:column}}
   </style>
   <noscript>
     <style>
@@ -66,7 +70,8 @@
       <p class="section-subtitle">
         Silver coins for sale, priced in Canadian dollars. Click a coin for photos and full details.
       </p>
-      <div style="max-width:62ch;margin:0 0 18px;padding:16px 20px;border:1px solid rgba(255,255,255,0.14);border-radius:12px;background:rgba(7,9,14,0.55);box-shadow:inset 0 1px 0 rgba(255,255,255,0.06);">
+      <div class="shop-info-row">
+      <div class="shipping-box" style="padding:16px 20px;border:1px solid rgba(255,255,255,0.14);border-radius:12px;background:rgba(7,9,14,0.55);box-shadow:inset 0 1px 0 rgba(255,255,255,0.06);">
         <p style="margin:0 0 10px;font-size:0.85rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">Shipping</p>
         <div style="display:grid;grid-template-columns:auto 1fr;column-gap:18px;row-gap:6px;line-height:1.5;">
           <span>Canada tracked</span><span><strong>C$15 flat</strong></span>
@@ -76,8 +81,25 @@
           <span>Free tracked shipping</span><span><strong>Canada orders over C$200 / USA orders over C$300</strong></span>
           <span>Local pickup</span><span><strong>Free</strong> in West/North Vancouver, Vancouver BC</span>
           <span>Rest of world</span><span>Contact for quote</span>
-          <span>Combined shipping</span><span>Buying multiple coins? <strong>Message me</strong> and I will combine shipping so you only pay once</span>
+          <span>Combined shipping</span><span>Buying multiple coins? <strong>Email me at <a href="mailto:cetinquiries@gmail.com?subject=Coin%20inquiry">cetinquiries@gmail.com</a></strong> and I will combine shipping so you only pay once</span>
         </div>
+      </div>
+      <section class="card contact-box" aria-labelledby="how-to-buy-title">
+        <h2 id="how-to-buy-title">How to buy</h2>
+        <ol>
+          <li>Find a coin you like and note its name and year.</li>
+          <li>Email <a href="mailto:cetinquiries@gmail.com?subject=Coin%20inquiry"><strong>cetinquiries@gmail.com</strong></a> with the coin(s) you want.</li>
+          <li>I'll confirm availability and the total.</li>
+          <li>Pay by <strong>e-transfer or crypto</strong>, or pay at <strong>local pickup</strong>.</li>
+        </ol>
+        <p>Local pickup available. For shipping or any other questions, contact for inquiries.</p>
+        <a class="contact-button" href="mailto:cetinquiries@gmail.com?subject=Coin%20inquiry">Email for inquiries</a>
+        <p class="meta" style="margin-top:14px;">
+          <strong>Prices:</strong> all prices are in Canadian dollars (CAD), updated with the silver
+          market, and may change until a sale is confirmed — the price we agree on when I confirm
+          your order is the price you pay. Coins marked <strong>Sold</strong> are no longer available.
+        </p>
+      </section>
       </div>
       <p class="shop-freshness" id="shop-freshness">
         <strong>92 listings</strong> · prices in CAD · silver spot C$59.30/oz · updated Dec 22, 2026
@@ -123,32 +145,12 @@
         <p class="shop-empty">
           The coin listings need JavaScript to display. Please enable JavaScript
           in your browser to browse the coins for sale — or use the contact
-          details below and ask what's available.
+          details above and ask what's available.
         </p>
       </noscript>
 
       <p class="shop-empty" id="shop-empty" hidden>No coins match those filters. Try fewer words, or clear the filters to see every coin.</p>
 
-      <section class="card contact-box" aria-labelledby="how-to-buy-title">
-        <h2 id="how-to-buy-title">How to buy</h2>
-      
-        <ol>
-          <li>Find a coin you like and note its name and year.</li>
-          <li>Email <a href="mailto:cetinquiries@gmail.com?subject=Coin%20inquiry"><strong>cetinquiries@gmail.com</strong></a> with the coin(s) you want.</li>
-          <li>I'll confirm availability and the total.</li>
-          <li>Pay by <strong>e-transfer or crypto</strong>, or pay at <strong>local pickup</strong>.</li>
-        </ol>
-      
-        <p>Local pickup available. For shipping or any other questions, contact for inquiries.</p>
-      
-        <a class="contact-button" href="mailto:cetinquiries@gmail.com?subject=Coin%20inquiry">Email for inquiries</a>
-      
-        <p class="meta">
-          <strong>Prices:</strong> all prices are in Canadian dollars (CAD), updated with the silver
-          market, and may change until a sale is confirmed — the price we agree on when I confirm
-          your order is the price you pay. Coins marked <strong>Sold</strong> are no longer available.
-        </p>
-      </section>
     </div>
   </main>
 
