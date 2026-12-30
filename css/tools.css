@@ -16,6 +16,7 @@
   --accent: #818cf8;
   --field: #131722;
   --error: #ffb8b8;
+  color-scheme: dark;
 
   box-sizing: border-box;
   display: flex;
@@ -28,17 +29,25 @@
        Roboto, Helvetica, Arial, sans-serif;
 }
 
-.utility-site[data-theme="light"] {
-  --bg: #f4f6fc;
-  --surface: #ffffff;
-  --surface-2: #edf0f9;
-  --text: #192135;
-  --muted: #526078;
-  --border: rgba(25, 33, 53, 0.18);
-  --shadow: 0 12px 32px rgba(25, 33, 53, 0.09);
-  --accent: #4338ca;
-  --field: #ffffff;
-  --error: #9b1c1c;
+
+/* Moving maze background, same as the main site pages (background.js).
+   The canvas sits fixed behind all tools content on every tools page. */
+.utility-site #mazeCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  background: #07090e;
+  pointer-events: none;
+}
+
+.utility-site #tools-header,
+.utility-site .main-content,
+.utility-site #tools-footer {
+  position: relative;
+  z-index: 1;
 }
 
 .utility-site *,
@@ -154,39 +163,7 @@
   gap: 24px;
 }
 
-.utility-site .theme-toggle {
-  padding: 8px 16px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface-2);
-  color: var(--text);
-  font-weight: 650;
-  font-size: 0.95rem;
-  transition: border-color 0.2s ease;
-}
 
-.utility-site .theme-toggle:hover {
-  border-color: var(--accent);
-}
-
-/* Light theme: header and nav must flip with the rest of the page. */
-.utility-site[data-theme="light"] .site-header {
-  background: rgba(244, 246, 252, 0.9);
-}
-
-.utility-site[data-theme="light"] .nav-links a {
-  color: #526078;
-}
-
-.utility-site[data-theme="light"] .nav-links a:hover,
-.utility-site[data-theme="light"] .nav-links a.active {
-  color: #192135;
-}
-
-.utility-site[data-theme="light"] .site-logo-image {
-  border-color: rgba(25, 33, 53, 0.18);
-  background: rgba(255, 255, 255, 0.6);
-}
 
 .utility-site .site-footer {
   padding: 25px 0;
@@ -895,8 +872,7 @@
 
 /* Print only the document: not the editor, navigation, ads or FAQ. */
 @media print {
-  .utility-site.document-page,
-  .utility-site.document-page[data-theme="light"] {
+  .utility-site.document-page {
     display: block;
     min-height: 0;
     margin: 0;
@@ -904,6 +880,7 @@
     color: #111111 !important;
   }
 
+  .utility-site.document-page #mazeCanvas,
   .utility-site.document-page #tools-header,
   .utility-site.document-page #tools-footer,
   .utility-site.document-page .document-editor,
