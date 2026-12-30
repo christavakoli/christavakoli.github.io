@@ -9,6 +9,37 @@
   <meta property="og:description" content="Posts and photos from Chris Tavakoli." />
   <link rel="icon" type="image/png" href="logowebsite1.png" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .blog-lock { max-width: 460px; }
+    .blog-lock label { display: block; margin: 0 0 8px; font-weight: 700; }
+    .blog-lock input[type="password"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(0, 0, 0, 0.35);
+      color: inherit;
+      font: inherit;
+    }
+    .blog-lock button, .blog-lockbar button {
+      margin-top: 14px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: inherit;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .blog-note { opacity: 0.75; }
+    .blog-error { color: #ff9d9d; min-height: 1.4em; }
+    .blog-post-date { opacity: 0.7; font-size: 0.9em; }
+    .blog-post-body p { line-height: 1.65; }
+    .blog-lockbar { margin: 0 0 18px; }
+    .blog-lockbar button { margin-top: 0; }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -30,10 +61,23 @@
     <div class="container">
       <h1 class="section-title">Blog</h1>
 
-      <div class="grid">
-        <article class="card blog-preview" style="min-height: 180px"></article>
+      <div id="blog-lock" class="card blog-lock">
+        <p>These posts are locked. Enter the password to read them.</p>
+        <form id="blog-unlock-form">
+          <label for="blog-password">Password</label>
+          <input id="blog-password" type="password" autocomplete="current-password" required />
+          <button type="submit" id="blog-unlock-button">Unlock</button>
+        </form>
+        <p id="blog-error" class="blog-error" role="alert"></p>
+        <p id="blog-empty-note" class="blog-note" hidden>No posts yet.</p>
+      </div>
 
-       
+      <div id="blog-posts" hidden>
+        <div class="blog-lockbar">
+          <button type="button" id="blog-lock-button">Lock</button>
+        </div>
+        <div id="blog-post-list" class="grid"></div>
+      </div>
     </div>
   </main>
 
@@ -43,6 +87,137 @@
     </div>
   </footer>
 
+  <script>
+    "use strict";
+
+    // Encrypted posts go here. Each entry is one scrambled post.
+    // The plain text never appears in this file.
+    const ENCRYPTED_POSTS = [];
+
+    const SESSION_KEY = "blog-unlock-password";
+
+    function base64ToBytes(text) {
+      const binary = atob(text);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return bytes;
+    }
+
+    async function deriveKey(password, salt, iterations) {
+      const material = await crypto.subtle.importKey(
+        "raw",
+        new TextEncoder().encode(password),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+      return crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: salt, iterations: iterations, hash: "SHA-256" },
+        material,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["decrypt"]
+      );
+    }
+
+    async function decryptPost(blob, password) {
+      const key = await deriveKey(password, base64ToBytes(blob.salt), blob.iter);
+      const plain = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: base64ToBytes(blob.iv) },
+        key,
+        base64ToBytes(blob.data)
+      );
+      return JSON.parse(new TextDecoder().decode(plain));
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderPosts(posts) {
+      const list = document.getElementById("blog-post-list");
+      list.innerHTML = posts.map(function (post) {
+        const paragraphs = String(post.body || "")
+          .split(/\n\s*\n/)
+          .filter(function (part) { return part.trim() !== ""; })
+          .map(function (part) {
+            return "<p>" + escapeHtml(part.trim()).replace(/\n/g, "<br>") + "</p>";
+          })
+          .join("");
+        return '<article class="card blog-preview">' +
+          "<h2>" + escapeHtml(post.title || "Untitled") + "</h2>" +
+          (post.date ? '<p class="blog-post-date">' + escapeHtml(post.date) + "</p>" : "") +
+          '<div class="blog-post-body">' + paragraphs + "</div>" +
+          "</article>";
+      }).join("");
+      document.getElementById("blog-lock").hidden = true;
+      document.getElementById("blog-posts").hidden = false;
+    }
+
+    async function tryUnlock(password) {
+      const posts = [];
+      for (const blob of ENCRYPTED_POSTS) {
+        posts.push(await decryptPost(blob, password));
+      }
+      return posts;
+    }
+
+    const form = document.getElementById("blog-unlock-form");
+    const errorBox = document.getElementById("blog-error");
+    const button = document.getElementById("blog-unlock-button");
+
+    if (ENCRYPTED_POSTS.length === 0) {
+      document.getElementById("blog-empty-note").hidden = false;
+    }
+
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      errorBox.textContent = "";
+      if (ENCRYPTED_POSTS.length === 0) {
+        errorBox.textContent = "No posts yet.";
+        return;
+      }
+      const password = document.getElementById("blog-password").value;
+      button.disabled = true;
+      button.textContent = "Unlocking...";
+      try {
+        const posts = await tryUnlock(password);
+        try { sessionStorage.setItem(SESSION_KEY, password); } catch (e) {}
+        renderPosts(posts);
+      } catch (e) {
+        errorBox.textContent = "Wrong password. Try again.";
+      } finally {
+        button.disabled = false;
+        button.textContent = "Unlock";
+      }
+    });
+
+    document.getElementById("blog-lock-button").addEventListener("click", function () {
+      try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+      document.getElementById("blog-post-list").innerHTML = "";
+      document.getElementById("blog-posts").hidden = true;
+      document.getElementById("blog-lock").hidden = false;
+      document.getElementById("blog-password").value = "";
+    });
+
+    // Stay unlocked while this tab session lasts. Closing the tab locks it.
+    (async function () {
+      let saved = null;
+      try { saved = sessionStorage.getItem(SESSION_KEY); } catch (e) {}
+      if (saved && ENCRYPTED_POSTS.length > 0) {
+        try {
+          renderPosts(await tryUnlock(saved));
+        } catch (e) {
+          try { sessionStorage.removeItem(SESSION_KEY); } catch (err) {}
+        }
+      }
+    })();
+  </script>
   <script src="background.js"></script>
 </body>
 </html>

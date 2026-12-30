@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Blog Encryptor | Chris Tavakoli</title>
+  <link rel="icon" type="image/png" href="../logowebsite1.png">
+  <link rel="stylesheet" href="../css/tools.css">
+  <style>
+    .utility-site .enc-panel { margin: 0 0 42px; }
+    .utility-site .enc-panel label { display: block; margin: 16px 0 6px; font-weight: 700; }
+    .utility-site .enc-panel input[type="text"],
+    .utility-site .enc-panel input[type="password"],
+    .utility-site .enc-panel input[type="date"],
+    .utility-site .enc-panel textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--field);
+      color: var(--text, inherit);
+      font: inherit;
+    }
+    .utility-site .enc-panel textarea { min-height: 180px; resize: vertical; }
+    .utility-site .enc-panel textarea.enc-blob { min-height: 120px; font-family: monospace; font-size: 0.82rem; }
+    .utility-site .enc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .utility-site .enc-actions button {
+      padding: 9px 18px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--field);
+      color: var(--text, inherit);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .utility-site .enc-note { color: var(--muted); line-height: 1.6; }
+    .utility-site .enc-error { color: #ff9d9d; min-height: 1.4em; }
+    .utility-site .enc-ok { color: #9dffb0; min-height: 1.4em; }
+    .utility-site .enc-preview { white-space: pre-wrap; line-height: 1.6; }
+  </style>
+  <script src="../js/shared.js" defer></script>
+</head>
+<body class="utility-site" data-home="./">
+  <div id="tools-header"></div>
+
+  <main class="wrap main-content">
+    <h1>Blog encryptor</h1>
+    <p class="page-intro">Scramble a blog post with your password, then send the scrambled text to Muse to publish.</p>
+
+    <section class="enc-panel">
+      <p class="enc-note">Everything on this page runs in your browser. Your password and your post never leave this device. Use a long passphrase you will remember. If you forget it, the posts cannot be recovered. There is no reset.</p>
+
+      <label for="enc-password">Password</label>
+      <input id="enc-password" type="password" autocomplete="new-password">
+
+      <label for="enc-title">Post title</label>
+      <input id="enc-title" type="text">
+
+      <label for="enc-date">Date</label>
+      <input id="enc-date" type="date">
+
+      <label for="enc-body">Post text</label>
+      <textarea id="enc-body" placeholder="Write the post here. Leave a blank line between paragraphs."></textarea>
+
+      <div class="enc-actions">
+        <button type="button" id="enc-make">Scramble post</button>
+      </div>
+      <p id="enc-error" class="enc-error" role="alert"></p>
+
+      <label for="enc-output">Scrambled post. Copy this whole block and send it to Muse.</label>
+      <textarea id="enc-output" class="enc-blob" readonly placeholder="The scrambled post will appear here."></textarea>
+      <div class="enc-actions">
+        <button type="button" id="enc-copy">Copy scrambled post</button>
+      </div>
+      <p id="enc-copied" class="enc-ok"></p>
+    </section>
+
+    <section class="enc-panel">
+      <h2>Check a scrambled post</h2>
+      <p class="enc-note">Paste a scrambled post here and enter the password above to confirm it opens before you send it.</p>
+      <label for="dec-input">Scrambled post</label>
+      <textarea id="dec-input" class="enc-blob" placeholder="Paste the scrambled block here."></textarea>
+      <div class="enc-actions">
+        <button type="button" id="dec-make">Open it</button>
+      </div>
+      <p id="dec-error" class="enc-error" role="alert"></p>
+      <div id="dec-preview" class="enc-preview"></div>
+    </section>
+  </main>
+
+  <div id="tools-footer"></div>
+
+  <script>
+    "use strict";
+
+    const ITERATIONS = 310000;
+
+    function bytesToBase64(bytes) {
+      let binary = "";
+      bytes.forEach(function (b) { binary += String.fromCharCode(b); });
+      return btoa(binary);
+    }
+
+    function base64ToBytes(text) {
+      const binary = atob(text);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return bytes;
+    }
+
+    async function deriveKey(password, salt, iterations, usage) {
+      const material = await crypto.subtle.importKey(
+        "raw",
+        new TextEncoder().encode(password),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+      return crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: salt, iterations: iterations, hash: "SHA-256" },
+        material,
+        { name: "AES-GCM", length: 256 },
+        false,
+        [usage]
+      );
+    }
+
+    async function encryptPost(post, password) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveKey(password, salt, ITERATIONS, "encrypt");
+      const data = await crypto.subtle.encrypt(
+        { name: "AES-GCM", iv: iv },
+        key,
+        new TextEncoder().encode(JSON.stringify(post))
+      );
+      return {
+        v: 1,
+        kdf: "PBKDF2-SHA256",
+        iter: ITERATIONS,
+        salt: bytesToBase64(salt),
+        iv: bytesToBase64(iv),
+        data: bytesToBase64(new Uint8Array(data))
+      };
+    }
+
+    async function decryptPost(blob, password) {
+      const key = await deriveKey(password, base64ToBytes(blob.salt), blob.iter, "decrypt");
+      const plain = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: base64ToBytes(blob.iv) },
+        key,
+        base64ToBytes(blob.data)
+      );
+      return JSON.parse(new TextDecoder().decode(plain));
+    }
+
+    document.getElementById("enc-date").value = new Date().toISOString().slice(0, 10);
+
+    document.getElementById("enc-make").addEventListener("click", async function () {
+      const errorBox = document.getElementById("enc-error");
+      errorBox.textContent = "";
+      document.getElementById("enc-copied").textContent = "";
+      const password = document.getElementById("enc-password").value;
+      const title = document.getElementById("enc-title").value.trim();
+      const date = document.getElementById("enc-date").value;
+      const body = document.getElementById("enc-body").value.trim();
+      if (!password) { errorBox.textContent = "Enter a password first."; return; }
+      if (password.length < 12) {
+        errorBox.textContent = "Use a longer passphrase. At least 12 characters.";
+        return;
+      }
+      if (!title || !body) { errorBox.textContent = "Add a title and some post text."; return; }
+      try {
+        const blob = await encryptPost({ title: title, date: date, body: body }, password);
+        document.getElementById("enc-output").value = JSON.stringify(blob);
+      } catch (e) {
+        errorBox.textContent = "Something went wrong. Try again.";
+      }
+    });
+
+    document.getElementById("enc-copy").addEventListener("click", async function () {
+      const output = document.getElementById("enc-output");
+      if (!output.value) return;
+      try {
+        await navigator.clipboard.writeText(output.value);
+        document.getElementById("enc-copied").textContent = "Copied. Send it to Muse to publish.";
+      } catch (e) {
+        output.select();
+        document.getElementById("enc-copied").textContent = "Selected. Copy it with your keyboard.";
+      }
+    });
+
+    document.getElementById("dec-make").addEventListener("click", async function () {
+      const errorBox = document.getElementById("dec-error");
+      const preview = document.getElementById("dec-preview");
+      errorBox.textContent = "";
+      preview.textContent = "";
+      const password = document.getElementById("enc-password").value;
+      if (!password) { errorBox.textContent = "Enter the password above first."; return; }
+      let blob;
+      try {
+        blob = JSON.parse(document.getElementById("dec-input").value.trim());
+      } catch (e) {
+        errorBox.textContent = "That does not look like a scrambled post.";
+        return;
+      }
+      try {
+        const post = await decryptPost(blob, password);
+        preview.textContent = post.title + "\n" + (post.date || "") + "\n\n" + post.body;
+      } catch (e) {
+        errorBox.textContent = "Wrong password, or the block was changed.";
+      }
+    });
+  </script>
+</body>
+</html>
