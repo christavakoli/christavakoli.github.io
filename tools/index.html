@@ -155,7 +155,7 @@
         id="tool-search"
         type="search"
         autocomplete="off"
-        placeholder="Search silver, PDF, images, invoices, receipts…"
+        placeholder="Search silver, eBay, PDF, images, invoices, receipts…"
       >
     </section>
 
@@ -204,6 +204,57 @@
       <p class="melt-note" id="melt-spot-note">Spot price: loading live price…</p>
     </section>
 
+    <section class="panel melt-calc" id="ebay-fee-profit-calculator" aria-labelledby="ebay-heading">
+      <h2 id="ebay-heading">eBay fee &amp; profit calculator</h2>
+      <p class="subtle">What you actually keep after eBay fees, tax on fees, and the shipping label. All amounts in CAD, every field editable.</p>
+
+      <div class="melt-grid">
+        <div>
+          <label for="ebay-price">Sale price (C$)</label>
+          <input id="ebay-price" type="number" min="0" step="0.01" value="50" inputmode="decimal">
+        </div>
+        <div>
+          <label for="ebay-shipping">Shipping charged to buyer (C$)</label>
+          <input id="ebay-shipping" type="number" min="0" step="0.01" value="15" inputmode="decimal">
+        </div>
+        <div>
+          <label for="ebay-label">Actual label cost (C$)</label>
+          <input id="ebay-label" type="number" min="0" step="0.01" value="8.19" inputmode="decimal">
+        </div>
+        <div>
+          <label for="ebay-cost">Item cost (C$)</label>
+          <input id="ebay-cost" type="number" min="0" step="0.01" value="25" inputmode="decimal">
+        </div>
+        <div>
+          <label for="ebay-buyer-tax">Buyer tax (%)</label>
+          <input id="ebay-buyer-tax" type="number" min="0" step="0.1" value="5" inputmode="decimal">
+        </div>
+        <div>
+          <label for="ebay-fee-pct">eBay fee (%)</label>
+          <input id="ebay-fee-pct" type="number" min="0" step="0.01" value="13.25" inputmode="decimal">
+        </div>
+        <div>
+          <label for="ebay-per-order">Per-order fee (C$)</label>
+          <input id="ebay-per-order" type="number" min="0" step="0.01" value="0.40" inputmode="decimal">
+        </div>
+        <div>
+          <label for="ebay-fee-tax">Tax on fees (%)</label>
+          <input id="ebay-fee-tax" type="number" min="0" step="0.1" value="12" inputmode="decimal">
+        </div>
+      </div>
+
+      <div class="melt-results" aria-live="polite">
+        <div class="melt-result"><span>Total buyer pays</span><strong id="ebay-out-total">—</strong></div>
+        <div class="melt-result"><span>eBay fees</span><strong id="ebay-out-fees">—</strong></div>
+        <div class="melt-result"><span>Tax on fees</span><strong id="ebay-out-fee-tax">—</strong></div>
+        <div class="melt-result"><span>Shipping contribution (charged − label)</span><strong id="ebay-out-shipping">—</strong></div>
+        <div class="melt-result"><span>Net in hand</span><strong id="ebay-out-net">—</strong></div>
+        <div class="melt-result melt-total"><span>Profit (net − cost)</span><strong id="ebay-out-profit">—</strong></div>
+        <div class="melt-result"><span>Break-even sale price</span><strong id="ebay-out-breakeven">—</strong></div>
+      </div>
+      <p class="melt-note">Buyer tax is collected and remitted by eBay, but eBay charges its fee on the tax too — that's why it's included above.</p>
+    </section>
+
     <section aria-labelledby="browse-heading">
       <h2 id="browse-heading">Explore tools</h2>
 
@@ -218,6 +269,19 @@
           <p>
             Melt value and pure silver weight for common silver coins,
             in CAD or USD.
+          </p>
+        </a>
+
+        <a
+          class="tool-card panel"
+          href="#ebay-fee-profit-calculator"
+          data-search="ebay fee profit calculator selling fees net break even shipping label cost cad"
+        >
+          <span class="card-icon" aria-hidden="true">%</span>
+          <h3>eBay fee &amp; profit calculator</h3>
+          <p>
+            Net in hand, profit, and break-even price after eBay fees,
+            tax on fees, and shipping.
           </p>
         </a>
 
@@ -455,6 +519,59 @@
           })
           .catch(function () { /* keep fallback, already labelled */ });
       });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var ids = ["price","shipping","label","cost","buyer-tax","fee-pct","per-order","fee-tax"];
+      var els = {};
+      ids.forEach(function (k) { els[k] = document.getElementById("ebay-" + k); });
+      var out = {};
+      ["total","fees","fee-tax","shipping","net","profit","breakeven"].forEach(function (k) {
+        out[k] = document.getElementById("ebay-out-" + k);
+      });
+      function num(el) { return parseFloat(el.value) || 0; }
+      function money(v) {
+        return (v < 0 ? "−C$" : "C$") +
+          Math.abs(v).toLocaleString("en-CA", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      }
+      function calc() {
+        var price = num(els.price);
+        var shipping = num(els.shipping);
+        var label = num(els.label);
+        var cost = num(els.cost);
+        var buyerTaxRate = num(els["buyer-tax"]) / 100;
+        var feeRate = num(els["fee-pct"]) / 100;
+        var perOrder = num(els["per-order"]);
+        var feeTaxRate = num(els["fee-tax"]) / 100;
+
+        var buyerTax = (price + shipping) * buyerTaxRate;
+        var total = price + shipping + buyerTax;
+        var fees = feeRate * total + perOrder;
+        var feeTax = fees * feeTaxRate;
+        var net = price + shipping - fees - feeTax - label;
+        var profit = net - cost;
+
+        // Solve profit = 0 for price:
+        // price = (cost + label + (1+feeTaxRate)*perOrder)
+        //         / (1 - (1+feeTaxRate)*feeRate*(1+buyerTaxRate)) - shipping
+        var denom = 1 - (1 + feeTaxRate) * feeRate * (1 + buyerTaxRate);
+        var breakeven = denom > 0
+          ? (cost + label + (1 + feeTaxRate) * perOrder) / denom - shipping
+          : NaN;
+
+        out.total.textContent = money(total);
+        out.fees.textContent = money(fees);
+        out["fee-tax"].textContent = money(feeTax);
+        out.shipping.textContent = money(shipping - label);
+        out.net.textContent = money(net);
+        out.profit.textContent = (profit >= 0 ? "+" : "") + money(profit);
+        out.profit.style.color = profit >= 0 ? "" : "#e5534b";
+        out.breakeven.textContent = isNaN(breakeven) ? "—" : money(Math.max(0, breakeven));
+      }
+      ids.forEach(function (k) { els[k].addEventListener("input", calc); });
+      calc();
     })();
   </script>
 </body>
