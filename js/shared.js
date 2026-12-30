@@ -4,6 +4,34 @@
   const header = document.getElementById("tools-header");
   const footer = document.getElementById("tools-footer");
 
+  // Restore the saved theme before rendering the header so the
+  // Light/Dark switch label matches the current mode.
+  try {
+    if (localStorage.getItem("cv-tools-theme") === "light") {
+      document.body.dataset.theme = "light";
+    }
+  } catch (_) {
+    // The default dark theme still works if storage is unavailable.
+  }
+
+  function currentTheme() {
+    return document.body.dataset.theme === "light" ? "light" : "dark";
+  }
+
+  function syncThemeToggle() {
+    const button = document.getElementById("theme-toggle");
+    if (!button) return;
+
+    const isLight = currentTheme() === "light";
+    // In dark mode the button offers Light; in light mode it offers Dark.
+    button.textContent = isLight ? "Dark" : "Light";
+    button.setAttribute(
+      "aria-label",
+      isLight ? "Switch to dark theme" : "Switch to light theme"
+    );
+    button.setAttribute("aria-pressed", String(isLight));
+  }
+
   if (header) {
     header.innerHTML = `
       <header class="site-header">
@@ -12,15 +40,41 @@
             <img src="../logowebsite1.png" alt="Logo" class="site-logo-image" />
           </a>
 
-          <nav class="nav-links" aria-label="Main navigation">
-            <a href="../index.html">Home</a>
-            <a href="../market.html">Market</a>
-            <a href="../forsale.html">For Sale</a>
-            <a href="../blog.html">Blog</a>
-            <a href="./" class="active" aria-current="page">Tools</a>
-          </nav>
+          <div class="nav-right">
+            <nav class="nav-links" aria-label="Main navigation">
+              <a href="../index.html">Home</a>
+              <a href="../market.html">Market</a>
+              <a href="../forsale.html">For Sale</a>
+              <a href="../blog.html">Blog</a>
+              <a href="./" class="active" aria-current="page">Tools</a>
+            </nav>
+
+            <button
+              class="theme-toggle"
+              id="theme-toggle"
+              type="button"
+            >
+              Light
+            </button>
+          </div>
         </div>
       </header>`;
+
+    syncThemeToggle();
+
+    document.getElementById("theme-toggle")
+      ?.addEventListener("click", () => {
+        const next = currentTheme() === "light" ? "dark" : "light";
+
+        document.body.dataset.theme = next;
+        syncThemeToggle();
+
+        try {
+          localStorage.setItem("cv-tools-theme", next);
+        } catch (_) {
+          // Saving the preference is optional.
+        }
+      });
   }
 
   if (footer) {

@@ -147,6 +147,47 @@
   font-weight: 700;
 }
 
+.utility-site .nav-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+.utility-site .theme-toggle {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 650;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease;
+}
+
+.utility-site .theme-toggle:hover {
+  border-color: var(--accent);
+}
+
+/* Light theme: header and nav must flip with the rest of the page. */
+.utility-site[data-theme="light"] .site-header {
+  background: rgba(244, 246, 252, 0.9);
+}
+
+.utility-site[data-theme="light"] .nav-links a {
+  color: #526078;
+}
+
+.utility-site[data-theme="light"] .nav-links a:hover,
+.utility-site[data-theme="light"] .nav-links a.active {
+  color: #192135;
+}
+
+.utility-site[data-theme="light"] .site-logo-image {
+  border-color: rgba(25, 33, 53, 0.18);
+  background: rgba(255, 255, 255, 0.6);
+}
+
 .utility-site .site-footer {
   padding: 25px 0;
   border-top: 1px solid var(--border);
