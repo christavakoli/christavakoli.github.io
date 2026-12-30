@@ -155,7 +155,7 @@
         id="tool-search"
         type="search"
         autocomplete="off"
-        placeholder="Search silver, eBay, PDF, images, invoices, receipts…"
+        placeholder="Search silver, eBay, Numista, PDF, images, invoices, receipts…"
       >
     </section>
 
@@ -255,6 +255,35 @@
       <p class="melt-note">Buyer tax is collected and remitted by eBay, but eBay charges its fee on the tax too — that's why it's included above.</p>
     </section>
 
+
+    <section class="panel melt-calc" id="numista-search" aria-labelledby="numista-heading">
+      <h2 id="numista-heading">Search Numista catalogue</h2>
+      <p class="subtle">Look up any coin in the Numista catalogue. Results open on Numista in a new tab — catalogue data source: Numista.</p>
+
+      <form id="numista-form">
+        <div class="melt-grid">
+          <div class="melt-wide">
+            <label for="numista-query">Search keywords</label>
+            <input id="numista-query" type="search" autocomplete="off" placeholder="e.g. goose dollar, Morgan, 8 reales">
+          </div>
+          <div>
+            <label for="numista-issuer">Country / issuer (optional)</label>
+            <input id="numista-issuer" type="text" autocomplete="off" placeholder="e.g. Canada">
+          </div>
+          <div>
+            <label for="numista-year">Year (optional)</label>
+            <input id="numista-year" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 1967">
+          </div>
+          <div>
+            <label for="numista-face">Face value (optional)</label>
+            <input id="numista-face" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 1, 0.25, 50">
+          </div>
+        </div>
+        <p class="melt-note">Tip: quotes search an exact phrase, * is a wildcard, and -word excludes a word. Face value is the number only, in the coin's own currency.</p>
+        <button type="submit" class="btn primary" style="margin-top:16px">Search on Numista</button>
+      </form>
+    </section>
+
     <section aria-labelledby="browse-heading">
       <h2 id="browse-heading">Explore tools</h2>
 
@@ -282,6 +311,20 @@
           <p>
             Net in hand, profit, and break-even price after eBay fees,
             tax on fees, and shipping.
+          </p>
+        </a>
+
+
+        <a
+          class="tool-card panel"
+          href="#numista-search"
+          data-search="numista search catalogue coin lookup identify country year denomination"
+        >
+          <span class="card-icon" aria-hidden="true">⌕</span>
+          <h3>Numista coin search</h3>
+          <p>
+            Search the Numista catalogue by keyword, country, year,
+            and face value. Results open on Numista.
           </p>
         </a>
 
@@ -572,6 +615,38 @@
       }
       ids.forEach(function (k) { els[k].addEventListener("input", calc); });
       calc();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      // Numista catalogue search URL parameters (verified 2026-12-30):
+      // r = keywords, e = issuer slug, a = year, v = face value, ct = coin.
+      var issuerSlugs = {
+        "united states": "etats-unis", "usa": "etats-unis", "us": "etats-unis",
+        "united kingdom": "royaume-uni", "uk": "royaume-uni",
+        "great britain": "royaume-uni"
+      };
+      document.getElementById("numista-form").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var q = document.getElementById("numista-query").value.trim();
+        var issuer = document.getElementById("numista-issuer").value.trim();
+        var year = document.getElementById("numista-year").value.trim();
+        var face = document.getElementById("numista-face").value.trim();
+        var params = new URLSearchParams();
+        if (issuer) {
+          var slug = issuerSlugs[issuer.toLowerCase()] ||
+            issuer.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+              .replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+          if (slug) params.set("e", slug);
+        }
+        if (q) params.set("r", q);
+        params.set("ct", "coin");
+        if (face) params.set("v", face);
+        if (year) params.set("a", year);
+        window.open("https://en.numista.com/catalogue/index.php?" + params.toString(),
+          "_blank", "noopener");
+      });
     })();
   </script>
 </body>
